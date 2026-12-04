@@ -20,11 +20,13 @@ description: 官方 OpenYida CLI 的 FargoWork 附加技能包。办理固定公
 1. 确认 Windows、Node.js 22+、npm。缺少运行环境按公司 IT 规范准备，不提权或修改系统策略。
 2. 使用[官方 OpenYida CLI](https://github.com/openyida/openyida)。缺少时安装最新版：`npm install -g openyida@latest`；最低兼容基线为 `2026.10.16`，已有满足基线的安装先复用，不重复安装或静默换版本。历史兼容验证覆盖 `2026.10.16`、`2026.10.19`，不是必须安装的版本或白名单，不因版本较新而查找旧版安装。若新版发生实际接口不兼容，记录当前版本与错误码并联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。
 3. 在完整包根运行 `node scripts/setup.cjs`。本包复制到用户持久目录，登录、账号选择和会话由官方 CLI 管理；本人只在官方要求时完成授权。不手动读取、复制或修改认证文件，不配置 MCP。
-4. 使用返回的 `skillEntry`、`skills` 和持久目录让宿主读入入口及对应流程 Skill。升级后建议新开会话；继续当前会话时重新加载新版入口和本流程说明。保留完整目录，按宿主能力导入，不猜配置目录、不修改其他产品。多个官方账号时让本人选择，见 [DEBUG](references/DEBUG.md)。
+4. 默认在当前对话继续。重新读取本次安装返回的 `skillEntry`；如已有办理事项，再读对应流程的新版本 Skill。弃用此前缓存的旧 `command`；执行本次 `activationCheck.command`（新版完整 `command` 后接 `doctor`）。只有返回的 `version` 与 `activationCheck.expectedVersion` 一致且 `identity` 为 `ready`，才说明已切换并继续原事项。此检查仅在安装／升级衔接时执行，日常办理不重复 `doctor`，不向员工展示检查过程或版本细节。身份未就绪按原登录或账号选择处理；目录无法核对单独排查，不据此认定网络故障或要求换对话。保留完整目录，按宿主能力导入，不猜配置目录、不修改其他产品。
 
 安装器将当前入口写入 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`；设置了 `FARGOWORK_OPENYIDA_HOME` 时使用该目录下的 `current.json`。安装返回的 `currentFile` 给出实际位置，记录含版本、`packageRoot`、`skillEntry`、`skills` 和 `command`（Node 与脚本的绝对路径），升级成功后更新。
 
 新会话先读取这个固定记录，核对 Node、脚本及 Skill 路径存在后，加载入口和对应流程 Skill，直接使用 `command`。不要按 PATH 中另一个 `node` 启动或扫描历史版本目录猜最新版。记录缺失时先复用宿主保留的安装回执；两者都不可用、目标路径失效或明确升级时，才定向恢复安装。记录没有登录身份，身份仍由官方 OpenYida 核实。下文 `node scripts/fargowork.cjs` 均表示该完整 `command`，后接对应参数。
+
+只有宿主无法加载或执行新版，或按本次安装回执纠正一次后仍运行旧版，才明确告知：“新版已安装，但当前对话未能切换。请新建对话，我会给你一段接续说明。” 随即提供已填好的接续文字，包含本次 `currentFile` 实际位置、已核实的流程、已有 `draftId`、材料位置和待办；未确认保存的内容标为未保存，不声称已存入草稿，也不要求员工重新填整单。新对话沿用原草稿；已提交或结果未知时先用 `result` 核查，不自动重放 `submit`。旧版草稿按[恢复规则](references/DEBUG.md)继续，原确认要求保留。
 
 ## 流程分类
 

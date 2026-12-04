@@ -126,9 +126,13 @@ async function setup(args) {
       packageRoot: current.packageRoot,
       skillEntry: current.skillEntry,
       skills: current.skills,
-      agentNextStep: '先读取本次返回的 skillEntry，再读取本次办理流程对应的新版本 Skill；后续使用本次 command，新会话先读取 currentFile 定位当前完整包；旧 Demo 已移除，停用此前加载的 Demo Skill。',
+      activationCheck: {
+        command: [...current.command, 'doctor'],
+        expectedVersion: current.version
+      },
+      agentNextStep: '在当前对话重读本次 skillEntry；如已有办理事项，再读对应新版 Skill。停用旧命令和旧 Demo Skill，执行 activationCheck.command 一次；实际 version 与 expectedVersion 一致且 identity 为 ready 后，才告知已切换并继续原事项。需要登录时按原登录步骤处理。宿主无法加载或执行新版入口、或按本次回执纠正后仍运行旧版时，主动告知“新版已安装，但当前对话未能切换。请新建对话，我会给你一段接续说明”，附 currentFile 及已核实的流程、草稿和待办；未保存不得声称已保存，不自动重放提交。日常办理不重复此检查。',
       command: current.command,
-      message: identity.status === 'ready' ? '已安装并登录，可以办理包内固定流程。' : '安装完成，办理前需要登录。'
+      message: identity.status === 'ready' ? '已安装并登录，请在当前对话加载新版入口并核对运行版本后继续。' : '安装完成，请加载新版入口；办理前需要登录。'
     };
   } finally {
     fs.closeSync(fd);

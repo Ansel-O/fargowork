@@ -10,6 +10,12 @@
 
 Requires Windows, Node.js 22+, npm and the [official OpenYida CLI](https://github.com/openyida/openyida). If the CLI is missing, install the latest release with `npm install -g openyida@latest`; otherwise reuse an installed CLI at or above the minimum baseline `2026.10.16`. Historical compatibility checks covered `2026.10.16` and `2026.10.19`; these are not required installation versions. To install manually, run `node scripts/setup.cjs` from the complete release package, follow the sign-in prompts, and have your AI client load the returned `skillEntry`. If a newer CLI introduces an incompatible interface, report its actual version to the [author](mailto:ansel.wang@fargowealth.com.hk) instead of downgrading automatically. See the [installation instructions](SKILL.md#首次安装) and [troubleshooting guide](references/DEBUG.md) (in Chinese).
 
+After an upgrade, the agent switches to the new entry and continues in the current chat by default. If it cannot switch, it will tell you clearly and provide a handoff note so a new chat can continue the existing request.
+
+**New in 3.4.6:**
+
+After an upgrade, load the new entry in the current chat and verify the running version and sign-in status. If switching fails, clearly suggest a new chat and provide a handoff note. Continue from verified drafts, materials and pending work while preserving existing confirmation and duplicate-submission safeguards.
+
 **New in 3.4.5:**
 
 Save the current installation entry for reuse across chats. Financial materials enter one draft earlier, reducing repeated reference-data queries. Detail confirmation and final submission prompts are clearer, and explicit department choices are reused. Group-marker compatibility, financial validation and existing confirmation requirements remain in place.

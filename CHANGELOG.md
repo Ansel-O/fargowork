@@ -1,5 +1,14 @@
 # 更新记录
 
+## 3.4.6 — 升级后对话衔接 / Continue after upgrading · 2026-12-04
+
+- 升级后优先在当前对话加载新版入口和已有事项对应的流程说明，并核对实际运行版本与登录状态；无法切换时主动提示新开对话并提供接续文字。仅安装／升级时检查一次，日常办理不增加检查步骤。
+- After an upgrade, load the new entry and the instructions for any active workflow in the current chat, then verify the running version and sign-in status. If switching fails, clearly suggest a new chat and provide a handoff note. This check runs only during installation or upgrade.
+- 接续原草稿和已核实材料，保留原确认与提交防重规则。目录访问失败单独排查，不将其直接归因为网络或旧对话。
+- Continue from existing drafts and verified materials, preserving confirmation and duplicate-submission safeguards. Diagnose directory-access failures separately instead of assuming a network or chat-session cause.
+
+业务运行时、最低客户端要求与流程规则版本保持不变。Business processing, minimum client requirements and workflow rule versions are unchanged.
+
 ## 3.4.5 — 入口与办理效率 / Installation entry and workflow efficiency · 2026-12-04
 
 - 保存当前完整安装入口和有效Node启动路径，新会话直接复用；官方CLI定位先使用有效PATH候选，按需回退查询。
