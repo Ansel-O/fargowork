@@ -1,5 +1,13 @@
 # 更新记录
 
+## 3.4.5 — 入口与办理效率 / Installation entry and workflow efficiency · 2026-12-04
+
+- 保存当前完整安装入口和有效Node启动路径，新会话直接复用；官方CLI定位先使用有效PATH候选，按需回退查询。
+- 财务材料更早进入同一草稿，复用已取得的合法资料，减少无草稿阶段的重复查询；明确明细确认与最终提交提示，沿用已有明确部门选择。
+- Persist the complete current installation entry and Node command for reuse across chats. Prefer a valid CLI candidate on PATH before fallback discovery. Start financial drafts earlier to reuse reference data, clarify confirmation prompts, and preserve explicit department choices.
+
+保留财务校验、身份核实、附件及原有确认和提交回读。最低客户端要求、流程规则版本与3.4.4部门兼容保持。Financial validation, identity and attachment checks, confirmation and readback, minimum client requirements, workflow rule versions and 3.4.4 department compatibility remain in place.
+
 ## 3.4.4 — 部门列表兼容 / Department list compatibility · 2026-12-04
 
 - 任职部门列表校验兼容集团标记 `-1`，避免其连带阻断使用正常任职部门的申请。共用解析及采购同类校验同步，保留部门顺序、名称对应、归属检查和现有确认步骤；其他负数及非数字格式继续拒绝。

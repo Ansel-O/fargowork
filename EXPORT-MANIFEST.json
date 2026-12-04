@@ -1,6 +1,6 @@
 {
   "name": "fargowork",
-  "version": "3.4.4",
+  "version": "3.4.5",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 27146,
-      "sha256": "bacc13991903378364637006ee0fda8a3547cddf885f660b940f3f4104d07011"
+      "bytes": 28195,
+      "sha256": "ddcda1fe1c17e8b553cefaa38f1e7a7829164f5e801cf97b463e0095372a1fe8"
     },
     {
       "path": "LICENSE",
@@ -29,13 +29,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 7576,
-      "sha256": "c87325f8bdc7357b02a28969d44de447932621a83490221c398a7269d1fa4109"
+      "bytes": 7745,
+      "sha256": "543fdc9782f3ceca095cf12560a39ddf279a8eff2559f0bf50db94177386c80c"
     },
     {
       "path": "README.md",
-      "bytes": 5698,
-      "sha256": "b0ee2430289798fa0706ba815f18ad47a4c572e6c1e9b0f7a8df6a5fe221db3a"
+      "bytes": 5875,
+      "sha256": "d51a0f9a769e28eee477845f39d50d2903448a464222cdeeceffacc1ece00b7a"
     },
     {
       "path": "SECURITY.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 19090,
-      "sha256": "cba798b2d939b29b92fd45357418c7cf90022ba1c9b5c5fedad94cf59a1a75ca"
+      "bytes": 20855,
+      "sha256": "2a6e7252d19440a9142b45af0ae0c31322f6acb19a1e898fc1da451f6e0613c2"
     },
     {
       "path": "assets/finance-detail-editor.html",
@@ -265,17 +265,17 @@
     {
       "path": "manifest.json",
       "bytes": 28308,
-      "sha256": "2ae2ccd82318e890b3b4ec5b1535cbc222016fc5c1a3362d557fcc2a17f6c18e"
+      "sha256": "7a3ec1b8fd6dce03a1e8cbaf6e9614c03cb29d7d18822bb7d505e931e97de2b6"
     },
     {
       "path": "package-lock.json",
       "bytes": 295,
-      "sha256": "3416e1bf5c97aad49097a868d9c989d0f33bc2da1d49f4aabfcbee73fc3fc59d"
+      "sha256": "730c462bfa66146849a707ba3a5e59f01ef2372cf9179f67a743b1ac3e676681"
     },
     {
       "path": "package.json",
       "bytes": 241,
-      "sha256": "af582c9e149f184e82f1f6257f8cb66ff6808d71fb88525de3b9feafb55e23e1"
+      "sha256": "300fe2bdb437f95d89fc4e4a702e3898a215c181e0e600d22e785dc86e36e886"
     },
     {
       "path": "references/ADAPTING.md",
@@ -299,18 +299,18 @@
     },
     {
       "path": "references/DEBUG.md",
-      "bytes": 6393,
-      "sha256": "4d2169a47ac62a667ba6228019fa509858eef86ee0e517282cb22684fcc89702"
+      "bytes": 6875,
+      "sha256": "d1b3390a58b8947b974fda9552c593bdc3dc3e8bf10ebd45d709b2054fb274d9"
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",
-      "bytes": 11827,
-      "sha256": "d38854eecafe160dd065777ffa42098015c202cec2c4a79d541e5984bd7825e9"
+      "bytes": 12252,
+      "sha256": "6934dd32ecbc2b57eb276c6c3b748129e7d8d30456e4d06b907b08326158425b"
     },
     {
       "path": "references/FINANCE-DETAILS.md",
-      "bytes": 27574,
-      "sha256": "a9e129defece388a34627fce1c1e2b97c4661b34d874c87fe64fdbc1ad7767b9"
+      "bytes": 29450,
+      "sha256": "62dd0530b7af1847460c17ef6af793463e025f7c76486402c5bda0644196e3a0"
     },
     {
       "path": "references/PERSONAL.md",
@@ -319,8 +319,8 @@
     },
     {
       "path": "references/WORKFLOW-DIRECTORY.md",
-      "bytes": 4910,
-      "sha256": "924cde2426d20aff1369be8267a26ccb895eee60022f7210691e5d60be23ade9"
+      "bytes": 4946,
+      "sha256": "35ef28b32a81d3a0c37bf227a2464804e874aad9fface74a2019ad431fa69c16"
     },
     {
       "path": "scripts/fargowork.cjs",
@@ -359,8 +359,8 @@
     },
     {
       "path": "scripts/lib/official-cli.cjs",
-      "bytes": 7410,
-      "sha256": "9c9a8c16dca4f42d95eb411cb411ec452e69e75873a0f63c15fd688130518606"
+      "bytes": 7511,
+      "sha256": "0d633a765649ed5a781560410f3010bd8462ad0ba2d19dd8dcb08685ddd6e172"
     },
     {
       "path": "scripts/lib/personal.cjs",
@@ -404,8 +404,8 @@
     },
     {
       "path": "scripts/setup.cjs",
-      "bytes": 7647,
-      "sha256": "21b9a90d6c0562474495c64cace4c44e2140ee402d71c7a6eacd3457b69fac49"
+      "bytes": 8223,
+      "sha256": "4febcd48f5685112c1e3f742785e07746a0a2daedac7a85ec9e92131f49aa691"
     },
     {
       "path": "shared/account-recommendation.cjs",
@@ -579,18 +579,18 @@
     },
     {
       "path": "skills/finance/expense-reimbursement/SKILL.md",
-      "bytes": 14764,
-      "sha256": "5643a4be209b64ce7d51d92ac3b316e535b31c0155a72cddfb8fa3dcf80c46e5"
+      "bytes": 15510,
+      "sha256": "7620cee3aec7013a4d957c1e627af0d3e0c5d61e5ea441784a75ea4575a98080"
     },
     {
       "path": "skills/finance/external-expense-application/SKILL.md",
-      "bytes": 16878,
-      "sha256": "161adc9e867a10ea545fd9cc298e8c57ae14b18adf23176ef7d4e1d6d6123bec"
+      "bytes": 17484,
+      "sha256": "39c143d49e3abb1d64100ff3324e5e69305d06ddf513e5c56841ee32f162ee14"
     },
     {
       "path": "skills/finance/meal-transport/SKILL.md",
-      "bytes": 11679,
-      "sha256": "af7bb17a5d0ace59c4d91da6017f75e01e9667f755157d31da70cdb0eb82014e"
+      "bytes": 12225,
+      "sha256": "9901d1ce8df12f9272cc7369afbc2355db09a9e2f6a63b31faa509b73d0d4241"
     },
     {
       "path": "skills/finance/medical-checkup-reimbursement/SKILL.md",
@@ -599,8 +599,8 @@
     },
     {
       "path": "skills/finance/trip-expense-reimbursement/SKILL.md",
-      "bytes": 13546,
-      "sha256": "956dfa828c3b05dec6fdf49442f24a8639f9b6d1bc36b983bfd39990a39e2476"
+      "bytes": 14177,
+      "sha256": "613c83719292aebd53c9ae432d4fb2bd300d7959d0dd33aa5990e3a62e0cb64c"
     },
     {
       "path": "skills/hr/employee-certificate/SKILL.md",

@@ -48,6 +48,16 @@ function validatePackage(root) {
   return {packageRoot: real, entry, version: pkg.version};
 }
 
+function findPackage(roots) {
+  for (const root of [...new Set(roots)]) {
+    if (!fs.existsSync(path.join(root, 'package.json'))) continue;
+    try { return validatePackage(root); }
+    catch (error) {
+      if (error.code === 'OPENYIDA_VERSION_UNSUPPORTED') throw error;
+      check(false, 'OPENYIDA_PROVIDER_UNAVAILABLE');
+    }
+  }
+}
 function official() {
   if (cached) return cached;
   const roots = [];
@@ -56,17 +66,13 @@ function official() {
     if (path.basename(real) === 'yida.js' && path.basename(path.dirname(real)) === 'bin') roots.push(path.dirname(path.dirname(real)));
     roots.push(path.join(path.dirname(real), 'node_modules', 'openyida'));
   }
-  const globalRoot = npmGlobalRoot();
-  if (globalRoot) roots.push(path.join(globalRoot, 'openyida'));
-  for (const root of [...new Set(roots)]) {
-    if (!fs.existsSync(path.join(root, 'package.json'))) continue;
-    try { cached = validatePackage(root); return cached; }
-    catch (error) {
-      if (error.code === 'OPENYIDA_VERSION_UNSUPPORTED') throw error;
-      check(false, 'OPENYIDA_PROVIDER_UNAVAILABLE');
-    }
+  cached = findPackage(roots);
+  if (!cached) {
+    const globalRoot = npmGlobalRoot();
+    if (globalRoot) cached = findPackage([path.join(globalRoot, 'openyida')]);
   }
-  check(false, 'OPENYIDA_CLI_REQUIRED');
+  check(cached, 'OPENYIDA_CLI_REQUIRED');
+  return cached;
 }
 // The public CLI owns profiles, project selection, login, refresh and endpoints.
 // No FargoWork auth directory or workspace pointer is created.

@@ -8,6 +8,7 @@ const {
   check,
   dataRoot,
   read,
+  write,
   safeCode
 } = require('./lib/common.cjs');
 const {official} = require('./lib/official-cli.cjs');
@@ -71,7 +72,8 @@ async function setup(args) {
   const base = dataRoot(),
     fingerprint = hash(path.join(source, 'manifest.json')).slice(0, 16),
     dest = path.join(base, 'packages', manifest.version + '-' + fingerprint);
-  const lock = path.join(base, 'install.lock');
+  const lock = path.join(base, 'install.lock'),
+    currentFile = path.join(base, 'current.json');
   let fd;
   let officialInfo;
   try {
@@ -97,28 +99,41 @@ async function setup(args) {
       fs.copyFileSync(path.join(source, 'manifest.json'), path.join(dest, 'manifest.json'));
     }
     verify(dest, manifest);
+    let identity = {
+      status: 'not_requested'
+    };
+    if (!args.includes('--no-login')) {
+      identity = await require(path.join(dest, 'scripts', 'lib', 'auth.cjs')).login();
+    }
+    // This pointer is installation metadata only; official OpenYida owns identity.
+    // Publish last, while holding the lock, so failed installs keep the old entry.
+    const current = {
+      schemaVersion: 1,
+      version: manifest.version,
+      packageRoot: dest,
+      skillEntry: path.join(dest, 'SKILL.md'),
+      skills: manifest.files.filter(f => /^skills\/(finance|leave|assets|business|hr)\/[^/]+\/SKILL\.md$/.test(f.path))
+        .map(f => path.join(dest, f.path)),
+      command: [process.execPath, path.join(dest, 'scripts', 'fargowork.cjs')]
+    };
+    write(currentFile, current);
+    return {
+      installed: true,
+      version: current.version,
+      ...officialInfo,
+      identity: identity.status,
+      currentFile,
+      packageRoot: current.packageRoot,
+      skillEntry: current.skillEntry,
+      skills: current.skills,
+      agentNextStep: '先读取本次返回的 skillEntry，再读取本次办理流程对应的新版本 Skill；后续使用本次 command，新会话先读取 currentFile 定位当前完整包；旧 Demo 已移除，停用此前加载的 Demo Skill。',
+      command: current.command,
+      message: identity.status === 'ready' ? '已安装并登录，可以办理包内固定流程。' : '安装完成，办理前需要登录。'
+    };
   } finally {
     fs.closeSync(fd);
     fs.unlinkSync(lock);
   }
-  let identity = {
-    status: 'not_requested'
-  };
-  if (!args.includes('--no-login')) {
-    identity = await require(path.join(dest, 'scripts', 'lib', 'auth.cjs')).login();
-  }
-  return {
-    installed: true,
-    version: manifest.version,
-    ...officialInfo,
-    identity: identity.status,
-    skillEntry: path.join(dest, 'SKILL.md'),
-    skills: manifest.files.filter(f => /^skills\/(finance|leave|assets|business|hr)\/[^/]+\/SKILL\.md$/.test(f.path))
-      .map(f => path.join(dest,f.path)),
-    agentNextStep: '先读取本次返回的 skillEntry，再读取本次办理流程对应的新版本 Skill；后续使用本次 command，不沿用旧安装路径或旧流程说明；旧 Demo 已移除，停用此前加载的 Demo Skill。',
-    command: [process.execPath, path.join(dest, 'scripts', 'fargowork.cjs')],
-    message: identity.status === 'ready' ? '已安装并登录，可以办理包内固定流程。' : '安装完成，办理前需要登录。'
-  };
 }
 if (require.main === module) setup(process.argv.slice(2)).then(r => process.stdout.write(JSON.stringify(r, null, 2) + '\n')).catch(e => {
   process.stdout.write(JSON.stringify({
