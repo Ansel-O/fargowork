@@ -5,7 +5,7 @@ description: 根据本人提供的文字或照片整理收款资料，在对话�
 
 # 默认银行卡变更申请
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 本 Skill 使用 `default_bank_change`，固定目标为 `FORM-119A5B3BC5034DFEB609977A41F2EBE576IB`。办理本人默认收款资料变更，适用于原来没有银行卡信息或希望换卡的员工。
 
@@ -21,7 +21,7 @@ node scripts/fargowork.cjs requirements default_bank_change
 node scripts/fargowork.cjs prepare default_bank_change --input <绝对路径的UTF-8业务JSON>
 ```
 
-仅在需要时引导本人登录。员工可以直接口述、粘贴收款资料，或自愿提供银行卡照片；优先用宿主已有图片／OCR能力识别，不另索照片或证明。由Agent整理业务JSON，不要求员工填写技术字段或阅读执行日志。照片仅用于提取字段，不放入 `attachments`，不上传到原表或保存到personal；原流程没有附件字段。
+员工可以直接口述、粘贴收款资料，或自愿提供银行卡照片；优先用宿主已有图片／OCR能力识别，不另索照片或证明。由Agent整理业务JSON，不要求员工填写技术字段或阅读执行日志。照片仅用于提取字段，不放入 `attachments`，不上传到原表或保存到personal；原流程没有附件字段。
 
 ## 整理变更内容
 

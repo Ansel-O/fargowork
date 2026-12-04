@@ -79,6 +79,18 @@ function official() {
 function parseJson(text) {
   try { return JSON.parse(String(text || '').trim()); } catch { return null; }
 }
+const LOGIN_FAILURE_CODES = new Set(['TOKEN_AUTH_REQUIRED', 'not_logged_in', 'invalid_access_token',
+  'expired_access_token', 'access_token_expired', 'missing_access_token']);
+const LOGIN_FAILURE_TEXT = 'not_logged_in: token auth is unavailable. Run openyida login first.';
+function loginFailure(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || value.success === true || value.ok === true
+    || value.errorCode === 'TOKEN_REFRESH_FAILED' || value.code === 'TOKEN_REFRESH_FAILED') return false;
+  return [value, value.details].some(item => item && typeof item === 'object' && !Array.isArray(item)
+    && item.success !== true && item.ok !== true && item.errorCode !== 'TOKEN_REFRESH_FAILED'
+    && item.code !== 'TOKEN_REFRESH_FAILED' && (LOGIN_FAILURE_CODES.has(item.errorCode || item.code || item.status)
+      || item.__needLogin === true || [item.__httpStatus, item.httpStatus].some(status => status === 401 || status === '401')
+      || [item.errorMsg, item.message].some(message => typeof message === 'string' && /^not_logged_in:/.test(message))));
+}
 function targetFailure() {
   const error = Object.assign(new Error('OPENYIDA_TARGET_UNVERIFIED'), {
     code: 'OPENYIDA_TARGET_UNVERIFIED', sideEffectState: 'none', retrySafe: true});
@@ -109,8 +121,14 @@ function run(args, {mutation = false, login = false, identity, input} = {}) {
       cwd: process.cwd(), env, encoding: 'utf8', windowsHide: true, shell: false,
       timeout: login ? 600000 : 120000, maxBuffer: 8 * 1024 * 1024});
     const value = parseJson(result.stdout);
-    if (result.status === 0 && !result.error && value !== null) return value;
+    const completed = result.status === 0 && !result.error && value !== null;
+    // A local auth status is deliberately a report, including not_logged_in.
+    // Read failures carry only a stable recovery code, never raw CLI diagnostics.
+    if (completed && args[0] === 'auth' && args[1] === 'status') return value;
     const error = parseJson(result.stderr);
+    if (!mutation && !login && (loginFailure(value) || !completed && (loginFailure(error)
+      || error === null && String(result.stderr || '').includes(LOGIN_FAILURE_TEXT)))) check(false, 'OPENYIDA_LOGIN_REQUIRED');
+    if (completed) return value;
     // These official errors occur before createProcess calls sendPostOnce.
     if (mutation && ['DATA_TARGET_IDENTITY_UNVERIFIED', 'DATA_TARGET_IDENTITY_MISMATCH',
       'DATA_FORM_MODE_UNVERIFIED', 'DATA_TARGET_EXPECTATION_INVALID', 'DATA_INVALID_ARGUMENTS'].includes(error?.errorCode)) targetFailure();

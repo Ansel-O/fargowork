@@ -1,6 +1,6 @@
 {
   "name": "fargowork",
-  "version": "3.4.6",
+  "version": "3.4.7",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 29367,
-      "sha256": "71d9a4bb94687c95df67c54ab92426e9a05da1d71f52769fdc06a76cae239ddc"
+      "bytes": 30880,
+      "sha256": "29895739a37843a73598086b08b74eb9a8d3c95e4a61dd69dce6ec04e1e61efc"
     },
     {
       "path": "LICENSE",
@@ -29,13 +29,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 8305,
-      "sha256": "d400db149bf942d99ccdeba0e2a3c5432d30999c49b43a36063a12a7fea89d00"
+      "bytes": 8673,
+      "sha256": "e2c1567d0397c468c57dc21bf0e828eedef093c776421d88a4f989f96a8f028d"
     },
     {
       "path": "README.md",
-      "bytes": 6317,
-      "sha256": "847732d0ba97c09c574e6acdad78596a5cc58d95167676bb6e7ce6c8bb99e0ea"
+      "bytes": 6632,
+      "sha256": "2baab59067f85bd26c69400c4922987cd6dc173d4b136e5ed46bbee64fead728"
     },
     {
       "path": "SECURITY.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 21912,
-      "sha256": "9845a424e8ec9547c520b3b0e4ee2d972496af375dc1db9c890a571128bdd939"
+      "bytes": 23113,
+      "sha256": "d094930e71f87b7778382c1eef9e439c57755586bba99d2bc74c9cc19d4be018"
     },
     {
       "path": "assets/finance-detail-editor.html",
@@ -265,17 +265,17 @@
     {
       "path": "manifest.json",
       "bytes": 28308,
-      "sha256": "0c8b1448a724d889f46acd0602859e22e295a9ca02c639fd1c5643c06ea1877f"
+      "sha256": "85193c51e9ffeb141ba0dccbcc3a2368a0a8571e15ace7aa13dfc929acc7c776"
     },
     {
       "path": "package-lock.json",
       "bytes": 295,
-      "sha256": "47101149f54e78997910877157bced88a353df5d21724836a874e1de6a4c4133"
+      "sha256": "fd30998d20d633e4f9195ca7a5c3a6947143f4fdb7ed3802bdb2a5f9792e6b05"
     },
     {
       "path": "package.json",
       "bytes": 241,
-      "sha256": "6627a4bb7b058795975ce170a8c0a9068fbbdebcb7c865560c6cf850c9b80ec9"
+      "sha256": "acd872c9e96b207712a9a0735b16686e412079e966c32d5f7bcf45322672884e"
     },
     {
       "path": "references/ADAPTING.md",
@@ -299,8 +299,8 @@
     },
     {
       "path": "references/DEBUG.md",
-      "bytes": 8688,
-      "sha256": "fd882523d27bb18aa650a9469940f74823214aebe13b15c5232bfff9fd45e263"
+      "bytes": 8166,
+      "sha256": "f93d3b3af82a9feaf48158445a290790d74042333d9d629827e80731f03bede7"
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "scripts/lib/auth.cjs",
-      "bytes": 2448,
-      "sha256": "1cb3071f93bf1c6ca9bab704ad021f001aa31ec19f24c2a7ae938f7c4874a7cb"
+      "bytes": 2732,
+      "sha256": "55a3c35e6ddea64d2e4411e179fefb873a584310ab5d1c4ad6222cf4f0eef8be"
     },
     {
       "path": "scripts/lib/common.cjs",
@@ -359,8 +359,8 @@
     },
     {
       "path": "scripts/lib/official-cli.cjs",
-      "bytes": 7511,
-      "sha256": "0d633a765649ed5a781560410f3010bd8462ad0ba2d19dd8dcb08685ddd6e172"
+      "bytes": 9089,
+      "sha256": "6ee069bd29fc9b8726e7e6ec869eae4a36bb085871bce3dd8e7541704934cd01"
     },
     {
       "path": "scripts/lib/personal.cjs",
@@ -384,8 +384,8 @@
     },
     {
       "path": "scripts/lib/support.cjs",
-      "bytes": 11122,
-      "sha256": "c35c533a3b6ba6abfc1984b17b5602094002f3514af757a0c2d9293878a022d5"
+      "bytes": 11169,
+      "sha256": "a8eb53b57cc4a0230007ef98f06977f2e2555045835b0392d5958ecb5404882d"
     },
     {
       "path": "scripts/lib/update-notice.cjs",
@@ -399,13 +399,13 @@
     },
     {
       "path": "scripts/lib/workflow-directory.cjs",
-      "bytes": 7400,
-      "sha256": "01e811b001c7e8bf78254cfd1798a43b176841c6ac2f5d4a675192a0df069aca"
+      "bytes": 7498,
+      "sha256": "81dc6c019d7c820c9bf0d2cdd6f7b77cbe8117556398212041e647dbf677f9fc"
     },
     {
       "path": "scripts/setup.cjs",
-      "bytes": 8848,
-      "sha256": "cbd762fd18cd0a17c02cbf0ff26cb4c72bf69496f3f8c3d0ac26f20bb74a84e2"
+      "bytes": 8566,
+      "sha256": "b864663e0f99573ab755b9a76df277076ab3ed35fb5666efc9f2534b44aed42c"
     },
     {
       "path": "shared/account-recommendation.cjs",
@@ -534,73 +534,73 @@
     },
     {
       "path": "skills/assets/hardware-request/SKILL.md",
-      "bytes": 2948,
-      "sha256": "6139dc17b1d48bf4f1d680fef674d6b72994395a5c24a3f1fa722993cd04dc2d"
+      "bytes": 2830,
+      "sha256": "5cbb4131bf7b84dcf78b0b29c7d203ea9af41617c0892cb7f7ba79f49fcef1b3"
     },
     {
       "path": "skills/assets/procurement-application/SKILL.md",
-      "bytes": 4998,
-      "sha256": "15113f6dcb46e9af820e7336335603e1d528e888947d0d7e3fa8027e79b4b0ba"
+      "bytes": 4875,
+      "sha256": "31fadf722c198448bd70d1647e38ab44f6c7978624c3b06c3df069c1a3d763fe"
     },
     {
       "path": "skills/assets/software-request/SKILL.md",
-      "bytes": 2795,
-      "sha256": "31ab9555c113b2fd96983e2f706da508ea4065b5bab1536b53dcf77b664bbc1b"
+      "bytes": 2693,
+      "sha256": "cac1b4da4d0b09e3e1b99c6b535aa9eef7450277a71c53b78cff12deff16d09c"
     },
     {
       "path": "skills/business/business-card/SKILL.md",
-      "bytes": 3559,
-      "sha256": "00cab1e5a1769a34a3616b313e92343c62834ae54b177eca0f0afb706e87a054"
+      "bytes": 3538,
+      "sha256": "144d5f311008e058edcf9facc9140b092d82ab439fc8a111db89b6615cdb2ffd"
     },
     {
       "path": "skills/business/business-trip-application/SKILL.md",
-      "bytes": 2204,
-      "sha256": "041569c05ac17044907986f6be205fb09d7158d800a4d21f449e02db5f482530"
+      "bytes": 2183,
+      "sha256": "24ca8008e92e2ca0523ca48396de4eff619fb4fbc57124dc39c22d5c7de7d16b"
     },
     {
       "path": "skills/business/contract/SKILL.md",
-      "bytes": 2171,
-      "sha256": "1603d2e3c0a942231c1b2219d2bb7fd4c7efd63643d8f1e2b526eb917fc48715"
+      "bytes": 2150,
+      "sha256": "4b3569267c78b0ca89fd35d52d4f2a9bdbedfb6443c04493bc12555d40328460"
     },
     {
       "path": "skills/business/listing/SKILL.md",
-      "bytes": 2465,
-      "sha256": "4ecfbbbf8c186cea70d6c0d094df594f08a38ee488ba3eb45514cb83b0e37bc8"
+      "bytes": 2444,
+      "sha256": "cbc329dc2d372997072e330043499cb5fffc187b4919aa3c83ab7f5da78c5602"
     },
     {
       "path": "skills/business/seal/SKILL.md",
-      "bytes": 2217,
-      "sha256": "55385f47f01a4cb24ee9bcd419908a63e078c689a749f9fd664b52dadec61b73"
+      "bytes": 2196,
+      "sha256": "fdfbae9684e416b37eb788a0078a501a863a40171861ef1ef1db9ef790575884"
     },
     {
       "path": "skills/finance/default-bank-change/SKILL.md",
-      "bytes": 7313,
-      "sha256": "0df98c48276855a3050195c00aa3aee3f943e1198d038987401ee10cc1e37a0b"
+      "bytes": 7256,
+      "sha256": "bedea3a612ba49c977db30c72baa8b90a8e402e665521c5900a948e9829cd6fc"
     },
     {
       "path": "skills/finance/expense-reimbursement/SKILL.md",
-      "bytes": 15617,
-      "sha256": "195012518801fa4027b3fa98bb291b2ab0eea4387c79431e18dc0484084728f1"
+      "bytes": 15532,
+      "sha256": "179df5d0f48080d757c9c74aac885559e3fb8b0955a0dd683c9dc782282774b7"
     },
     {
       "path": "skills/finance/external-expense-application/SKILL.md",
-      "bytes": 17591,
-      "sha256": "a7c6bc4d7478a43ac825bcd312ad4f1bb13c6850a716393ceaa027a272185a7f"
+      "bytes": 17503,
+      "sha256": "503d1d2474e7e98bbd8d1793311f24d7eb9982cc1a6bc116df1dec8c707670ec"
     },
     {
       "path": "skills/finance/meal-transport/SKILL.md",
-      "bytes": 12332,
-      "sha256": "9e157df10f2ea5c954b672ffc9a695a73962b5b633b9efceaa5984be9ae232f4"
+      "bytes": 12311,
+      "sha256": "5ca92afe7e609b797b74567ec18d0fbb4b796bdbb1d1e5a5adbecde55ee9b4c9"
     },
     {
       "path": "skills/finance/medical-checkup-reimbursement/SKILL.md",
-      "bytes": 8179,
-      "sha256": "5816e90e5625bd43cd26e826ab182154732a07198d508d8598441f54563cb4de"
+      "bytes": 8158,
+      "sha256": "8d4f9dfcaaf630379cdedb377f64f8a0e32b0ea49d7b94557c86e226213c5838"
     },
     {
       "path": "skills/finance/trip-expense-reimbursement/SKILL.md",
-      "bytes": 14284,
-      "sha256": "d2b56ab4d38d66d49b073976626d3e5228127fd66b65ad841a59a7063445576a"
+      "bytes": 14257,
+      "sha256": "72d7ba67e77af2ea1ea7efc6eb1fce958b04933450eb1d783e948a7f5b424693"
     },
     {
       "path": "skills/hr/employee-certificate/SKILL.md",

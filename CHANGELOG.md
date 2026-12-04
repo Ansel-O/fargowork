@@ -1,5 +1,14 @@
 # 更新记录
 
+## 3.4.7 — 认证恢复与说明精简 / Authentication recovery · 2026-12-04
+
+- 识别目录及其他读取中的明确认证失效；本地状态正常也能通过同一官方 CLI 重新授权。核对原公司与本人后，只重试失败的只读查询一次，沿同一草稿继续，不自动重放上传、提交或结果未知的操作。
+- Recognize explicit authentication failures during directory and other reads, and allow sign-in through the same official CLI even when local status appears ready. Verify the original company and user, retry only the failed read once, and continue the same draft. Never replay uploads, submissions or operations with unknown results automatically.
+- 统一14个正式流程的登录恢复说明，精简重复升级段；保留稳定入口、安装升级时一次本地激活核对、原对话衔接与24小时来源复用。本地 identity ready 不代表远端验证通过，不增加固定天数重登或办理前探针。
+- Share authentication-recovery instructions across the 14 supported workflows and shorten repeated upgrade guidance. Preserve the stable entry, one local activation check during installation or upgrade, current-chat handoff and 24-hour source reuse. Local identity readiness does not verify remote access; no fixed reauthentication schedule or extra preflight probe is added.
+
+业务计算、确认与防重、Moka分流保持。Business calculations, confirmation, duplicate-submission safeguards and Moka routing remain unchanged.
+
 ## 3.4.6 — 升级后对话衔接 / Continue after upgrading · 2026-12-04
 
 - 升级后优先在当前对话加载新版入口和已有事项对应的流程说明，并核对实际运行版本与登录状态；无法切换时主动提示新开对话并提供接续文字。仅安装／升级时检查一次，日常办理不增加检查步骤。

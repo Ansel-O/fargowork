@@ -5,7 +5,7 @@ description: 先核对本人支付公司、收款币种和项目归属，再生�
 
 # 费用报销申请表
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 本 Skill 办理费用报销，固定目标为 `FORM-6EB2E57A94CF4445BB28508DC45262E3MDDX`，workflow key 为 `expense_reimbursement`。不能当作出差报销、对外付款或餐费补贴的替代入口。
 
@@ -19,7 +19,7 @@ node scripts/fargowork.cjs requirements expense_reimbursement
 node scripts/fargowork.cjs review expense_reimbursement --input <绝对路径的UTF-8明细JSON>
 ```
 
-仅在 `status` 要求登录时引导本人完成官方登录。以下语义输入文件由 Agent 维护，不要求员工编辑 JSON、注册 MCP 或编写调用程序。按既定命令直接办理，仅缺失、冲突或执行失败时定向排查；合并询问员工能回答的缺项，不输出逐步技术报告。
+以下语义输入文件由 Agent 维护，不要求员工编辑 JSON、注册 MCP 或编写调用程序。按既定命令直接办理，仅缺失、冲突或执行失败时定向排查；合并询问员工能回答的缺项，不输出逐步技术报告。
 
 ## 先整理并确认明细
 

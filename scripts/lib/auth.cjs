@@ -36,18 +36,20 @@ async function token() {
   same(before, context());
   return t;
 }
-async function status() {
-  const s = context({optional: true});
+function statusValue(s) {
   return {status: s ? 'ready' : 'login_required', ...(s ? {actor: actorFrom(s)} : {}),
     businessDate: today(), timeZone: 'Asia/Shanghai'};
 }
+async function status() { return statusValue(context({optional: true})); }
 async function login() {
-  const current = await status();
-  if (current.status === 'ready') return current;
-  cli.run(['login'], {login: true});
-  const result = await status();
-  check(result.status === 'ready', 'LOGIN_NOT_COMPLETED');
-  return result;
+  const before = context({optional: true});
+  // Explicit login also repairs a locally ready session rejected by the server.
+  const result = cli.run(['login'], {login: true, ...(before ? {identity: before} : {})});
+  check((result?.ok === true || result?.success === true) && result.can_auto_use !== false, 'LOGIN_NOT_COMPLETED');
+  const after = context({optional: true});
+  check(after, 'LOGIN_NOT_COMPLETED');
+  if (before) same(before, after);
+  return statusValue(after);
 }
 async function logout() {
   cli.run(['logout']);

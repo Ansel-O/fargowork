@@ -5,7 +5,7 @@ description: 使用 FargoWork 和官方 OpenYida 为当前登录员工办理正�
 
 # 采购申请
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 从本文件位置向上三级确定包根，在包根运行以下命令。首次使用按[入口 Skill](../../../SKILL.md#首次安装)先安装官方 OpenYida CLI，再安装 FargoWork 附加包；后续复用官方登录态，无需注册 MCP 或启动 FargoWork Server。
 
@@ -16,7 +16,7 @@ node scripts/fargowork.cjs prepare procurement_application --input <绝对路径
 node scripts/fargowork.cjs preview <draftId>
 ```
 
-`login` 不属于常规办理序列。只有 `status` 明确要求登录时，才单独执行 `node scripts/fargowork.cjs login`，由员工完成官方授权。
+`login` 不属于每次办理的固定步骤；本地未登录或后续读取认证失效时，按上方统一恢复规则处理。
 
 **读取最终预览后必须停住，等待员工下一条明确确认。** 起初要求办理或提交，不代替看完预览后的确认。收到新确认后，才执行 `node scripts/fargowork.cjs submit <draftId> --confirm <本次preview返回的draftSha256>` 一次；需要回读时执行 `result <draftId>`。不要把准备、预览、提交合在一次命令里。
 
@@ -24,7 +24,7 @@ node scripts/fargowork.cjs preview <draftId>
 
 部门选择只向员工展示脚本提供的名称候选；`department_id` 等内部值由 Agent 从可信候选中对应填写，不要求员工提供或确认内部 ID。脚本没有候选时不猜值、不另查隐藏数据，按资料检查处理。
 
-先检查状态，只有需要时引导用户本人登录公司账号。读取 `requirements procurement_application` 后，收集以下业务信息：
+读取 `requirements procurement_application` 后，收集以下业务信息：
 
 - `reason`：申请事由；不替用户编造。
 - `purchase_method`：采购后报销或公司采购。

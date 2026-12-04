@@ -8,11 +8,9 @@
 
 正常入口优先读取安装器保存的 `currentFile`：默认 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`，或 `FARGOWORK_OPENYIDA_HOME/current.json`。读取其中 `command` 的 Node 与脚本绝对路径，并加载 `skillEntry` 及本流程 Skill；记录不存在时先用宿主保存的安装回执。只在记录不可用或路径失效时定向恢复安装，不扫描全部历史包或反复搜索运行时。此文件仅是安装位置，不代表登录状态。
 
-安装／升级后默认在原对话继续：先读取本次回执的 `skillEntry`，如已有办理事项再读对应流程新 Skill；弃用旧 `command` 引用，再执行本次 `activationCheck.command`。它使用新版完整启动命令调用 `doctor`；核对实际返回的 `version` 等于 `activationCheck.expectedVersion` 且 `identity` 为 `ready`，才说明已切换可继续。`status` 只核实身份，安装成功或登录成功都不能单独证明后续命令已切到新版。此检查只用于本次安装／升级衔接，日常不重复执行，不把命令、版本或检查报告交给员工。
+安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 都不证明远端认证有效；后续明确认证失败按[统一恢复规则](../SKILL.md#登录与认证恢复)重新授权，重试原失败只读查询一次。不要因本地 ready 跳过重登，也不要因目录失败要求新对话。
 
-身份未就绪按下表的登录或账号选择处理。公司目录失败是独立问题：核对实际错误，不自动归因为网络，也不因此要求新对话。只有宿主无法加载／执行新版，或按本次回执纠正一次后仍返回旧版，才提示：“新版已安装，但当前对话未能切换。请新建对话，我会给你一段接续说明。” 不循环安装或反复尝试旧路径。
-
-接续文字由 Agent 填好，包含本次 `currentFile` 的实际位置、已核实流程、已有 `draftId`、材料位置及待办。区分已保存草稿与仅在当前对话整理的未保存内容；没有保存回执不能说“草稿已保存”，不虚构路径或编号。新对话读取当前入口并继续原草稿；已提交或结果未知先 `result`，不自动重放最后一条命令或 `submit`。旧版草稿沿原恢复规则处理，确认和防重机制不变。HTML是否已生成与是否已呈现给用户分别核实，后者应有本次修订的页面呈现或可点击入口。
+只有新版入口无法加载／执行，或按本次回执纠正一次仍运行旧版，才提示新开对话并提供已核实的入口、流程、草稿、材料及待办。未保存如实标明；已提交或结果未知先查 `result`，不重放上传或提交。HTML是否已生成与是否已呈现给用户分别核实，后者应有本次修订的页面呈现或可点击入口。
 
 3.4财务页面应打开工具返回的 `detailEditor.url`（本机127.0.0.1地址），不要打开旧的file://HTML。页面到期或本机程序已退出时，在同一草稿执行 `editor <draftId>` 重新取得入口。宿主无法访问该地址或工具返回 `fallbackReason` 时，使用同草稿 `detailEditor.path` 的MD或口述修改，不反复安装依赖、不搜索下载目录。保存成功后 `read-edit` 回读；修订冲突说明草稿已有其他修改，应核对新旧内容，不覆盖。银行卡变更没有页面属于正常设计。
 
@@ -21,7 +19,8 @@
 | `NODE_22_REQUIRED`、`OPENYIDA_CLI_REQUIRED`、`SETUP_REQUIRED` | 按[入口 Skill](../SKILL.md)安装 Node.js 和官方 OpenYida，再从完整包根运行安装器。遵循公司 IT 规范，不提权或修改系统策略。 |
 | `OPENYIDA_VERSION_UNSUPPORTED` | 版本低于最低基线 `2026.10.16` 或格式无法识别时，记录当前版本并更新官方最新版：`npm install -g openyida@latest`。`2026.10.16`、`2026.10.19` 仅是历史兼容验证记录，不是安装白名单，不因未列入记录而降级。 |
 | `OPENYIDA_PROFILE_REQUIRED` | 用官方 `openyida auth profiles --json` 查看已有账号配置，由本人选择并执行 `openyida auth profile switch <auth_profile>`。不猜选账号、不复制凭据。 |
-| `OPENYIDA_LOGIN_REQUIRED`、`LOGIN_NOT_COMPLETED` | 通过本包 `login` 调用官方登录，由本人授权；已有有效登录时直接复用。不要循环重试扫码。 |
+| `OPENYIDA_LOGIN_REQUIRED`、明确认证失效／HTTP 401 | 按[认证恢复](../SKILL.md#登录与认证恢复)，通过当前入口 `login` 调用同一官方 CLI，由本人重新授权一次；核对原公司和本人后仅重试失败的只读查询一次，再沿同草稿继续。本地 ready 不跳过重登，写入及 unknown 不重放。 |
+| `LOGIN_NOT_COMPLETED` | 官方授权尚未完成，等待本人完成；不循环扫码、代授权或换账号试探。 |
 | `OPENYIDA_ENVIRONMENT_UNSUPPORTED`、`COMPANY_MISMATCH`、`IDENTITY_CHANGED` | 停止当前操作，核对官方选定的公司和账号。本包接受官方根域名或本公司的已知租户域名，不允许任意配置目标地址。切换账号后不能沿用原账号草稿。 |
 | `OPENYIDA_COMMAND_FAILED`、`OPENYIDA_PROVIDER_UNAVAILABLE`、权限或格式错误 | 先区分权限问题和实际接口不兼容；前者联系 IT，新版兼容问题附阶段、实际版本和错误码联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。不打印完整响应、翻凭据文件、换身份试探或扩大权限。 |
 | `PROCESS_PREVIEW_REQUIRED`、确认摘要不符 | 读取并展示当前草稿预览，停止操作，等本人下一条明确确认。旧授权、旧草稿和脚本读过预览都不代表本人已同意。 |
@@ -29,7 +28,7 @@
 | `DRAFT_SOURCE_REFRESH_REQUIRED`、`DRAFT_SOURCE_SNAPSHOT_CHANGED`、`DRAFT_SOURCE_SNAPSHOT_INVALID` | 提交所需来源未完整保存或本地快照异常，保留输入和材料，用 `refresh <draftId>` 恢复并核对差异；不在提交阶段自动联网重建整套资料。 |
 | `DRAFT_VERSION_CHANGED`、`DRAFT_REVISION_INCOMPLETE`、`BUSINESS_FACTS_CHANGED_REPREPARE` | 按返回的恢复入口继续同一草稿、展示预览；旧版草稿可用 `refresh` 迁移。已提交或结果未知先查询原结果，不能另建申请重提。 |
 | `WORKFLOW_CLIENT_UPDATE_REQUIRED` | 读取返回的实际运行版本、最低客户端版本、规则版本及阻断原因，不能凭聊天猜旧版或把规则patch升级说成不兼容。按需要更新完整包，最低版本不随最新版机械上调。 |
-| `DIRECTORY_UNAVAILABLE`、`DIRECTORY_DATA_INVALID` | 当前尚未取得可用公司目录；权限、返回格式、目录数据及访问失败均可能造成此结果，仅凭提示不能认定网络故障。保留已核实材料和草稿，暂停依赖目录的提交，按实际证据排查；不把它当作会话切换失败，不让员工通过新对话绕过。 |
+| `DIRECTORY_UNAVAILABLE`、`DIRECTORY_DATA_INVALID` | 尚未取得可用公司目录。明确认证失效应按上方登录恢复；其余按实际权限、网络、返回格式或目录数据证据排查，不笼统认定网络故障或反复重登。保留材料和草稿，暂停依赖目录的提交，不通过新对话绕过。 |
 | `check-update` 返回 `skipped` | 公开更新检查暂未成功，可继续办理；不声称已是最新版，不反复自动重试，不抵消已知的公司最低兼容要求。 |
 | `OPENYIDA_TARGET_UNVERIFIED` | 官方写前校验未通过，本次未发送业务提交。请 IT 核对固定目标；不得搜索其他表单代替。 |
 | `PAYMENT_COMPANY_NOT_FOUND`、`PAYMENT_SOURCE_MISSING` | 当前查询尚未取得可用的支付公司或财务资料，不代表记录未维护。由维护者核对读取权限、匹配条件和返回格式，确认实际原因后再分工；不要求员工新增记录或提供内部编码。保留材料、暂停提交；只读查询成功不代表草稿已保存。 |

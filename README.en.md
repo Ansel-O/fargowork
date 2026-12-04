@@ -12,6 +12,10 @@ Requires Windows, Node.js 22+, npm and the [official OpenYida CLI](https://githu
 
 After an upgrade, the agent switches to the new entry and continues in the current chat by default. If it cannot switch, it will tell you clearly and provide a handoff note so a new chat can continue the existing request.
 
+**New in 3.4.7:**
+
+Recognize explicit authentication failures even when local sign-in status still appears ready. Sign in again through the same official CLI, verify the account, retry the failed read and continue the existing draft. Keep 24-hour reference-data reuse and upgrade handoff in the current chat. Uploads and submissions are never replayed automatically.
+
 **New in 3.4.6:**
 
 After an upgrade, load the new entry in the current chat and verify the running version and sign-in status. If switching fails, clearly suggest a new chat and provide a handoff note. Continue from verified drafts, materials and pending work while preserving existing confirmation and duplicate-submission safeguards.

@@ -74,7 +74,7 @@ function supportForError(code) {
     return {nextAction:'preview_then_wait_for_user',message:'请先展示本次业务预览，等待员工明确确认后再提交。'};
   if (['BUSINESS_FACTS_CHANGED_REPREPARE','DRAFT_VERSION_CHANGED'].includes(code))
     return {nextAction:'prepare_then_preview',message:'草稿需要更新。重新准备并展示业务预览，等员工确认后再提交。'};
-  if (code === 'OPENYIDA_LOGIN_REQUIRED') return {nextAction:'official_login',message:'请使用官方 OpenYida 完成登录后继续。'};
+  if (code === 'OPENYIDA_LOGIN_REQUIRED') return {nextAction:'official_login',message:'需要完成官方登录才能继续；已保存的材料和草稿可在登录后接着办理。'};
   if (code === 'OPENYIDA_REFRESH_REQUIRED') return {nextAction:'official_refresh',message:'请先使用官方 OpenYida 刷新登录状态；未能恢复时再由本人登录。'};
   if (['ASSET_TEXT_INVALID','ASSET_NUMBER_INVALID','ASSET_AMOUNT_INVALID','ASSET_ITEMS_INVALID',
     'MEAL_INPUT_INVALID','MEAL_INPUT_CONFLICT','PAYMENT_INPUT_INVALID','PAYMENT_INPUT_CONFLICT','PAYMENT_RELATION_CONFLICT','PAYMENT_ACCOUNT_SOURCE_MISMATCH',

@@ -5,13 +5,13 @@ description: 先确定报销人公司及收款币种，再生成每条独立成�
 
 # 出差费用报销申请表
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 本 Skill 办理出差费用报销，workflow key 为 `trip_expense_reimbursement`，固定目标为 `FORM-FF467D1C65F940C2A7A65C6EA234BB95QVO8`。出差申请使用[正式出差](../../business/business-trip-application/SKILL.md)，一般费用报销使用[费用报销](../expense-reimbursement/SKILL.md)。
 
 优先遵守[公司维护源与个人选择](../../../references/FINANCE-DETAILS.md#公司维护源与个人选择)：汇率、币种、科目目录及差旅津贴标准按公司来源，口述、网络或 personal 不覆盖。项目科目可由员工合法改选，普通出差固定科目保持；差旅津贴允许的本次调整按下述规则保留。
 
-从本文件向上三级确定完整包根。首次使用按[入口 Skill](../../../SKILL.md#首次安装)准备官方 OpenYida CLI；以后复用官方登录态，仅在脚本要求时引导本人完成官方登录。
+从本文件向上三级确定完整包根。首次使用按[入口 Skill](../../../SKILL.md#首次安装)准备官方 OpenYida CLI；以后复用官方本人登录态，认证失败按上方统一规则恢复。
 
 ```text
 node scripts/fargowork.cjs status

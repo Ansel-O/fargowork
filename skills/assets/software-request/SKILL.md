@@ -5,7 +5,7 @@ description: 使用 FargoWork 和官方 OpenYida 为当前员工发起软件申�
 
 # 软件申请
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首个可核对草稿起24小时，编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 从本文件向上三级确定完整包根，在包根执行：
 
@@ -16,7 +16,7 @@ node scripts/fargowork.cjs prepare software_request --input <绝对路径的UTF-
 node scripts/fargowork.cjs preview <draftId>
 ```
 
-使用官方 OpenYida 当前本人登录，仅状态要求时登录，不注册 MCP。安装及统一规则见[入口](../../../SKILL.md)。
+复用官方 OpenYida 当前本人登录，不注册 MCP。
 
 按员工表达填写业务 JSON：`request_type` 为“申请／更改／取消”，`system_name` 为系统名称，`involves_amount` 为“是／否”，`user_or_department` 为使用人或部门，`remarks` 为需求备注。两组选项均无预设答案，不替员工猜选；字段遵循原表的可空规则。
 

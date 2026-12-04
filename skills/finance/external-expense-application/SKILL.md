@@ -5,7 +5,7 @@ description: 先确定支付公司、付款币种和项目归属，再生成紧�
 
 # 对外费用支出申请表
 
-升级后按[入口说明](../../../SKILL.md#首次安装)完成当前对话切换，重新加载本流程新版说明后继续；无法切换时由 Agent 明确提示新开对话并提供接续文字。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
+安装升级与原对话衔接见[入口](../../../SKILL.md#首次安装)；登录或后续读取认证失效按[统一恢复规则](../../../SKILL.md#登录与认证恢复)处理。草稿按[24小时复用与刷新](../../../references/WORKFLOW-DIRECTORY.md#办理行为)：首次 `review` 建草稿起24小时（待补资料也计时），编辑不续期、提交不全量重查；过期或用户要求用 `refresh <draftId>`，保留输入、材料和回执，展示并确认实际差异。
 
 普通对外费用或对外付款请求使用本 Skill，固定目标为 `FORM-0AE7D3E4C01D45AC97D8C68DF7FF6B6CH3LQ`。不能替换目标、借用其他流程字段或将旧测试草稿改投本表。
 
@@ -19,7 +19,7 @@ node scripts/fargowork.cjs requirements external_expense_application
 node scripts/fargowork.cjs review external_expense_application --input <绝对路径的UTF-8明细JSON>
 ```
 
-仅在 `status` 要求登录时，引导本人完成官方登录。按既定编排直接办理，仅缺失、冲突或执行失败时定向排查。按 `requirements` 和返回的 `needsInput` 收集必要业务资料，合并询问，不要求员工提供内部编号，也不输出执行日志。
+按既定编排直接办理，仅缺失、冲突或执行失败时定向排查。按 `requirements` 和返回的 `needsInput` 收集必要业务资料，合并询问，不要求员工提供内部编号，也不输出执行日志。
 
 ## 先整理并确认付款明细
 
