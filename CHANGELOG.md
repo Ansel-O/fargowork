@@ -1,5 +1,13 @@
 # 更新记录
 
+## 3.4.4 — 部门列表兼容 / Department list compatibility · 2026-12-04
+
+- 任职部门列表校验兼容集团标记 `-1`，避免其连带阻断使用正常任职部门的申请。共用解析及采购同类校验同步，保留部门顺序、名称对应、归属检查和现有确认步骤；其他负数及非数字格式继续拒绝。
+- Accept the group marker `-1` in employee-roster department lists so it no longer blocks applications using valid assigned departments. Update shared parsing and the equivalent procurement validation while preserving ordering, name matching, membership checks and existing confirmation steps. Other negative values and nonnumeric formats remain rejected.
+- 采购部门ID解析同时支持连接器的竖线分隔值，保留逗号及分项格式。Procurement department IDs also accept pipe-delimited connector values, preserving comma-separated and separate-entry formats.
+
+最低客户端要求与流程规则版本保持不变。Minimum client requirements and workflow rule versions are unchanged.
+
 ## 3.4.3 — 安装说明 / Installation guidance · 2026-11-13
 
 - 缺少官方OpenYida CLI时安装最新版，已有满足2026.10.16最低基线的安装先复用；2026.10.16和2026.10.19仅作历史兼容验证记录，较新版本不再因未列入白名单而被拒绝。新版实际接口不兼容时附版本反馈作者，不自动降级。业务流程及最低FargoWork客户端要求不变。

@@ -117,8 +117,8 @@ async function prepare(input,ctx) {
   const name=rosterValues(self,'sys00-name')[0];
   const office=rosterValues(self,'sys00-workPlace',true)[0];
   const main=String(rosterValues(self,'sys00-mainDeptId')[0]??'');
-  const departments=[...new Set(rosterValues(self,'sys00-deptIds').flatMap(x=>String(x).split(',')).map(x=>x.trim()))];
-  check(clean(name,160)&&clean(office,160)&&/^\d+$/.test(main)&&departments.every(x=>/^\d+$/.test(x))&&departments.includes(main),'PROCUREMENT_PROFILE_INCOMPLETE');
+  const departments=[...new Set(rosterValues(self,'sys00-deptIds').flatMap(x=>String(x).split(/[|,]/)).map(x=>x.trim()))];
+  check(clean(name,160)&&clean(office,160)&&/^\d+$/.test(main)&&departments.every(x=>/^(?:-1|\d+)$/.test(x))&&departments.includes(main),'PROCUREMENT_PROFILE_INCOMPLETE');
   const departmentId=missing(requested.department_id)?main:String(requested.department_id);
   check(departments.includes(departmentId),'PROCUREMENT_DEPARTMENT_NOT_ASSIGNED');
   const catalog=await ctx.query(CURRENCY,null,[currencySource.currencyField]);

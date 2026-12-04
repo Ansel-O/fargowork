@@ -130,7 +130,7 @@ function rosterDepartmentIds(map) {
     return String(value).split(/[|,;，；]/).map(v => v.trim()).filter(Boolean);
   }
   const result = [...new Set(entries.flatMap(e => expand(!absent(e.value) ? e.value : e.label)))];
-  check(result.length && result.every(id => /^\d+$/.test(id)), 'DEPARTMENT_MEMBERSHIP_INVALID');
+  check(result.length && result.every(id => /^(?:-1|\d+)$/.test(id)), 'DEPARTMENT_MEMBERSHIP_INVALID');
   return result;
 }
 function department(map, requested) {

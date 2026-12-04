@@ -1,6 +1,6 @@
 {
   "name": "fargowork",
-  "version": "3.4.3",
+  "version": "3.4.4",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 26092,
-      "sha256": "aa01dfb145eedb20ababd3809c94a664525e45d4923b6e3b43699a570a868f66"
+      "bytes": 27146,
+      "sha256": "bacc13991903378364637006ee0fda8a3547cddf885f660b940f3f4104d07011"
     },
     {
       "path": "LICENSE",
@@ -29,13 +29,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 7545,
-      "sha256": "e9289aafcfa093351d0ac00136793543ef69f69d938cb7fe046e831d11714259"
+      "bytes": 7576,
+      "sha256": "c87325f8bdc7357b02a28969d44de447932621a83490221c398a7269d1fa4109"
     },
     {
       "path": "README.md",
-      "bytes": 5672,
-      "sha256": "e215fd3de293b80ad03dfd860316569681abbd8169fa98a9e123be73b5a03605"
+      "bytes": 5698,
+      "sha256": "b0ee2430289798fa0706ba815f18ad47a4c572e6c1e9b0f7a8df6a5fe221db3a"
     },
     {
       "path": "SECURITY.md",
@@ -265,17 +265,17 @@
     {
       "path": "manifest.json",
       "bytes": 28308,
-      "sha256": "7472587d8778de1259987dfaf43f1e7623dc5ba2724f9b8fa81af549b4d1a62a"
+      "sha256": "2ae2ccd82318e890b3b4ec5b1535cbc222016fc5c1a3362d557fcc2a17f6c18e"
     },
     {
       "path": "package-lock.json",
       "bytes": 295,
-      "sha256": "806660043b0af0114ca04981ce84f3cac40fcf11de84d6373ce73c38d8f71867"
+      "sha256": "3416e1bf5c97aad49097a868d9c989d0f33bc2da1d49f4aabfcbee73fc3fc59d"
     },
     {
       "path": "package.json",
       "bytes": 241,
-      "sha256": "26152480c4c303fe2e619b3d0655c9fd5e03613988bcb2bb5c8547f0bc821484"
+      "sha256": "af582c9e149f184e82f1f6257f8cb66ff6808d71fb88525de3b9feafb55e23e1"
     },
     {
       "path": "references/ADAPTING.md",
@@ -819,8 +819,8 @@
     },
     {
       "path": "workflows/leave-trip-common.cjs",
-      "bytes": 10352,
-      "sha256": "72f92249475de65268e8ea7b3006dd297b1236ac36f7e04e1bcd4fd56829c79d"
+      "bytes": 10359,
+      "sha256": "60ebe4529c2abce224dae4edf8f03aa753c5f0f8feb12168f57d61611a49509c"
     },
     {
       "path": "workflows/leave/annual-leave-application.cjs",
@@ -859,8 +859,8 @@
     },
     {
       "path": "workflows/procurement-common.cjs",
-      "bytes": 13832,
-      "sha256": "276f8a7f1560c5407cc7dbd03ea8b3bfdb0c70a93f538b7a3527b6b0249d4e79"
+      "bytes": 13842,
+      "sha256": "f313834f57940224243e4c9c307c98f13f8327ceeceb6d0349dd4921079c2932"
     }
   ]
 }
