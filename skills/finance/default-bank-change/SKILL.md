@@ -47,7 +47,7 @@ node scripts/fargowork.cjs prepare default_bank_change --input <绝对路径的U
 
 准备完成后执行 `node scripts/fargowork.cjs preview <draftId>`，**在对话展示**完整申请的旧、新资料和实际变化。账号须让本人能核对全部数字；空值明确显示“未填写”或“清空”。不创建额外文件，不让员工确认隐藏字段。
 
-**展示后停止，等待本人对这份预览的新提交确认。** 最初“帮我换卡”不代替此确认；本流程只有这一次完整申请确认，不套用费用明细的两轮确认。修改资料后在同一草稿重新准备、预览并确认。
+按[最终提交确认](../../../SKILL.md#最终提交确认)，用当前对话语言问“申请已准备好，确认提交吗？”。**展示后停止，等待本人对这份预览的新提交确认。** 最初“帮我换卡”不代替此确认；本流程只有这一次完整申请确认，不套用费用明细的两轮确认。修改资料后在同一草稿重新准备、预览并确认。
 
 收到确认后执行 `node scripts/fargowork.cjs submit <draftId> --confirm <本次preview返回的draftSha256>` 一次，再用 `node scripts/fargowork.cjs result <draftId>` 核对结果。提交结果未知时只核查原草稿，不新建重提。成功简短报告结果及编号；内容回读未全部核对与提交失败分别说明。
 

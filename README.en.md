@@ -12,6 +12,10 @@ Requires Windows, Node.js 22+, npm and the [official OpenYida CLI](https://githu
 
 After an upgrade, the agent switches to the new entry and continues in the current chat by default. If it cannot switch, it will tell you clearly and provide a handoff note so a new chat can continue the existing request.
 
+**New in 3.4.8:**
+
+After showing the complete application, ask simply: “Your application is ready. Submit it?” A clear reply such as “Confirm,” “Submit,” or “Looks good, go ahead” in your language is enough; no exact phrase is required. Confirming details still means continuing preparation. Confirm the complete application once before submission.
+
 **New in 3.4.7:**
 
 Recognize explicit authentication failures even when local sign-in status still appears ready. Sign in again through the same official CLI, verify the account, retry the failed read and continue the existing draft. Keep 24-hour reference-data reuse and upgrade handoff in the current chat. Uploads and submissions are never replayed automatically.

@@ -1152,8 +1152,9 @@ async function runCommand(args, deps = {}) {
         ...(detailEditor?{detailEditor}:{}),
         nextAction: state.status === 'prepared' ? 'wait_for_user_reply' : 'result',
         ...(state.status === 'prepared' ? {
-          message: conversation?'在对话中展示这份完整申请，包含实际收款资料、归属、金额及附件；不要另开完整申请HTML。等待员工针对本次完整申请的新提交确认。此前的编辑、保存或明细确认不代替提交确认。'
-            :'向员工展示这份业务预览并结束本轮操作，等待员工下一条明确确认。此前提出申请或说提交，不代替此处确认。'
+          message: (conversation?'在对话中展示这份完整申请，包含实际收款资料、归属、金额及附件；不要另开完整申请HTML。等待员工针对本次完整申请的新提交确认。此前的编辑、保存或明细确认不代替提交确认。'
+            :'向员工展示这份业务预览并结束本轮操作，等待员工下一条明确确认。此前提出申请或说提交，不代替此处确认。')
+            +'按上下文理解自然语言确认，不要求固定回复；有修改先更新预览，意思不明确再澄清。'
         } : {})
       };
     }

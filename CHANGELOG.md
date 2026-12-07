@@ -1,5 +1,12 @@
 # 更新记录
 
+## 3.4.8 — 自然语言确认 / Natural confirmation · 2026-12-07
+
+- 展示完整申请后，用简短问题确认提交；接受当前语境中“确认”“提交”等明确答复及对应语种，不要求复述固定口令。14个正式流程与运行时提示同步，正常办理只提示当前需要确认的事项。
+- After showing the complete application, ask a short submission question and accept clear natural replies in the user's language. No exact phrase is required. Align all 14 production Skills and runtime guidance; keep routine prompts focused on the current decision.
+- 明细确认与最终提交确认仍分开；先完整预览，再取得新的确认，有修改先更新预览。确认摘要、提交防重、业务规则和最低客户端要求保持。
+- Keep detail confirmation separate from final submission consent. Show the complete preview before obtaining fresh confirmation, and update it after edits. Preview hashes, duplicate-submission safeguards, business rules and minimum client requirements are unchanged.
+
 ## 3.4.7 — 认证恢复与说明精简 / Authentication recovery · 2026-12-04
 
 - 识别目录及其他读取中的明确认证失效；本地状态正常也能通过同一官方 CLI 重新授权。核对原公司与本人后，只重试失败的只读查询一次，沿同一草稿继续，不自动重放上传、提交或结果未知的操作。

@@ -1,6 +1,6 @@
 {
   "name": "fargowork",
-  "version": "3.4.7",
+  "version": "3.4.8",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 30880,
-      "sha256": "29895739a37843a73598086b08b74eb9a8d3c95e4a61dd69dce6ec04e1e61efc"
+      "bytes": 31938,
+      "sha256": "93b5827bdcd0cf1b4a71fea05cb8fd2c4936132c73ebf05ab98283c766cbd89a"
     },
     {
       "path": "LICENSE",
@@ -29,13 +29,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 8673,
-      "sha256": "e2c1567d0397c468c57dc21bf0e828eedef093c776421d88a4f989f96a8f028d"
+      "bytes": 9039,
+      "sha256": "e5ad5948ba6520e80d5eaa82dd294c4d378ac264eaf5692a72b22c50680ba2e7"
     },
     {
       "path": "README.md",
-      "bytes": 6632,
-      "sha256": "2baab59067f85bd26c69400c4922987cd6dc173d4b136e5ed46bbee64fead728"
+      "bytes": 6952,
+      "sha256": "b1fd24c5b9dfe0a987d4594d08dfca98da1de8663892e894f7325ede535abd7d"
     },
     {
       "path": "SECURITY.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 23113,
-      "sha256": "d094930e71f87b7778382c1eef9e439c57755586bba99d2bc74c9cc19d4be018"
+      "bytes": 24220,
+      "sha256": "966d89814756a816406ef4656ae82306c3be6d8612f9ace188371f86b48b4a3c"
     },
     {
       "path": "assets/finance-detail-editor.html",
@@ -265,17 +265,17 @@
     {
       "path": "manifest.json",
       "bytes": 28308,
-      "sha256": "85193c51e9ffeb141ba0dccbcc3a2368a0a8571e15ace7aa13dfc929acc7c776"
+      "sha256": "51735e91ef47b384340b15761799da204c94cdd181d738b171df193043e9148f"
     },
     {
       "path": "package-lock.json",
       "bytes": 295,
-      "sha256": "fd30998d20d633e4f9195ca7a5c3a6947143f4fdb7ed3802bdb2a5f9792e6b05"
+      "sha256": "e88799b24de8939e1bdeb4cd3d06881059306cf110f4b742c0af8c6911f0ade8"
     },
     {
       "path": "package.json",
       "bytes": 241,
-      "sha256": "acd872c9e96b207712a9a0735b16686e412079e966c32d5f7bcf45322672884e"
+      "sha256": "f3fa9ba3b52f180333f79d68755c206106152c32e885f2fa7eeaa737f8cc145d"
     },
     {
       "path": "references/ADAPTING.md",
@@ -304,13 +304,13 @@
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",
-      "bytes": 12252,
-      "sha256": "6934dd32ecbc2b57eb276c6c3b748129e7d8d30456e4d06b907b08326158425b"
+      "bytes": 12530,
+      "sha256": "c5b9599b5818650d2fb07f07773cddd59375f8a23a4fd0c7a5fdaf343d2bf662"
     },
     {
       "path": "references/FINANCE-DETAILS.md",
-      "bytes": 29450,
-      "sha256": "62dd0530b7af1847460c17ef6af793463e025f7c76486402c5bda0644196e3a0"
+      "bytes": 29540,
+      "sha256": "06676aba9346749d1ebfaa4d134a715150d7537673c8a1d867d6408f51c9e69e"
     },
     {
       "path": "references/PERSONAL.md",
@@ -324,8 +324,8 @@
     },
     {
       "path": "scripts/fargowork.cjs",
-      "bytes": 72718,
-      "sha256": "11761661fda4d375c669f561f17632371afa1ebd4483b117c182989d4fd5cd59"
+      "bytes": 72853,
+      "sha256": "2717cec5821bb40bddf2146dd214791644c2640afcdb6dec87646f647e34602d"
     },
     {
       "path": "scripts/finance-editor-server.cjs",
@@ -534,73 +534,73 @@
     },
     {
       "path": "skills/assets/hardware-request/SKILL.md",
-      "bytes": 2830,
-      "sha256": "5cbb4131bf7b84dcf78b0b29c7d203ea9af41617c0892cb7f7ba79f49fcef1b3"
+      "bytes": 2966,
+      "sha256": "ef5013ccd1c7bbc9ab4d0d9f9854d8a539943176c7eebb25eabc7a239069a9ab"
     },
     {
       "path": "skills/assets/procurement-application/SKILL.md",
-      "bytes": 4875,
-      "sha256": "31fadf722c198448bd70d1647e38ab44f6c7978624c3b06c3df069c1a3d763fe"
+      "bytes": 5014,
+      "sha256": "9454241b7d1deb374273bce9e2e9f87df1876aee0b8a0a7467b11cea65ffd9c6"
     },
     {
       "path": "skills/assets/software-request/SKILL.md",
-      "bytes": 2693,
-      "sha256": "cac1b4da4d0b09e3e1b99c6b535aa9eef7450277a71c53b78cff12deff16d09c"
+      "bytes": 2829,
+      "sha256": "e868cd643563523736821fafb66c1295922223f671325af868b5054d6bebae2a"
     },
     {
       "path": "skills/business/business-card/SKILL.md",
-      "bytes": 3538,
-      "sha256": "144d5f311008e058edcf9facc9140b092d82ab439fc8a111db89b6615cdb2ffd"
+      "bytes": 3674,
+      "sha256": "699e8fef5b8dbae37553af690325000a811e97bf9f664360cec4992fac0a2f09"
     },
     {
       "path": "skills/business/business-trip-application/SKILL.md",
-      "bytes": 2183,
-      "sha256": "24ca8008e92e2ca0523ca48396de4eff619fb4fbc57124dc39c22d5c7de7d16b"
+      "bytes": 2313,
+      "sha256": "eedea16c380e604689727c597682a0a24df9dfb507226e18a644fe60e2ef4de6"
     },
     {
       "path": "skills/business/contract/SKILL.md",
-      "bytes": 2150,
-      "sha256": "4b3569267c78b0ca89fd35d52d4f2a9bdbedfb6443c04493bc12555d40328460"
+      "bytes": 2280,
+      "sha256": "e50c1d51e2ccbfdfb9003a303adb5bd9a0aa3418277f07516d9b74d1cc65c308"
     },
     {
       "path": "skills/business/listing/SKILL.md",
-      "bytes": 2444,
-      "sha256": "cbc329dc2d372997072e330043499cb5fffc187b4919aa3c83ab7f5da78c5602"
+      "bytes": 2580,
+      "sha256": "9212c495a7c5080b540a68f88fd3d212c65be0cccb1fa58a888c99e02e6b2754"
     },
     {
       "path": "skills/business/seal/SKILL.md",
-      "bytes": 2196,
-      "sha256": "fdfbae9684e416b37eb788a0078a501a863a40171861ef1ef1db9ef790575884"
+      "bytes": 2332,
+      "sha256": "6de4a49c397aff2b65fd7ef37471558d2fcde8bf3aebe6c95d6b96339cc80897"
     },
     {
       "path": "skills/finance/default-bank-change/SKILL.md",
-      "bytes": 7256,
-      "sha256": "bedea3a612ba49c977db30c72baa8b90a8e402e665521c5900a948e9829cd6fc"
+      "bytes": 7392,
+      "sha256": "d4f3f61553e15ee8720deb9403b4b98900b79d4b2270b43bbcbf0dba5d49fc4e"
     },
     {
       "path": "skills/finance/expense-reimbursement/SKILL.md",
-      "bytes": 15532,
-      "sha256": "179df5d0f48080d757c9c74aac885559e3fb8b0955a0dd683c9dc782282774b7"
+      "bytes": 15611,
+      "sha256": "def0e271c211150dcf048de8e4dcb440dbfd8f4a5eee2858760814667e240862"
     },
     {
       "path": "skills/finance/external-expense-application/SKILL.md",
-      "bytes": 17503,
-      "sha256": "503d1d2474e7e98bbd8d1793311f24d7eb9982cc1a6bc116df1dec8c707670ec"
+      "bytes": 17582,
+      "sha256": "a4f37ebc023b28065557f9aa314c7cedd3aab063bf446295fea240f18592f51c"
     },
     {
       "path": "skills/finance/meal-transport/SKILL.md",
-      "bytes": 12311,
-      "sha256": "5ca92afe7e609b797b74567ec18d0fbb4b796bdbb1d1e5a5adbecde55ee9b4c9"
+      "bytes": 12390,
+      "sha256": "12e87bb848b0e96b1a33a9a24c169d7a2d01f6fa733e41cf21f0f2c3ea7b1653"
     },
     {
       "path": "skills/finance/medical-checkup-reimbursement/SKILL.md",
-      "bytes": 8158,
-      "sha256": "8d4f9dfcaaf630379cdedb377f64f8a0e32b0ea49d7b94557c86e226213c5838"
+      "bytes": 8294,
+      "sha256": "ece612b46943e97e1090deff342bab6953d5fb2be878d5fe03111bf80cd9d630"
     },
     {
       "path": "skills/finance/trip-expense-reimbursement/SKILL.md",
-      "bytes": 14257,
-      "sha256": "72d7ba67e77af2ea1ea7efc6eb1fce958b04933450eb1d783e948a7f5b424693"
+      "bytes": 14336,
+      "sha256": "64e65e1d3160a5308c94e7a5bbc82e173fa1e5656aa7d10a12396119526dbb54"
     },
     {
       "path": "skills/hr/employee-certificate/SKILL.md",

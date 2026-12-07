@@ -26,6 +26,6 @@ node scripts/fargowork.cjs preview <draftId>
 
 办公场所、执行 IT 和 IT 主管由固定联动自动取得，不向员工展示或确认正常隐藏字段。只在问题确实影响办理时按[资料检查](../../../references/CHECKS.md)请员工协助。
 
-展示最终业务预览及附件名后，**停下来等待员工下一条明确确认**。收到确认才执行 `node scripts/fargowork.cjs submit <draftId> --confirm <本次preview返回的draftSha256>` 一次。最初的“帮我提交”不替代预览后的确认；修改使旧确认失效。结果未知时用 `result <draftId>` 核对，不自动重传或重提。
+展示最终业务预览及附件名后，按[最终提交确认](../../../SKILL.md#最终提交确认)，用当前对话语言问“申请已准备好，确认提交吗？”，**停下来等待员工下一条明确确认**。收到确认才执行 `node scripts/fargowork.cjs submit <draftId> --confirm <本次preview返回的draftSha256>` 一次。最初的“帮我提交”不替代预览后的确认；修改使旧确认失效。结果未知时用 `result <draftId>` 核对，不自动重传或重提。
 
 正常只输出必要问题、业务预览、提交结果与编号，不输出调用日志或技术报告。本 Skill 只发起固定软件流程，不处理审批、任意人员查询或其他表单。
