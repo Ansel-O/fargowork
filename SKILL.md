@@ -32,9 +32,11 @@ description: 官方 OpenYida CLI 的 FargoWork 附加技能包。办理固定公
 
 ## 登录与认证恢复
 
-复用官方 OpenYida 的本人登录态。本包 `status`、`doctor` 的 `identity` 以及官方 `auth status`／`login --check-only` 只反映本地状态；`ready` 不保证远端仍接受凭据。首次 `review`／`prepare` 已先读取公司目录，以这次既有读取判断能否继续，不加固定天数重登或额外探针。
+复用官方 OpenYida 的本人登录态。本包 `status`、`doctor` 的 `identity` 以及官方 `auth status`／`login --check-only` 只反映本地状态，`ready` 不保证远端仍接受凭据。
 
-`status` 要求登录，或后续读取明确返回 `OPENYIDA_LOGIN_REQUIRED`／认证失效（如 HTTP 401）时：
+**不要仅凭访问凭据（Access Token）的到期时间判断登录失效。** 即使 `expires_at` 已过或即将到期，也不要据此预告扫码、声称登录过期或主动重登。身份就绪时，照常执行本次办理已有的只读查询，如 `requirements` 或首次 `review`／`prepare` 中的公司目录读取。让 OpenYida 按需自动刷新凭据，读取成功就直接继续，不加固定天数重登或额外探针。
+
+仅当 `status` 返回 `login_required`，或业务读取的最终结果明确要求本人授权（`OPENYIDA_LOGIN_REQUIRED`）时，按以下步骤恢复。不要仅凭中间出现的 HTTP 401 要求登录。
 
 1. 简短告知“需要你完成官方登录后继续”，执行当前入口的 `login`，由同一官方 CLI 引导本人授权一次。本地仍为 `ready` 也不能跳过此次重新授权；不退出账号、不换 CLI、不读取或复制凭据。
 2. 核对恢复后的公司与本人仍与本次申请一致；不一致就停止，不能沿用原账号草稿。因读取认证失败而重登时，通过当前入口的 `directory` 重新核对原公司目录一次；成功后核对草稿状态，按流程沿同一草稿续办。尚未建稿则保留已整理材料；首次登录且没有失败读取时按原步骤办理。仍失败就保留进度，按 [DEBUG](references/DEBUG.md)处理，不循环授权。

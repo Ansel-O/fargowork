@@ -1,5 +1,10 @@
 # 更新记录
 
+## 3.4.10 — 减少不必要的登录提醒 / Fewer sign-in prompts · 2026-12-15
+
+- 助手不会仅因访问凭据到期就提醒你扫码。办理时，OpenYida 会在正常查询中按需刷新凭据。查询成功就继续，确实需要你重新授权时才提示登录。
+- An expired access token alone no longer prompts a sign-in reminder. OpenYida can refresh it during a routine lookup. If the lookup succeeds, the assistant continues. It asks you to sign in only when it needs your authorization.
+
 ## 3.4.9 — 草稿接续与流程回执 / Resume drafts and verify receipts · 2026-12-15
 
 - 新建或成功刷新的草稿可复用公司资料 48 小时。编辑不续期，旧草稿沿用原截止时间。需要最新汇率等资料时，可提前要求刷新。

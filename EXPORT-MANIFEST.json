@@ -1,6 +1,6 @@
 {
   "name": "fargowork",
-  "version": "3.4.9",
+  "version": "3.4.10",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 33427,
-      "sha256": "f359e45e2ecfdc5318c312a486b122344f5854c9f1ce06d3879fb3bdb3f0e5bd"
+      "bytes": 33937,
+      "sha256": "4dd87f50c97a36a6384de75f4df3eaaa2076dd9b67716b14c61f7578d399f2af"
     },
     {
       "path": "LICENSE",
@@ -29,13 +29,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 11547,
-      "sha256": "08eae2ccbefafc5beec466e31e0e55e4d47195449f8f04b4c47baf2b7abd88d6"
+      "bytes": 11795,
+      "sha256": "fd9c66d9783282ed53e4ac70458746772cf20fdc2a141a2cfc9fab28bc5aaee3"
     },
     {
       "path": "README.md",
-      "bytes": 9129,
-      "sha256": "a8053f20230225c80491a6e751bbdc743e297195ca1a79334ca9b5abc1c1aa3f"
+      "bytes": 9342,
+      "sha256": "c2609fbbd5b3ea84ecb1f04fcb9a1f9bb7181269f548c7bdf812a88073d437df"
     },
     {
       "path": "SECURITY.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 26167,
-      "sha256": "7d01d37473bfee0ec10563694321f46458fc6fb32cf1930c0d1346fbec2194ab"
+      "bytes": 26571,
+      "sha256": "c24f1736ae11db95fcff320836ae9480ae7c69d180a0d777b8b74ae24b72a8f2"
     },
     {
       "path": "assets/finance-account-picker.js",
@@ -269,18 +269,18 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 28479,
-      "sha256": "7482ac9aea09fa584c35eb4b3d573fad6cca4d8ade8ec52d932cd59b02303c42"
+      "bytes": 28481,
+      "sha256": "fc0ee9c31c16b7da16447009be806de32cf62c6f642393fba1aae9c8e57ada7c"
     },
     {
       "path": "package-lock.json",
-      "bytes": 295,
-      "sha256": "082b3a687c0942107281fc7bd4cea616838c78dbb823e1399b5e6df0ae05f1aa"
+      "bytes": 297,
+      "sha256": "8e2ddea0569be455fdae931ca74dc774a33f844229e0874a79b47c239fbe2ef5"
     },
     {
       "path": "package.json",
-      "bytes": 241,
-      "sha256": "636235d6defd4a7d51225d58d9186ac4d8d03b2529e3ff9abfe885fd5ab55f81"
+      "bytes": 242,
+      "sha256": "0e04ae0f39d9fa1e9698f318cb988f78f01ad51069b2b7b9d239ba8a6e19cfdb"
     },
     {
       "path": "references/ADAPTING.md",
@@ -304,8 +304,8 @@
     },
     {
       "path": "references/DEBUG.md",
-      "bytes": 9863,
-      "sha256": "8e969d9fd1a6c9291d4672dec97f5f0aa3c48b456f0b896dbb9c2211ecefefa4"
+      "bytes": 10171,
+      "sha256": "e0d218d2476c3ef5a40fd98128b04af4a6a297b06b8bdecee793fab30fcf2df7"
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",

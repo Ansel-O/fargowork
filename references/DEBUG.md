@@ -8,7 +8,9 @@
 
 正常入口优先读取安装器保存的 `currentFile`：默认 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`，或 `FARGOWORK_OPENYIDA_HOME/current.json`。读取其中 `command` 的 Node 与脚本绝对路径，并加载 `skillEntry` 及本流程 Skill；记录不存在时先用宿主保存的安装回执。只在记录不可用或路径失效时定向恢复安装，不扫描全部历史包或反复搜索运行时。此文件仅是安装位置，不代表登录状态。
 
-安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 只能确认本地可用。办理时沿用现有读取，不预报到期时间，不增加探测或定期登录。根据实际返回区分下表情形，不因目录失败要求换对话。
+安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 只能确认本地可用。根据实际返回区分下表情形，不因目录失败要求换对话。
+
+官方 `auth status` 中的 `expires_at` 只描述访问凭据的到期时间。即使本机时间已超过该值，只要身份就绪，就沿用办理所需的只读查询，让 OpenYida 按需自动刷新。以查询最终结果为准，成功就继续。不预报扫码，不额外探测、手动刷新凭据或定期登录。不要用上传、提交或重放写入来验证登录状态。
 
 同一员工反复被要求授权时，先核实是否一直使用同一台机器、系统账号和项目，机器人是否重建了运行环境。若官方报告了保存范围，`status` 的 `persistenceScope` 只会是 `user`（当前系统用户）、`project`（当前项目）、`process`（本次进程）、`sandbox`（当前沙箱）或 `attempt`（本次任务）。未提供时不要猜测。保存范围无法推断平台授权期限，48 小时仅指草稿内公司资料复用。升级时保留用户指定的数据目录，排查时不读取或搬运授权文件。
 

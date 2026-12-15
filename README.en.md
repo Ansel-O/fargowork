@@ -16,6 +16,10 @@ Requires Windows, Node.js 22+, npm and the [official OpenYida CLI](https://githu
 
 After an upgrade, the agent switches to the new entry and continues in the current chat by default. If it cannot switch, it will tell you clearly and provide a handoff note so a new chat can continue the existing request.
 
+**New in 3.4.10**
+
+An expired access token alone no longer prompts a sign-in reminder. OpenYida can refresh it during a routine lookup. If the lookup succeeds, the assistant continues. It asks you to sign in only when it needs your authorization.
+
 **New in 3.4.9**
 
 - New and refreshed drafts reuse company data for 48 hours. Editing keeps the existing deadline. Earlier drafts retain their original expiry. You can request fresh data at any time.
