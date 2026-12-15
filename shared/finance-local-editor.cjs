@@ -5,9 +5,10 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {spawn}=require('node:child_process');
 const {check,read,write,digest,safeCode}=require('../scripts/lib/common.cjs');
+const {sourceExpiryMs}=require('../scripts/lib/draft-snapshot.cjs');
 const Editor=require('./finance-detail-editor.cjs'),Markdown=require('./finance-markdown.cjs');
 const VERSION=require('../package.json').version;
-const PROTOCOL=1,MAX_FILE=8*1024*1024,MAX_BODY=1024*1024,MAX_LIFE=24*60*60*1000,IDLE=2*60*60*1000;
+const PROTOCOL=1,MAX_FILE=8*1024*1024,MAX_BODY=1024*1024,SERVER_MAX_LIFE=24*60*60*1000,IDLE=2*60*60*1000;
 const runtimeName='editor-local-runtime.json';
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const sessionPattern=/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/session\/([a-f0-9]{48})\/$/;
@@ -58,7 +59,7 @@ function currentDraft(dir,binding) {
   const sourceFile=path.join(dir,'source-snapshot.json');
   if(fs.existsSync(sourceFile)) {
     const source=JSON.parse(localFile(sourceFile));
-    const expires=source.expiresAt?Date.parse(source.expiresAt):Date.parse(source.startedAt||source.capturedAt)+MAX_LIFE;
+    const expires=sourceExpiryMs(source);
     check(Number.isFinite(expires)&&Date.now()<expires,'PROCESS_DRAFT_EXPIRED');
   }
   const content=localFile(binding.target),fileHash=hash(content);
@@ -69,10 +70,12 @@ function publicError(error) {
   const conflict=['DETAIL_EDITOR_REVISION_CONFLICT','DETAIL_EDITOR_TARGET_MISMATCH'].includes(code);
   const message=conflict?'草稿已更新，请重新打开明细后再修改，当前修改尚未保存。'
     :code==='DRAFT_BUSY_OR_INTERRUPTED'?'Agent 正在处理这份草稿，请稍后再保存。'
-    :code==='PROCESS_DRAFT_EXPIRED'?'草稿已到期，请告诉 Agent 刷新后继续。'
+    :code==='PROCESS_DRAFT_EXPIRED'?'草稿资料需要刷新，本次修改未保存。请保留本页，回到对话刷新原草稿。'
+    :code==='DETAIL_EDITOR_SESSION_EXPIRED'?'明细页已到期，本次修改未保存。请保留本页，回到对话重新打开原单明细。'
     :code==='DETAIL_EDITOR_DRAFT_CLOSED'?'这份申请已进入提交阶段，不能再保存修改。'
     :'修改未保存，请保留页面内容并告诉 Agent，或改用原 MD 明细。';
-  return {status:conflict?409:code==='DRAFT_BUSY_OR_INTERRUPTED'?423:code==='PROCESS_DRAFT_EXPIRED'?410:400,
+  const expired=code==='PROCESS_DRAFT_EXPIRED'||code==='DETAIL_EDITOR_SESSION_EXPIRED';
+  return {status:conflict?409:code==='DRAFT_BUSY_OR_INTERRUPTED'?423:expired?410:400,
     body:{ok:false,code,message}};
 }
 function encodePage(html) {
@@ -80,13 +83,13 @@ function encodePage(html) {
   return {html:html.replace(/<script(\s[^>]*|)>/g,(tag,attrs)=>/\btype=["']application\/json["']/.test(attrs||'')?tag:tag.slice(0,-1)+` nonce="${nonce}">`),
     csp:`default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`};
 }
-async function startServer({dir,ttlMs=MAX_LIFE,idleMs=IDLE,persist=true}={}) {
+async function startServer({dir,ttlMs=SERVER_MAX_LIFE,idleMs=IDLE,persist=true}={}) {
   dir=path.resolve(dir);const binding=draftFiles(dir),token=crypto.randomBytes(24).toString('hex');
   withDraftLock(dir,()=>currentDraft(dir,binding));
   const route='/session/'+token+'/',startedAt=Date.now();
   const sourceFile=path.join(dir,'source-snapshot.json');
-  const sourceExpiry=fs.existsSync(sourceFile)?Date.parse(read(sourceFile).expiresAt):NaN;
-  const expiresAt=Math.min(startedAt+Math.min(ttlMs,MAX_LIFE),Number.isFinite(sourceExpiry)?sourceExpiry:Infinity);
+  const sourceExpiry=fs.existsSync(sourceFile)?sourceExpiryMs(read(sourceFile)):NaN;
+  const expiresAt=Math.min(startedAt+Math.min(ttlMs,SERVER_MAX_LIFE),Number.isFinite(sourceExpiry)?sourceExpiry:Infinity);
   let origin,lastActivity=startedAt,timer;
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
     'X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()'};
@@ -99,7 +102,8 @@ async function startServer({dir,ttlMs=MAX_LIFE,idleMs=IDLE,persist=true}={}) {
       check(request.headers.host===origin.slice(7),'DETAIL_EDITOR_HOST_INVALID');
       check(!request.headers.origin||request.headers.origin===origin,'DETAIL_EDITOR_ORIGIN_INVALID');
       check(!request.headers['sec-fetch-site']||request.headers['sec-fetch-site']!=='cross-site','DETAIL_EDITOR_ORIGIN_INVALID');
-      check(Date.now()<expiresAt,'PROCESS_DRAFT_EXPIRED');
+      const now=Date.now();
+      check(now<expiresAt,now>=sourceExpiry?'PROCESS_DRAFT_EXPIRED':'DETAIL_EDITOR_SESSION_EXPIRED');
       const pathname=request.url;
       if(![route,route+'health',route+'save'].includes(pathname))return send(response,404,{ok:false,code:'NOT_FOUND'});
       lastActivity=Date.now();
@@ -135,7 +139,7 @@ async function startServer({dir,ttlMs=MAX_LIFE,idleMs=IDLE,persist=true}={}) {
         const before=Editor.applyEdit({document:current.document,edit:Markdown.parse(current.document,current.content),
           currentRevision:current.document.baseRevision});
         if(digest(applied)===digest(before))return {ok:true,saved:true,unchanged:true,version:current.version,
-          fileHash:current.fileHash,message:'明细没有变化，可以告诉 Agent 继续。'};
+          fileHash:current.fileHash,message:'明细没有变化。回到对话，直接说下一步即可。'};
         const content=Markdown.renderEdited(current.document,applied);
         check(Buffer.byteLength(content,'utf8')<=MAX_FILE,'DETAIL_EDITOR_FILE_TOO_LARGE');
         // Verify the same import that read-edit will consume before replacing
@@ -147,7 +151,7 @@ async function startServer({dir,ttlMs=MAX_LIFE,idleMs=IDLE,persist=true}={}) {
         atomicText(binding.target,content,current.content);
         const latest=currentDraft(dir,binding);
         return {ok:true,saved:true,version:latest.version,fileHash:latest.fileHash,
-          message:'已保存。请告诉 Agent“改好了”，回读核对后继续。'};
+          message:'已保存。回到对话，直接说下一步即可。'};
       });
       send(response,200,saved);
     }catch(error){const failure=publicError(error);if(!response.headersSent)send(response,failure.status,failure.body);else response.destroy();}

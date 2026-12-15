@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {registeredTarget, assertTargetStartAllowed} = require('./policy.cjs');
+const {validDraftDuration} = require('./draft-snapshot.cjs');
 
 function fail(code) {
   const error = new Error(code);
@@ -163,7 +164,7 @@ function createProcessTrial({ client, appType, formUuid, processCode, stateDir,
       const day = validUntil ? validBusinessDate : businessDate(instant);
       if(validUntil) {
         const start=Date.parse(draftStartedAt),end=Date.parse(validUntil);
-        if(!Number.isFinite(start)||!Number.isFinite(end)||end-start!==24*3600000
+        if(!Number.isFinite(start)||!Number.isFinite(end)||!validDraftDuration(end-start)
           ||instant.getTime()<start||instant.getTime()>=end||!/^\d{4}-\d{2}-\d{2}$/.test(day)) fail('PROCESS_DRAFT_EXPIRED');
       } else if (validBusinessDate !== undefined && validBusinessDate !== day) fail('PROCESS_DRAFT_DATE_INVALID');
       let actor;
@@ -220,6 +221,8 @@ function createProcessTrial({ client, appType, formUuid, processCode, stateDir,
         // Every transport/ambiguous result keeps the durable unknown state.
         if (error.code === 'OPENYIDA_TARGET_UNVERIFIED' && error.sideEffectState === 'none') {
           atomicWrite(stateFile, state);
+          // Report the failed read only after the unsent draft is durable again.
+          if (error.preflightCode && require('./official-cli.cjs').isReadFailure(error.preflightCode)) fail(error.preflightCode);
           throw error;
         }
         fail('PROCESS_SUBMISSION_UNKNOWN_DO_NOT_RETRY');

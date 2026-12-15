@@ -2,6 +2,7 @@
   "key": "trip_expense_reimbursement",
   "title": "出差费用报销申请表",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m41cj93z",
   "target": {
     "formUuid": "FORM-FF467D1C65F940C2A7A65C6EA234BB95QVO8",
     "processCode": "TPROC--E9666S911C0RSLUAAN5Y44DAIQ912BTFIDL4M3"

@@ -7,7 +7,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {check, digest, read, write} = require('./common.cjs');
-const TTL_MS = 24 * 60 * 60 * 1000;
+const TTL_MS = 48 * 60 * 60 * 1000;
+const LEGACY_TTL_MS = 24 * 60 * 60 * 1000;
+// Reopening a draft must honor the deadline it was originally given.
+function sourceExpiryMs(state) {
+  return state.expiresAt ? Date.parse(state.expiresAt) : Date.parse(state.startedAt || state.capturedAt) + TTL_MS;
+}
+function validDraftDuration(ms) {
+  return ms === TTL_MS || ms === LEGACY_TTL_MS;
+}
 const clone = value => structuredClone(value);
 const identity = actor => ({userid:actor.userid, corp_id:actor.corp_id});
 const dateAt = instant => new Date(instant + 8 * 3600000).toISOString().slice(0,10);
@@ -34,7 +42,7 @@ function createDraftSnapshot({stateDir,workflow,actor,now=Date.now,legacy=false,
   if(!state || refresh) reset();
   function assertValid() {
     const at=now(),start=Date.parse(state.startedAt||state.capturedAt);
-    const end=state.expiresAt?Date.parse(state.expiresAt):start+TTL_MS;
+    const end=sourceExpiryMs(state);
     check(Number.isFinite(at)&&Number.isFinite(start)&&Number.isFinite(end)&&at>=start,
       'DRAFT_SOURCE_CLOCK_INVALID');
     check(at<end,'PROCESS_DRAFT_EXPIRED');
@@ -108,4 +116,4 @@ function differences(before,after,prefix='') {
   }
   return [{field:prefix,before:before??null,after:after??null}];
 }
-module.exports={TTL_MS,createDraftSnapshot,bindRuntime,differences};
+module.exports={TTL_MS,sourceExpiryMs,validDraftDuration,createDraftSnapshot,bindRuntime,differences};

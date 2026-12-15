@@ -40,7 +40,7 @@ function supportForError(code) {
   if(code==='WORKFLOW_CLIENT_UPDATE_REQUIRED')
     return {nextAction:'update_client',message:'当前版本不满足该流程的最低客户端或规则兼容要求。保留材料和草稿，更新完整 FargoWork 包后继续；不能手改版本号放行。'};
   if(code==='PROCESS_DRAFT_EXPIRED')
-    return {nextAction:'refresh_draft',message:'草稿的 24 小时有效期已结束，输入和材料已保留。请刷新公司资料，核对变化后继续。'};
+    return {nextAction:'refresh_draft',message:'草稿里的公司资料需要刷新。已保留填写内容和材料，刷新后核对变化即可继续。'};
   if(['DRAFT_REFRESH_REQUIRED','DRAFT_SOURCE_REFRESH_REQUIRED','DRAFT_SOURCE_SNAPSHOT_CHANGED','DRAFT_SOURCE_SNAPSHOT_INVALID'].includes(code))
     return {nextAction:'refresh_draft',message:'这份草稿需要刷新公司资料才能继续。保留输入、材料和已有上传结果，刷新后只核对发生变化的内容。'};
   if(/^DIRECTORY_/.test(code))
@@ -74,8 +74,36 @@ function supportForError(code) {
     return {nextAction:'preview_then_wait_for_user',message:'请先展示本次业务预览，等待员工明确确认后再提交。'};
   if (['BUSINESS_FACTS_CHANGED_REPREPARE','DRAFT_VERSION_CHANGED'].includes(code))
     return {nextAction:'prepare_then_preview',message:'草稿需要更新。重新准备并展示业务预览，等员工确认后再提交。'};
-  if (code === 'OPENYIDA_LOGIN_REQUIRED') return {nextAction:'official_login',message:'需要完成官方登录才能继续；已保存的材料和草稿可在登录后接着办理。'};
-  if (code === 'OPENYIDA_REFRESH_REQUIRED') return {nextAction:'official_refresh',message:'请先使用官方 OpenYida 刷新登录状态；未能恢复时再由本人登录。'};
+  if (code === 'INSTALL_DATA_ROOT_MISMATCH')
+    return {nextAction:'restore_data_root',message:'未切换版本。请恢复原数据目录设置后再更新，沿用已有偏好和草稿。'};
+  if (code === 'OPENYIDA_LOGIN_REQUIRED')
+    return {nextAction:'official_login',message:'需要本人通过钉钉授权一次。完成后可沿用已保存的材料和草稿。'};
+  if (code === 'LOGIN_NOT_COMPLETED')
+    return {nextAction:'complete_login',message:'暂未确认授权完成。请先核对本次钉钉授权结果。'};
+  if (code === 'OPENYIDA_AUTH_STORE_DENIED')
+    return {contact:'IT',nextAction:'check_auth_storage',message:'当前环境无法读取已有授权。请联系 IT 核对授权存储的访问权限。'};
+  if (code === 'OPENYIDA_AUTH_NOT_SAVED')
+    return {contact:'IT',nextAction:'check_auth_storage',message:'本次授权未能保存。请联系 IT 检查当前环境能否保存授权。'};
+  if (code === 'OPENYIDA_HOST_AUTH_REQUIRED')
+    return {contact:'IT',nextAction:'restore_host_auth',message:'当前运行环境需要提供钉钉授权。请联系 IT 恢复原账号的授权。'};
+  if (code === 'OPENYIDA_PROFILE_NOT_FOUND')
+    return {nextAction:'select_profile',message:'当前环境找不到上次选择的账号。请先核对原账号是否可用。'};
+  if (code === 'OPENYIDA_PROFILE_REQUIRED')
+    return {nextAction:'select_profile',message:'请先选择本次要使用的本人钉钉账号。'};
+  if (['IDENTITY_CHANGED','COMPANY_MISMATCH'].includes(code))
+    return {nextAction:'check_identity',message:'当前账号或公司与本次办理所需的身份不符。请先核对原账号和公司。'};
+  if (code === 'AUTH_STATUS_UNAVAILABLE')
+    return {contact:'IT',nextAction:'check_auth_status',message:'暂时无法确认登录状态。请联系 IT 检查当前运行环境。'};
+  if (code === 'OPENYIDA_REFRESH_REQUIRED')
+    return {nextAction:'official_refresh',message:'请先通过 OpenYida 刷新授权。仅在明确提示需要本人授权时登录。'};
+  if (code === 'OPENYIDA_REFRESH_FAILED')
+    return {nextAction:'retry_read',message:'暂时无法刷新钉钉授权。请稍后再核对资料。'};
+  if (code === 'OPENYIDA_NETWORK_FAILED')
+    return {nextAction:'retry_read',message:'暂时无法连接服务。请在网络恢复后再核对资料。'};
+  if (code === 'OPENYIDA_PERMISSION_DENIED')
+    return {contact:'IT',nextAction:'check_access',message:'当前账号的访问请求被拒绝。请联系 IT 核对访问权限。'};
+  if (code === 'OPENYIDA_TARGET_UNVERIFIED')
+    return {contact:'IT',nextAction:'check_process_target',message:'未能核对申请表，本次未提交。请联系 IT 确认流程配置。'};
   if (['ASSET_TEXT_INVALID','ASSET_NUMBER_INVALID','ASSET_AMOUNT_INVALID','ASSET_ITEMS_INVALID',
     'MEAL_INPUT_INVALID','MEAL_INPUT_CONFLICT','PAYMENT_INPUT_INVALID','PAYMENT_INPUT_CONFLICT','PAYMENT_RELATION_CONFLICT','PAYMENT_ACCOUNT_SOURCE_MISMATCH',
     'REIMBURSEMENT_INPUT_INVALID','REIMBURSEMENT_INPUT_CONFLICT','FINANCE_DETAILS_INPUT_INVALID','FINANCE_DETAILS_INPUT_CONFLICT',

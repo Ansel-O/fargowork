@@ -36,7 +36,7 @@ button:hover{background:#eef4fb}button:disabled{cursor:default;opacity:.45}.prim
   <div class="eyebrow">FARGOWORK / 申请明细</div>
   <h1 id="title">申请明细</h1>
   <p class="muted">可以直接修改下方内容，也可以回到对话告诉 Agent 要改什么。两种方式更新同一份申请。</p>
-  <div class="notice"><strong>只需修改明细，总额会自动重算。</strong>改好后点击“保存修改”或按 Ctrl+S，再告诉 Agent“改好了”。保存只更新本机草稿，确认后才会提交申请。</div>
+  <div class="notice"><strong>只需修改明细，总额会自动重算。</strong>点击“保存修改”或按 Ctrl+S（Mac 用 ⌘S），回到对话直接说下一步。保存只更新本机草稿。</div>
   <section id="needs" class="notice" hidden></section>
   <section class="card"><div class="head"><h2 id="main-heading">公司、币种与项目</h2></div><div id="main-fields" class="grid"></div></section>
   <section id="summary-section" class="card"><div class="head"><h2>当前核算结果</h2><span class="hint">代码即时计算 · 使用本草稿已取得的公司资料</span></div><div id="summary" class="summary"></div><p id="calculation-notice" class="hint" role="status"></p></section>
@@ -45,7 +45,7 @@ button:hover{background:#eef4fb}button:disabled{cursor:default;opacity:.45}.prim
   <section id="materials-section" class="card"><div class="head"><h2>材料与对应明细</h2><span class="hint">补充新材料请交给 Agent</span></div><div id="materials"></div></section>
   <p class="hint">计算使用本草稿已取得的公司资料。候选不完整时请告诉 Agent；也可以直接口述需要修改的内容。</p>
 </main>
-<div class="footer"><div><p id="status" role="status" aria-live="polite">请核对明细；有修改时保存，再告诉 Agent“改好了”。</p><button class="primary" id="save" type="button">保存修改</button></div></div>
+<div class="footer"><div><p id="status" role="status" aria-live="polite">请核对明细，有修改时保存后回到对话继续。</p><button class="primary" id="save" type="button">💾 保存修改</button></div></div>
 <!--FARGOWORK_EDITOR_DATA-->
 <script>
 'use strict';
@@ -57,7 +57,7 @@ let saveVersion=documentData.localSave?.version,unsaved=false,saving=false,editS
 const $=id=>document.getElementById(id);
 function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
 function pretty(value){return value===null||value===undefined||value===''?'未填写':typeof value==='object'?JSON.stringify(value,null,2):String(value);}
-function dirty(){unsaved=true;editSequence++;recalculate();$('status').textContent='有修改尚未保存。保存后告诉 Agent“改好了”，再核对一次。';}
+function dirty(){unsaved=true;editSequence++;recalculate();$('status').textContent='有修改尚未保存。';}
 function rowId(){return 'row-'+(globalThis.crypto?.randomUUID?crypto.randomUUID():Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join(''));}
 function projectVisibility(){document.querySelectorAll('[data-project]').forEach(node=>{node.hidden=state.main.is_project!==true;});}
 function control(field,values,options){
@@ -230,7 +230,7 @@ async function saveEdit(){
     if(!response.ok||!result.ok||result.saved!==true||typeof result.version!=='string')
       throw new Error(result.message||'SAVE_FAILED');
     saveVersion=result.version;unsaved=sequence!==editSequence;
-    $('status').textContent=unsaved?'已保存刚才的修改；还有新修改未保存。':'已保存到原草稿。请告诉 Agent“改好了”，回读核对后继续。';
+    $('status').textContent=unsaved?'刚才的修改已保存，还有新修改未保存。':'已保存。回到对话，直接说下一步即可。';
   }catch(error){
     $('status').textContent='尚未确认保存成功，页面中的修改仍保留。请告诉 Agent 检查原草稿，或改用 MD／口述修改。';
   }finally{clearTimeout(timer);saving=false;$('save').disabled=false;}

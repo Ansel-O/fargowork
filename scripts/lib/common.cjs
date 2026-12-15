@@ -10,10 +10,10 @@ function check(ok, code) {
     throw e;
   }
 }
-function dataRoot() {
+function dataRoot({create = true} = {}) {
   const base = process.env.FARGOWORK_OPENYIDA_HOME || path.join(process.env.LOCALAPPDATA || path.join(require('node:os').homedir(), '.local', 'share'), 'FargoWorkOpenYida');
   check(path.isAbsolute(base), 'STATE_DIRECTORY_INVALID');
-  fs.mkdirSync(base, {
+  if (create) fs.mkdirSync(base, {
     recursive: true,
     mode: 0o700
   });

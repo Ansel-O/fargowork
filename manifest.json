@@ -1,6 +1,6 @@
 {
   "name": "fargowork-openyida-skills",
-  "version": "3.4.8",
+  "version": "3.4.9",
   "files": [
     {
       "path": ".gitignore",
@@ -14,63 +14,68 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 9039,
-      "sha256": "e5ad5948ba6520e80d5eaa82dd294c4d378ac264eaf5692a72b22c50680ba2e7"
+      "bytes": 11547,
+      "sha256": "08eae2ccbefafc5beec466e31e0e55e4d47195449f8f04b4c47baf2b7abd88d6"
     },
     {
       "path": "README.md",
-      "bytes": 6952,
-      "sha256": "b1fd24c5b9dfe0a987d4594d08dfca98da1de8663892e894f7325ede535abd7d"
+      "bytes": 9129,
+      "sha256": "a8053f20230225c80491a6e751bbdc743e297195ca1a79334ca9b5abc1c1aa3f"
     },
     {
       "path": "SKILL.md",
-      "bytes": 24220,
-      "sha256": "966d89814756a816406ef4656ae82306c3be6d8612f9ace188371f86b48b4a3c"
+      "bytes": 26167,
+      "sha256": "7d01d37473bfee0ec10563694321f46458fc6fb32cf1930c0d1346fbec2194ab"
+    },
+    {
+      "path": "assets/finance-account-picker.js",
+      "bytes": 8790,
+      "sha256": "c4638f8b494538bcf993099a85de045c3b475cf8c50c6980bae6ac33d776f6f6"
     },
     {
       "path": "assets/finance-detail-editor.html",
-      "bytes": 23087,
-      "sha256": "ea85e251a33748196f6c67b6f7f0a1aa3e59707770fc24487251f9f77ee3ac54"
+      "bytes": 22975,
+      "sha256": "75451e0b3b437f09810580382c7fb676ed6232bb2f44590bf73281dd04b75f41"
     },
     {
       "path": "assets/finance-expense-detail-editor.html",
-      "bytes": 18008,
-      "sha256": "f7e193d2638ae02cbf50ada6b966101a962647ef562af15b5fdfd82e6de6d594"
+      "bytes": 16407,
+      "sha256": "834c2e8a06d79c3686ccb4404015eaa91bfc65213a56974a2cbc32d1f030fa1d"
     },
     {
       "path": "assets/finance-expense-details.md",
-      "bytes": 556,
-      "sha256": "7796d3195b487e27ffd5ad8165a74b434c570ed419139f101b5c03944bdb5b3e"
+      "bytes": 472,
+      "sha256": "93a973d821b27689a4a6ef1775bb5cbbb2d0d8ef1268bf859ae12d6acb40c444"
     },
     {
       "path": "assets/finance-meal-detail-editor.html",
-      "bytes": 11976,
-      "sha256": "e29078c6633af9876883d2645a782da82f6cccb3185daf36f27ffd6e79b9cdef"
+      "bytes": 13600,
+      "sha256": "76fdcf079f6f1bd1da7472a4e520b1306e027638d0a2810e7dd861e19d963676"
     },
     {
       "path": "assets/finance-meal-details.md",
-      "bytes": 239,
-      "sha256": "e8182512938356a038a3a24af7e8ea535dadd155dfb532ff988b8d0877aa1724"
+      "bytes": 290,
+      "sha256": "59ad113ad4e3891f74015f27d18639d811980d664ae4e79b22d16488d275e621"
     },
     {
       "path": "assets/finance-payment-detail-editor.html",
-      "bytes": 17547,
-      "sha256": "08dce55c561215b350bd1bffcb6b33df582c98c449400637b0d89da7015321e5"
+      "bytes": 15931,
+      "sha256": "7f49e5ead99a5d8e0613767c6ea01bf5cbf449f3d9cf53134db4abbfdaccc0d4"
     },
     {
       "path": "assets/finance-payment-details.md",
-      "bytes": 687,
-      "sha256": "3fc6cd9caf77e587e1fd32d76ccb203b78c5f738902caff16a51f8907188ec4c"
+      "bytes": 606,
+      "sha256": "f76e3240c5780d69b1dd6f32e4788cfb019655c9d06f1a4c88c0e56862f49f72"
     },
     {
       "path": "assets/finance-trip-detail-editor.html",
-      "bytes": 26027,
-      "sha256": "b7f84c1a7ac69e2d0bba186fd6bdfdb82e90fe5b40a106b9ef1731b7e0b109fe"
+      "bytes": 27679,
+      "sha256": "111e099743cd2b1ad52aee8b9bd8210f23fe6121e7b7477ca4980079aa872666"
     },
     {
       "path": "assets/finance-trip-details.md",
-      "bytes": 516,
-      "sha256": "27e01fa8d6b28b8e3bc721128f0fe18f3e89b35b3e2c12cd7c671b44824ef2da"
+      "bytes": 543,
+      "sha256": "40b46f44c38cb39f7dd37e8b9e8dcb8e91c710ff44dabefa72e77485dc8b4ded"
     },
     {
       "path": "config/company.json",
@@ -99,8 +104,8 @@
     },
     {
       "path": "config/workflows/assets/procurement_application.json",
-      "bytes": 1818,
-      "sha256": "5a62188c1cd127b46a9a0f6c48c5a9719ee9903092e1b5ef5637d83cf13526f0"
+      "bytes": 1873,
+      "sha256": "6b3fc62dced02dd7fc55e520f38612cb17630dd901468e235694c6636db525f9"
     },
     {
       "path": "config/workflows/assets/software_request.json",
@@ -114,8 +119,8 @@
     },
     {
       "path": "config/workflows/business/business_trip_application.json",
-      "bytes": 2426,
-      "sha256": "67ed971068b3d15ebbf3c7348cbfff42ba7494b1201b1a1a21e7517c84b59de3"
+      "bytes": 2480,
+      "sha256": "e40c6ddf45fc680099617a36363c6ce9422388371a40a0eebf3dabf8a9e75796"
     },
     {
       "path": "config/workflows/business/contract.json",
@@ -139,28 +144,28 @@
     },
     {
       "path": "config/workflows/finance/expense_reimbursement.json",
-      "bytes": 9558,
-      "sha256": "99d36ae122f7411d83ae96eecd6a455005a7c1f1ee1d262ea0911184bd7fc912"
+      "bytes": 9613,
+      "sha256": "e86b385926fb394fa49fc6acb6d25b55e0164f34d9aa1f8dc6d2bd5edbab918d"
     },
     {
       "path": "config/workflows/finance/external_expense_application.json",
-      "bytes": 6764,
-      "sha256": "68079691fd023d8a5a9c8683d1005385b1a1238810a03921f1e7e68b2a86e031"
+      "bytes": 6818,
+      "sha256": "abe43d273a4cf1c79e63f13aedb72be97fe1962bffb7fed3902e35e316dd8814"
     },
     {
       "path": "config/workflows/finance/meal_transport.json",
-      "bytes": 10656,
-      "sha256": "5b5a94595cfd7fd47e4c4b36991e4df2b10eef0cf1179218fa07afc9f5969cb6"
+      "bytes": 10711,
+      "sha256": "c5c82ad8ec6910492d56f16f5c421a5edd873bf6368ce5db3960c9e4f1c7dc18"
     },
     {
       "path": "config/workflows/finance/medical_checkup_reimbursement.json",
-      "bytes": 8573,
-      "sha256": "d50010f5667e7e637afd847600d77da4bf5eed07b9d83bd691775d17fa0641ed"
+      "bytes": 8627,
+      "sha256": "70ea45550e3acb0c14208fc223c6000d779bb49c135c2a960549ff0ffb2671e6"
     },
     {
       "path": "config/workflows/finance/trip_expense_reimbursement.json",
-      "bytes": 11973,
-      "sha256": "046daa46d72abc8536db3a9ea5a16ce96cfc7601e0e9215e0ff4ec66ee19778b"
+      "bytes": 12027,
+      "sha256": "3f2411234f52074ec9f3a6e2b5d5d9fcf50b18b70513c8041f90f236464c9047"
     },
     {
       "path": "config/workflows/hr/employee_certificate.json",
@@ -245,17 +250,17 @@
     {
       "path": "package-lock.json",
       "bytes": 295,
-      "sha256": "e88799b24de8939e1bdeb4cd3d06881059306cf110f4b742c0af8c6911f0ade8"
+      "sha256": "082b3a687c0942107281fc7bd4cea616838c78dbb823e1399b5e6df0ae05f1aa"
     },
     {
       "path": "package.json",
       "bytes": 241,
-      "sha256": "f3fa9ba3b52f180333f79d68755c206106152c32e885f2fa7eeaa737f8cc145d"
+      "sha256": "636235d6defd4a7d51225d58d9186ac4d8d03b2529e3ff9abfe885fd5ab55f81"
     },
     {
       "path": "references/ADAPTING.md",
-      "bytes": 8699,
-      "sha256": "dce68d98b3f9a531162c0c2eb6bf9afd727ef5f5356a05e055f4ea508cfc71f3"
+      "bytes": 9051,
+      "sha256": "4d1b8f1e6abd4adb278dc2c56d59e0a457f678ef3f421493e3df8ca5f9324b65"
     },
     {
       "path": "references/ATTACHMENTS.md",
@@ -264,43 +269,43 @@
     },
     {
       "path": "references/CHECKS.md",
-      "bytes": 3831,
-      "sha256": "024eb0f26546af2854288ad4722c39557c0d5021fc3b3886013874e2fe769359"
+      "bytes": 4525,
+      "sha256": "2aaecec4211f1eaa9b58d93a18241abea43322ad16a1d1cee1e70efe5c774b13"
     },
     {
       "path": "references/CONNECTORS.md",
-      "bytes": 15300,
-      "sha256": "690fdbbac8e218cf1327c9e93f1f7f4def6678de5fae23d79731a60466a051e3"
+      "bytes": 15743,
+      "sha256": "f219af814fc239dfb55c998e333b1a22970e346dbf600b0aadd7a1b427d2c7de"
     },
     {
       "path": "references/DEBUG.md",
-      "bytes": 8166,
-      "sha256": "f93d3b3af82a9feaf48158445a290790d74042333d9d629827e80731f03bede7"
+      "bytes": 9863,
+      "sha256": "8e969d9fd1a6c9291d4672dec97f5f0aa3c48b456f0b896dbb9c2211ecefefa4"
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",
-      "bytes": 12530,
-      "sha256": "c5b9599b5818650d2fb07f07773cddd59375f8a23a4fd0c7a5fdaf343d2bf662"
+      "bytes": 12952,
+      "sha256": "852edeb6bfed102447aab9d85bf7e00d840e5ead8ab05552f0418991da404d44"
     },
     {
       "path": "references/FINANCE-DETAILS.md",
-      "bytes": 29540,
-      "sha256": "06676aba9346749d1ebfaa4d134a715150d7537673c8a1d867d6408f51c9e69e"
+      "bytes": 30294,
+      "sha256": "86e9b05aaa144d7695c410a4fca8aa13c071218d212eaa891d28af559eb8c17f"
     },
     {
       "path": "references/PERSONAL.md",
-      "bytes": 9541,
-      "sha256": "25686a647728b6b6d086332d85c458d4a7417628397a0b7a57c4f0e0926d16f3"
+      "bytes": 10690,
+      "sha256": "da8bf5196fdbb8064486b77e307988cab4af3a4cd503dd26fb80200a9f7f8caf"
     },
     {
       "path": "references/WORKFLOW-DIRECTORY.md",
-      "bytes": 4946,
-      "sha256": "35ef28b32a81d3a0c37bf227a2464804e874aad9fface74a2019ad431fa69c16"
+      "bytes": 6279,
+      "sha256": "75e9f506c5d0c788f5945f832927dfcfffe8b4cd332b29edb414449614c4b7bd"
     },
     {
       "path": "scripts/fargowork.cjs",
-      "bytes": 72853,
-      "sha256": "2717cec5821bb40bddf2146dd214791644c2640afcdb6dec87646f647e34602d"
+      "bytes": 74061,
+      "sha256": "5ea982e1080f1879ce3b5a4008fdfa2c27cbd8896bb9403284604b17a2cbdeda"
     },
     {
       "path": "scripts/finance-editor-server.cjs",
@@ -314,18 +319,18 @@
     },
     {
       "path": "scripts/lib/auth.cjs",
-      "bytes": 2732,
-      "sha256": "55a3c35e6ddea64d2e4411e179fefb873a584310ab5d1c4ad6222cf4f0eef8be"
+      "bytes": 3339,
+      "sha256": "7155170fa745914bc8f3507aa099a3d289e639243089f3b34b69522cebf4b9c9"
     },
     {
       "path": "scripts/lib/common.cjs",
-      "bytes": 2332,
-      "sha256": "9c39e17d33dd9ea432d882ca0926d7059afbde4e8bcbbe3a24c9341100ea533d"
+      "bytes": 2364,
+      "sha256": "7afb25e00298f5deb78bdb0369a5c4c40293829c4d8d632fafb60ef1be023201"
     },
     {
       "path": "scripts/lib/draft-snapshot.cjs",
-      "bytes": 4977,
-      "sha256": "59030c3d643b0cfd1486831db790a010042c212f43e7f08f0b035e330444dc8a"
+      "bytes": 5323,
+      "sha256": "303fd18adeecde1eef082c9081376c507a10234b0c5678fd83d3874acad59d7f"
     },
     {
       "path": "scripts/lib/native-attachment.cjs",
@@ -334,8 +339,8 @@
     },
     {
       "path": "scripts/lib/official-cli.cjs",
-      "bytes": 9089,
-      "sha256": "6ee069bd29fc9b8726e7e6ec869eae4a36bb085871bce3dd8e7541704934cd01"
+      "bytes": 12925,
+      "sha256": "38644ccabfb79050df6099222dccba82bfd271a522d602e1b8ab8c2ac8eb3722"
     },
     {
       "path": "scripts/lib/personal.cjs",
@@ -349,18 +354,18 @@
     },
     {
       "path": "scripts/lib/process.cjs",
-      "bytes": 13447,
-      "sha256": "5e4b2845beae92af54f218686e1329743b0f93d9a67ec42a93a852831699035e"
+      "bytes": 13729,
+      "sha256": "400f3851c61017b6fc54870b775f5dc08020f095e6f51440f2008e67aa7ad45a"
     },
     {
       "path": "scripts/lib/runtime.cjs",
-      "bytes": 29287,
-      "sha256": "862ef0aba42f1f951a24e1283a18a7ad4e91cf7da3b24530382aa50bdaebb4dd"
+      "bytes": 29306,
+      "sha256": "3f069ed39164bd0be735828105e3dc4ac883ff6c73c07fd4d23b665a48cbc562"
     },
     {
       "path": "scripts/lib/support.cjs",
-      "bytes": 11169,
-      "sha256": "a8eb53b57cc4a0230007ef98f06977f2e2555045835b0392d5958ecb5404882d"
+      "bytes": 13508,
+      "sha256": "2732a3d5132c8178871b4f20fec07edf3fd68273bb36b21eda5757a737f7ac68"
     },
     {
       "path": "scripts/lib/update-notice.cjs",
@@ -369,18 +374,18 @@
     },
     {
       "path": "scripts/lib/verification.cjs",
-      "bytes": 16641,
-      "sha256": "d3d60cf04c77628877af22882337817edbda32d9b14a951b1b956f23ba8393d6"
+      "bytes": 17354,
+      "sha256": "7318cb52b5d858623b125377c3b4cd27fc12074851d8eebda1835bfb64be725c"
     },
     {
       "path": "scripts/lib/workflow-directory.cjs",
-      "bytes": 7498,
-      "sha256": "81dc6c019d7c820c9bf0d2cdd6f7b77cbe8117556398212041e647dbf677f9fc"
+      "bytes": 7420,
+      "sha256": "6391d195d3e3d487833518042ea0309da45e0424bb8deac6792e523a4f9aebd8"
     },
     {
       "path": "scripts/setup.cjs",
-      "bytes": 8566,
-      "sha256": "b864663e0f99573ab755b9a76df277076ab3ed35fb5666efc9f2534b44aed42c"
+      "bytes": 10951,
+      "sha256": "f57b23da2913d2fd51fe47f676464210bde3ef5e2dc26afe120363c10858593c"
     },
     {
       "path": "shared/account-recommendation.cjs",
@@ -434,8 +439,8 @@
     },
     {
       "path": "shared/finance-detail-editor.cjs",
-      "bytes": 40393,
-      "sha256": "b5509fb3106d81b865f2c8c9bad6b44ac5d38b9d1292b052bae7707851d1fcdc"
+      "bytes": 40525,
+      "sha256": "7b7c12a20c563f5183d1a8364b91eda803d5480cb1920a4c4f8c517a89ec2ef5"
     },
     {
       "path": "shared/finance-details.cjs",
@@ -444,8 +449,8 @@
     },
     {
       "path": "shared/finance-local-editor.cjs",
-      "bytes": 15000,
-      "sha256": "d65c98f14dda87cd4ec7002323ab9eb8c3ecd802e5b7c75df97a17d65bda7c0c"
+      "bytes": 15335,
+      "sha256": "fc648337e0c2f3fd2eb2664804800ddbb077bcd3728b1847eb044812adf924b3"
     },
     {
       "path": "shared/finance-local-update.cjs",
@@ -509,73 +514,73 @@
     },
     {
       "path": "skills/assets/hardware-request/SKILL.md",
-      "bytes": 2966,
-      "sha256": "ef5013ccd1c7bbc9ab4d0d9f9854d8a539943176c7eebb25eabc7a239069a9ab"
+      "bytes": 3274,
+      "sha256": "922732346f1805d5afb6f2e4111ad37880643e118d0eda1aa40a99e0f7cfdfc0"
     },
     {
       "path": "skills/assets/procurement-application/SKILL.md",
-      "bytes": 5014,
-      "sha256": "9454241b7d1deb374273bce9e2e9f87df1876aee0b8a0a7467b11cea65ffd9c6"
+      "bytes": 5235,
+      "sha256": "a73eb9ff5d70d1b944615ce73c138e8953a1d15a1d84cda82b6469ff05b416dd"
     },
     {
       "path": "skills/assets/software-request/SKILL.md",
-      "bytes": 2829,
-      "sha256": "e868cd643563523736821fafb66c1295922223f671325af868b5054d6bebae2a"
+      "bytes": 3143,
+      "sha256": "078275160f9b3ff0469c5c196f1bfca019230ff5374a9c63c164223ad8f15240"
     },
     {
       "path": "skills/business/business-card/SKILL.md",
-      "bytes": 3674,
-      "sha256": "699e8fef5b8dbae37553af690325000a811e97bf9f664360cec4992fac0a2f09"
+      "bytes": 4032,
+      "sha256": "0df24c1231e9883201acd1a1764b8a6a5caedbd35eed39b9f92d05f7a26e45b2"
     },
     {
       "path": "skills/business/business-trip-application/SKILL.md",
-      "bytes": 2313,
-      "sha256": "eedea16c380e604689727c597682a0a24df9dfb507226e18a644fe60e2ef4de6"
+      "bytes": 2671,
+      "sha256": "f511f5f293f0d043cb7d75a0ba93e79c3a62464cbf0db4b90cd2dd7d98ee85ce"
     },
     {
       "path": "skills/business/contract/SKILL.md",
-      "bytes": 2280,
-      "sha256": "e50c1d51e2ccbfdfb9003a303adb5bd9a0aa3418277f07516d9b74d1cc65c308"
+      "bytes": 2668,
+      "sha256": "21937e90c7abd1683b20a379a00bea509a84908987b2da334901ae417f1d5213"
     },
     {
       "path": "skills/business/listing/SKILL.md",
-      "bytes": 2580,
-      "sha256": "9212c495a7c5080b540a68f88fd3d212c65be0cccb1fa58a888c99e02e6b2754"
+      "bytes": 2950,
+      "sha256": "5d434d142701f73d6c18dbe8e5993e9af76b408830a0c767411fbd711507d3af"
     },
     {
       "path": "skills/business/seal/SKILL.md",
-      "bytes": 2332,
-      "sha256": "6de4a49c397aff2b65fd7ef37471558d2fcde8bf3aebe6c95d6b96339cc80897"
+      "bytes": 2690,
+      "sha256": "d987e8cf9c8af585e8a925933b65b2c49416a9e2aeea50b329f169f26cd1b1bf"
     },
     {
       "path": "skills/finance/default-bank-change/SKILL.md",
-      "bytes": 7392,
-      "sha256": "d4f3f61553e15ee8720deb9403b4b98900b79d4b2270b43bbcbf0dba5d49fc4e"
+      "bytes": 7649,
+      "sha256": "e4ffd2be59aff9ceda852ffc85bfa869863e1f282e376b93bad27fb383db7f50"
     },
     {
       "path": "skills/finance/expense-reimbursement/SKILL.md",
-      "bytes": 15611,
-      "sha256": "def0e271c211150dcf048de8e4dcb440dbfd8f4a5eee2858760814667e240862"
+      "bytes": 16040,
+      "sha256": "5077ffadd28174b1723669f9c36c58451e74544877bda0b57a6ab9d152df92dd"
     },
     {
       "path": "skills/finance/external-expense-application/SKILL.md",
-      "bytes": 17582,
-      "sha256": "a4f37ebc023b28065557f9aa314c7cedd3aab063bf446295fea240f18592f51c"
+      "bytes": 18145,
+      "sha256": "d9f9788c1f9408fe378930866a0a7c21123cc61ba6f0f75797aaa9e3d63f11f7"
     },
     {
       "path": "skills/finance/meal-transport/SKILL.md",
-      "bytes": 12390,
-      "sha256": "12e87bb848b0e96b1a33a9a24c169d7a2d01f6fa733e41cf21f0f2c3ea7b1653"
+      "bytes": 12905,
+      "sha256": "3372c3c736eb45b8c2c48d50d9eedeac1049db0d4745436fd3658d4d313fb550"
     },
     {
       "path": "skills/finance/medical-checkup-reimbursement/SKILL.md",
-      "bytes": 8294,
-      "sha256": "ece612b46943e97e1090deff342bab6953d5fb2be878d5fe03111bf80cd9d630"
+      "bytes": 8573,
+      "sha256": "2875692463f26773f41a752f376a4daa96da160a09fe2bbac592ecbc1c9b389b"
     },
     {
       "path": "skills/finance/trip-expense-reimbursement/SKILL.md",
-      "bytes": 14336,
-      "sha256": "64e65e1d3160a5308c94e7a5bbc82e173fa1e5656aa7d10a12396119526dbb54"
+      "bytes": 14824,
+      "sha256": "fd1865c121bdde227cce9260d87e6c797b627e37713f4dc73ec860b7740b0bb2"
     },
     {
       "path": "skills/hr/employee-certificate/SKILL.md",
@@ -679,8 +684,8 @@
     },
     {
       "path": "workflows/business-trip-common.cjs",
-      "bytes": 12928,
-      "sha256": "eabca215ae1c83f4ca57eb91ac34444abf20d40d97dfe185c28fede77bbccf91"
+      "bytes": 14044,
+      "sha256": "21d689429e75483b8b58f5569ed7bba7378b800a62ffa16d0a7c47994ba406f9"
     },
     {
       "path": "workflows/business/business-card.cjs",
@@ -714,28 +719,28 @@
     },
     {
       "path": "workflows/finance/expense-reimbursement.cjs",
-      "bytes": 26103,
-      "sha256": "d7bd867d4a04515260528df7a1515decbe3ac17d477241432e8625ae82e67346"
+      "bytes": 26192,
+      "sha256": "f5ebe1f3b514d48873908aa3d7fc285a1f6c549e0bab05b91a3cf08f0ff27581"
     },
     {
       "path": "workflows/finance/external-expense-application.cjs",
-      "bytes": 31028,
-      "sha256": "2d5e451f9a009a0c07616238bc4a81fb4b1be276aaf230951bce59b8ded247ce"
+      "bytes": 31110,
+      "sha256": "496fcf8dd4b9a60e40c659140640f1d4a66824a25d31a22ce689637a81a96dc3"
     },
     {
       "path": "workflows/finance/meal-transport.cjs",
-      "bytes": 18509,
-      "sha256": "4a50e1849e10f39edaa89f665c465b0bb5267e76da38d905473d10ddc7d93e5f"
+      "bytes": 18553,
+      "sha256": "b86248a2b08e0246311011feebdf88c3449cba16537ba6a64614d175e0b040fa"
     },
     {
       "path": "workflows/finance/medical-checkup-reimbursement.cjs",
-      "bytes": 10821,
-      "sha256": "48e6ea4ae7d2a5371e4d1ca4b45ee4adcfce401e40348b31c8b8b165ad997863"
+      "bytes": 10834,
+      "sha256": "4c0c03d1f2b19257deec3995e0678aa797b8cc9bd4cca0607043fa7e5b2c308c"
     },
     {
       "path": "workflows/finance/trip-expense-reimbursement.cjs",
-      "bytes": 39101,
-      "sha256": "64283d8d0328c6be30da83dd3051d724fc916cbe83434692097d2e95559581b1"
+      "bytes": 39181,
+      "sha256": "36c933b8a20a1b695343b151e72ef2ae9d24317fa23f42d732f68fc3258d2320"
     },
     {
       "path": "workflows/hr-common.cjs",

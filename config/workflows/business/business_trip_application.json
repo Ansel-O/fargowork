@@ -2,6 +2,7 @@
   "key": "business_trip_application",
   "title": "正式出差申请",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m0du7qt7",
   "target": {
     "formUuid": "FORM-674D4FE01A894121BB2FF2A851F5CF76H0AD",
     "processCode": "TPROC--HW9663A1GF3OYU6VDP6M98EGCS8Q3KF56UD0MA"

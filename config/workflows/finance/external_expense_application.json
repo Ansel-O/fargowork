@@ -2,6 +2,7 @@
   "key": "external_expense_application",
   "title": "对外费用支出申请表",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m41cj93z",
   "target": {
     "formUuid": "FORM-0AE7D3E4C01D45AC97D8C68DF7FF6B6CH3LQ",
     "processCode": "TPROC--A8966WA1XN3REP53BS2Y3CK9KN713GC2Z9L4M1"

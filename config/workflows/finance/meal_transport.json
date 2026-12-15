@@ -2,6 +2,7 @@
   "key": "meal_transport",
   "title": "餐費與交通補貼",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m41cj93z",
   "target": {
     "formUuid": "FORM-37E345438F1344298217640B2437B76AJ2LU",
     "processCode": "TPROC--NNC669C17BQ5O982M2TCO6DN6LKA3PED14MPMI"

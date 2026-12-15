@@ -3,6 +3,7 @@
 // Read a delimited JSON value from the fixed, published company page. Never
 // execute remote JavaScript or accept a user-selected URL, source or target.
 const {check} = require('./common.cjs');
+const {isReadFailure} = require('./official-cli.cjs');
 const {APP,CORP,workflowKeys,workflowAvailability,workflowCategory,workflowGroup} = require('./policy.cjs');
 const config = require('../../config/workflow-versions.json');
 const VERSION = require('../../package.json').version;
@@ -90,8 +91,7 @@ function createDirectoryClient({auth=require('./auth.cjs')}={}) {
   async function safe(operation) {
     try {return operation(await fetchDirectory());}
     catch(error) {
-      if(['IDENTITY_CHANGED','COMPANY_MISMATCH','OPENYIDA_LOGIN_REQUIRED',
-        'OPENYIDA_PROFILE_REQUIRED','OPENYIDA_ENVIRONMENT_UNSUPPORTED'].includes(error.code)) throw error;
+      if(isReadFailure(error.code)) throw error;
       return {status:'blocked',code:['DIRECTORY_DATA_INVALID','DIRECTORY_UNAVAILABLE'].includes(error.code)
         ?error.code:'DIRECTORY_UNAVAILABLE',message:'暂时不能核对公司流程目录。保留材料和草稿，暂停提交；恢复核对后继续。'};
     }

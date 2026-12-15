@@ -2,6 +2,7 @@
   "key": "medical_checkup_reimbursement",
   "title": "体检报销",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m9v4ten3",
   "target": {
     "formUuid": "FORM-FEA10FAA67204CCABD64295DE2A91857DH4G",
     "processCode": "TPROC--3YA66YC13WUUYHMIF63BJBXT83WD2YK1T4V9M1"

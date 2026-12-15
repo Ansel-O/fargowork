@@ -329,7 +329,8 @@ function renderHtml(document,{saveEndpoint,version}={}) {
     :document.workflow==='expense_reimbursement'?'finance-expense-detail-editor.html'
     :document.workflow==='external_expense_application'?'finance-payment-detail-editor.html'
     :document.workflow==='meal_transport'?'finance-meal-detail-editor.html':'finance-detail-editor.html';
-  const template=fs.readFileSync(path.join(__dirname,'../assets',asset),'utf8');
+  const template=fs.readFileSync(path.join(__dirname,'../assets',asset),'utf8')
+    .replace('/*FARGOWORK_ACCOUNT_PICKER*/',()=>fs.readFileSync(path.join(__dirname,'../assets/finance-account-picker.js'),'utf8'));
   // User text cannot close the inert JSON script or inject HTML/JavaScript.
   const encoded=JSON.stringify(document).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
     .replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');

@@ -407,7 +407,7 @@ function generateDetailEditor(dir,id,info,output,expected) {
     }
     return {status:'editor_ready',workflow:info.workflow,draftId:id,format,path:output,baseRevision:view.baseRevision,stage,
       localDraftOnly:true,nextAction:'open_editor',
-      message:markdown?'请打开或链接这份 MD 明细供员工核对。员工可口述修改，也可直接编辑原文件并保存；说“改好了”后执行 read-edit 回读、用已有公司汇率重算并回写，再等待明确确认。只需修改明细，无需自己计算总额。'
+      message:markdown?'请打开原 MD 明细供员工核对。只需修改明细，按 Ctrl+S（Mac 用 ⌘S）保存后直接回到对话说下一步。继续本单先用 read-edit 回读，复用已有资料重算，有改变再展示新版并等待确认。'
         :'请直接打开或链接这份 HTML 供员工核对。员工可口述修改，也可在页面编辑、导出修改文件后交给 Agent 应用；应用后展示新版，再等待员工明确确认。导出不等于保存或提交。'};
   } catch(cause) {
     if(['DETAIL_EDITOR_UNAPPLIED_CHANGES','DETAIL_EDITOR_REVISION_CONFLICT'].includes(safeCode(cause)))throw cause;
@@ -492,9 +492,9 @@ async function run(args,deps={}) {
           'DETAIL_EDITOR_START_FAILED');
         presentation={...editor,format:'html',storageFormat:'md',url:local.url,
           expiresAt:local.expiresAt,fallback:{format:'md',path:editor.path},
-          message:'请打开本机 HTML 明细供员工核对。无修改可直接继续确认；员工修改后点击保存或按 Ctrl+S，再说“改好了”，执行 read-edit 回读同一份 MD、重算并展示确认。若页面打不开，使用 fallback.path 的 MD 或口述修改。保存不等于提交。'};
+          message:'请打开本机 HTML 明细。修改后点“保存修改”或按 Ctrl+S（Mac 用 ⌘S），回到对话直接说下一步。无修改可直接继续。页面打不开可编辑 fallback.path 原 MD 并保存，或口述修改。继续本单先用 read-edit 回读，再处理本轮回复。仅有变更才重新展示确认，保存不等于提交。'};
       }catch(error){presentation={...editor,fallbackReason:safeCode(error),
-        message:'本机编辑页面暂时无法启动，草稿已保留。请打开这份 MD 明细或口述修改；保存后执行 read-edit 回读重算，无需重新起草。'};}
+        message:'本机编辑页面暂时无法启动，草稿已保留。请打开原 MD 文件，修改后按 Ctrl+S（Mac 用 ⌘S）保存，回到对话直接说下一步，也可口述修改。继续本单先用 read-edit 回读重算，无需重新起草。'};}
       result=result.detailEditor?{...result,detailEditor:presentation}:presentation;
     }
   }
@@ -695,6 +695,14 @@ async function runCommand(args, deps = {}) {
         // that pending view without invalidating consent or repeating reads.
         const expected={draftId:arg,baseRevision:current.baseRevision,
           ...(stored?{editorFile:{path:stored.path,sha256:stored.actualSha256}}:{})};
+        // Don't restart the editor or overwrite an unchanged file on every
+        // follow-up. Recheck the file after parsing to detect concurrent saves.
+        if(command==='read-edit'&&stored?.actualSha256&&!stored.pendingGeneration
+          &&stored.actualSha256===stored.sha256&&stored.baseRevision===current.baseRevision
+          &&document.stage==='details'&&current.review) {
+          assertEditorFileUnchanged(dir,info,expected);
+          return {unchanged:true,stage:document.stage,details:current.review};
+        }
         const editor=generateDetailEditor(dir,arg,info,undefined,expected);
         return {unchanged:true,stage:document.stage,details:current.review,editor};
       }
@@ -722,7 +730,7 @@ async function runCommand(args, deps = {}) {
     if(update.attempted) return update.attempted;
     if(update.unchanged) {
       const unchanged=update.stage==='details'&&update.details
-        ?{...DetailReview.response(update.details,arg),detailEditor:update.editor}
+        ?{...DetailReview.response(update.details,arg),...(update.editor?{detailEditor:update.editor}:{})}
         :await run(['preview',arg,...(options.format?['--format',options.format]:[])],deps);
       return {...unchanged,editApplied:false,unchanged:true,message:'明细没有变化，已保留当前草稿，可按当前步骤继续确认。'};
     }
@@ -872,8 +880,12 @@ async function runCommand(args, deps = {}) {
           if(!prior) return reviewRequired(id);
           detailReview=localPrepared&&prior.status==='ready'&&prior.confirmedSha256===prior.reviewSha256
             ?prior:await refreshReview(dir,w,rt,info,prior);
-          if(detailReview.needsInput.length||detailReview.confirmedSha256!==detailReview.reviewSha256)
+          if(detailReview.needsInput.length||detailReview.confirmedSha256!==detailReview.reviewSha256) {
+            // A refresh can return to review before the main form is ready.
+            // Time spent waiting for confirmation counts toward this window.
+            snapshot.activate();
             return withDetailEditor(DetailReview.response(detailReview,id),dir,id,info,deps.editorExpected);
+          }
         }
         const prepared = localPrepared||json(await w.prepare(input, {...rt.ctx, workflowState: info.workflowState,
           inputUpdateKeys:Object.keys(request.input)}));
@@ -1254,21 +1266,24 @@ async function runCommand(args, deps = {}) {
         status: state.status,
         draftId: arg,
         mayRetry: false,
-        message: state.status === 'unknown' ? '提交结果未知，请先在宜搭核对，勿重提。' : '尚无已确认成功的流程实例。'
+        message: state.status === 'unknown' ? '提交结果暂未确认，请在钉钉核对已发起的申请，勿重提。' : '尚无已确认成功的流程实例。'
       };
       try {
+        const config = require('./lib/policy.cjs').workflowConfig(info.workflow);
         const back = await pm.readback({
             draftSha256: state.draftSha256
           }),
           verification = validateInstance({
             instance: back.instance,
-            snapshot: state.snapshot,
-            expectedInstanceId: state.processInstanceId
+            snapshot: w.readbackSnapshot?.(state.snapshot) ?? state.snapshot,
+            expectedInstanceId: state.processInstanceId,
+            serialField: config.receiptSerialField ?? config.fields?.serial
           });
         return {
           status: 'submitted',
           draftId: arg,
           processInstanceId: state.processInstanceId,
+          ...(back.responseIdentityVerified && verification.serialNumber ? {serialNumber: verification.serialNumber} : {}),
           mayRetry: false,
           verificationStatus: back.responseIdentityVerified ? verification.status : 'unavailable',
           attachmentVerification: back.responseIdentityVerified ? verification.attachmentStatus : 'unavailable',

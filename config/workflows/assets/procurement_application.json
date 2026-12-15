@@ -2,6 +2,7 @@
   "key": "procurement_application",
   "title": "采购申请",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m0emcku5",
   "policy": {
     "rosterFields": [
       "sys00-name",

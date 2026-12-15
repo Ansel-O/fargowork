@@ -22,9 +22,9 @@ const requirements={required:['items','attendance_attachments'],
   notes:['原表开始和结束是含日期/小时/分钟的原生时间组件；业务输入用完整YYYY-MM-DD HH:mm，不截成仅日期或小时。跨零点保留真实次日日期，例如10月21日18:30至10月22日00:25。',
     '未明确开始时间时默认加班当天18:00，可改实际分钟，保留员工明确修改或清空。日期不清先询问，不能拿申请日期代替加班日期；仅有凌晨结束时间时确认跨日的加班日期。结束时间从打卡证明识别，员工明确纠正时以其为准；缺失时询问，不用开始时间回填。',
     '先确定本人支付公司及收款币种：唯一合法组合自动采用，多项询问；再review默认生成紧凑六列HTML明细，口述或保存回读后本地重算并确认，不新增项目或科目选择。确认后补主表及两个附件栏，完整申请在对话核对，首轮确认不授权提交。',
-    '口述修改回写同一草稿，或在HTML保存到原MD后告知改好了并用read-edit回读，MD保留为兼容入口；交通费为员工输入，餐费补贴由原公式计算，不采纳手改公式结果、汇率或合计，用已有公司来源代码重算回写，不要求导出上传。',
+    '允许口述修改，或在 HTML 或原 MD 保存后直接继续对话。继续本单时先用 read-edit 回读已保存的修改，再处理本轮回复。交通费为员工输入，餐费补贴由原公式计算，不采纳手改公式结果、汇率或合计，用已有公司来源代码重算回写，不要求导出上传。',
     '打卡证明attendance_attachments必填，expense_attachments可选；材料role与materialUploads转换来源独立保留，不混附件栏或用途。',
-    '个人收款资料首次带入后可以修改。支付公司只能从本人映射中选择。餐费补贴及后台港币金额自动计算；汇率、固定科目和港币计算隐藏，对话完整预览后等待新的员工确认，24小时内不因普通编辑全量重查。']};
+    '个人收款资料首次带入后可以修改。支付公司只能从本人映射中选择。餐费补贴及后台港币金额自动计算；汇率、固定科目和港币计算隐藏，对话完整预览后等待新的员工确认，草稿资料有效期内不因普通编辑全量重查。']};
 const inputFields=['items','department_id','payment_company','reimbursement_currency','same_bearing_company','bearing_company',
   'business_structure','business_line','business_subline',...Object.keys(bankFields),
   'description','attendance_attachments','expense_attachments',...PaymentHistory.INPUT_FIELDS];

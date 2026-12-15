@@ -30,6 +30,7 @@ function verify(root, manifest) {
     'scripts/lib/process.cjs','scripts/lib/native-attachment.cjs','scripts/lib/verification.cjs','scripts/lib/support.cjs',
     'scripts/lib/personal.cjs','scripts/lib/workflow-directory.cjs','scripts/lib/attachment-verification-cache.cjs',
     'scripts/lib/draft-snapshot.cjs','scripts/lib/update-notice.cjs','shared/finance-calculations.cjs',
+    'assets/finance-account-picker.js',
     'shared/finance-local-update.cjs','shared/finance-detail-editor.cjs','assets/finance-detail-editor.html','assets/finance-trip-detail-editor.html','assets/finance-expense-detail-editor.html','assets/finance-payment-detail-editor.html','assets/finance-meal-detail-editor.html','references/FINANCE-DETAIL-EDITOR.md',
     'shared/finance-markdown.cjs','shared/finance-local-editor.cjs','scripts/finance-editor-server.cjs','assets/finance-expense-details.md','assets/finance-trip-details.md','assets/finance-payment-details.md','assets/finance-meal-details.md',
     'shared/local-datetime.cjs','shared/scoped-catalog.cjs','shared/account-recommendation.cjs','shared/finance-catalog.cjs',
@@ -62,15 +63,64 @@ function verify(root, manifest) {
   }
   check(required.every(p => seen.has(p)), 'PACKAGE_MANIFEST_INVALID');
 }
+function installOptions(args) {
+  let expectedRoot, login = true;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--no-login' && login) login = false;
+    else if (args[i] === '--expect-data-root' && expectedRoot === undefined) {
+      expectedRoot = args[++i];
+      check(typeof expectedRoot === 'string' && path.isAbsolute(expectedRoot), 'ARGUMENT_INVALID');
+    } else check(false, 'ARGUMENT_INVALID');
+  }
+  return {expectedRoot, login};
+}
+
+function previousEntry(file) {
+  const stat = fs.lstatSync(file, {throwIfNoEntry: false});
+  if (!stat) return null;
+  check(stat.isFile() && !stat.isSymbolicLink(), 'INSTALL_CURRENT_INVALID');
+  let entry;
+  try { entry = read(file); } catch { check(false, 'INSTALL_CURRENT_INVALID'); }
+  check(entry && !Array.isArray(entry) && entry.schemaVersion === 1, 'INSTALL_CURRENT_INVALID');
+  return entry;
+}
+
+const scopeNames = new Map([
+  ['process', '当前进程'], ['project', '当前项目'], ['sandbox', '当前沙箱'], ['attempt', '本次任务']
+]);
+function completionMessage(first, identity) {
+  const done = first ? '安装完成。' : '更新完成。';
+  const scope = scopeNames.get(identity.persistenceScope);
+  if (scope) return done + '钉钉授权仅在' + scope + '内复用，切换后如需登录，请本人重新授权后继续。';
+  const skipped = identity.status === 'not_requested' ? '本次未检查登录状态。' : '';
+  return done + skipped + (first ? '办理时可复用已有钉钉授权，需要时由本人重新登录即可继续。' : '');
+}
+
+function installFailure(error) {
+  const code = safeCode(error);
+  const failure = {installed: false, code};
+  if (code === 'INSTALL_CURRENT_INVALID')
+    return {...failure, nextAction: 'check_current_entry', message: '原安装记录无法识别，已保留原文件。请联系 IT 核对后再更新。'};
+  if (/^OPENYIDA_(?:LOGIN|AUTH|HOST|PROFILE|REFRESH|NETWORK|PERMISSION)_/.test(code)
+      || ['INSTALL_DATA_ROOT_MISMATCH', 'AUTH_STATUS_UNAVAILABLE', 'LOGIN_NOT_COMPLETED', 'IDENTITY_CHANGED', 'COMPANY_MISMATCH'].includes(code))
+    return {...failure, ...require('./lib/support.cjs').supportForError(code)};
+  return {...failure, message: '安装未完成，请联系 IT 核对安装环境后再试。'};
+}
+
 async function setup(args) {
   check(Number(process.versions.node.split('.')[0]) >= 22, 'NODE_22_REQUIRED');
   check(process.platform === 'win32', 'WINDOWS_REQUIRED');
-  check(args.length <= 1 && args.every(arg => arg === '--no-login'), 'ARGUMENT_INVALID');
+  const {expectedRoot, login} = installOptions(args);
   const source = path.resolve(__dirname, '..'),
     manifest = read(path.join(source, 'manifest.json'));
   verify(source, manifest);
-  const base = dataRoot(),
-    fingerprint = hash(path.join(source, 'manifest.json')).slice(0, 16),
+  // An earlier receipt can assert the original directory, never select one.
+  const base = dataRoot({create: expectedRoot === undefined});
+  if (expectedRoot !== undefined) {
+    check(path.relative(expectedRoot, base) === '' && fs.statSync(base, {throwIfNoEntry: false})?.isDirectory(),
+      'INSTALL_DATA_ROOT_MISMATCH');
+  }
+  const fingerprint = hash(path.join(source, 'manifest.json')).slice(0, 16),
     dest = path.join(base, 'packages', manifest.version + '-' + fingerprint);
   const lock = path.join(base, 'install.lock'),
     currentFile = path.join(base, 'current.json');
@@ -102,14 +152,16 @@ async function setup(args) {
     let identity = {
       status: 'not_requested'
     };
-    if (!args.includes('--no-login')) {
+    if (login) {
       const auth = require(path.join(dest, 'scripts', 'lib', 'auth.cjs'));
       identity = await auth.status();
       if (identity.status !== 'ready') identity = await auth.login();
     }
-    // This pointer is installation metadata only; official OpenYida owns identity.
-    // Publish last, while holding the lock, so failed installs keep the old entry.
+    // Read last, in case an extension changed its settings during authorization.
+    // Only installer-owned fields drive activation. Never return opaque extensions.
+    const previous = previousEntry(currentFile);
     const current = {
+      ...previous,
       schemaVersion: 1,
       version: manifest.version,
       packageRoot: dest,
@@ -124,6 +176,7 @@ async function setup(args) {
       version: current.version,
       ...officialInfo,
       identity: identity.status,
+      dataRoot: base,
       currentFile,
       packageRoot: current.packageRoot,
       skillEntry: current.skillEntry,
@@ -134,7 +187,7 @@ async function setup(args) {
       },
       agentNextStep: '重读本次 skillEntry 和当前流程 Skill，使用本次 command；按入口说明执行 activationCheck 一次并在原对话继续。identity 仅表示本地会话状态，真实请求要求登录时按入口的登录恢复规则处理。无法切换新版时提示新建对话，并交接已有草稿和材料。',
       command: current.command,
-      message: identity.status === 'ready' ? '安装完成，请在当前对话加载新版入口继续办理。' : '安装完成，请加载新版入口；办理前需要登录。'
+      message: completionMessage(!previous, identity)
     };
   } finally {
     fs.closeSync(fd);
@@ -142,11 +195,7 @@ async function setup(args) {
   }
 }
 if (require.main === module) setup(process.argv.slice(2)).then(r => process.stdout.write(JSON.stringify(r, null, 2) + '\n')).catch(e => {
-  process.stdout.write(JSON.stringify({
-    installed: false,
-    code: safeCode(e),
-    message: '安装未完成，请按错误码处理，不要尝试其他安装入口。'
-  }) + '\n');
+  process.stdout.write(JSON.stringify(installFailure(e)) + '\n');
   process.exitCode = 1;
 });
 module.exports = {

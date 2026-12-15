@@ -228,7 +228,18 @@ function associationTextComparison(actual, expected) {
   return parsed && stable(parsed) === stable(expected) ? 'verified' : 'mismatch';
 }
 
-function validateInstance({ instance, snapshot, expectedInstanceId } = {}) {
+// Read only the generated field on this form. Titles, related forms and
+// instance identifiers are not substitutes for an employee-facing serial.
+function receiptSerial(data, field, instance) {
+  if (typeof field !== 'string' || !/^serialNumberField_[A-Za-z0-9_]+$/.test(field)
+      || !Object.hasOwn(data, field)) return;
+  const value = data[field];
+  if (typeof value !== 'string' || !value.trim() || /[\x00-\x1f\x7f]/.test(value)
+      || [instance.processInstanceId, instance.instanceId, instance.formInstId].includes(value.trim())) return;
+  return value;
+}
+
+function validateInstance({ instance, snapshot, expectedInstanceId, serialField } = {}) {
   const checks = { instanceShape: plain(instance), snapshotShape: plain(snapshot)
     && plain(snapshot.target) && plain(snapshot.actor) && plain(snapshot.formData)
     && Object.keys(snapshot.formData).length > 0 };
@@ -290,7 +301,9 @@ function validateInstance({ instance, snapshot, expectedInstanceId } = {}) {
   const status = allPassed ? 'verified'
     : identityMismatch || Object.values(fieldStatuses).includes('mismatch') || attachmentStatus === 'mismatch' ? 'mismatch'
     : !identityVerified ? 'unavailable' : 'partial';
+  const serialNumber = identityVerified && receiptSerial(data, serialField, instance);
   return { checks, allPassed, status, attachmentStatus, fieldStatuses,
+    ...(serialNumber ? {serialNumber} : {}),
     ...(attachmentStatus === 'verified' ? {attachmentReferences:clone(references),
     ...(references.length===1?{attachmentReference:clone(references[0])}:{})} : {}) };
 }

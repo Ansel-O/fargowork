@@ -1,6 +1,7 @@
 'use strict';
 const C = require('./leave-trip-common.cjs');
 const SOURCE_CONFIG = require('../config/sources.json');
+const {appType} = require('../config/company.json');
 
 // Business rules depend only on the caller's fixed formal binding.
 function createBusinessTripWorkflow(config) {
@@ -8,6 +9,8 @@ const key = config.key;
 const title = config.title;
 const formUuid = config.target.formUuid;
 const F = Object.freeze({...config.fields});
+const formalTrip = key === 'business_trip_application' && config.mode === 'formal';
+const projectLabels = Object.freeze({HIDDEN:'否',NORMAL:'是'});
 const attachmentField = F.attachment;
 const P0 = config.sources.projectDirectory;
 const D0 = config.sources.projectDepartments;
@@ -153,11 +156,26 @@ async function prepare(input, ctx) {
     preview:{流程:title,申请人:name,申请日期:ctx.today,出差地点:location,出差目的:purpose,开始日期:input.start_date,结束日期:input.end_date,出差天数:days,预算港币:budget,出差内容:content,
       出差排程:schedule.rows.map(({date,item,remark}) => ({日期:date,事项:item,备注:remark})),是否项目出差:input.is_project,
       ...(linkage ? {项目:linkage.name,项目部门:linkage.department.name} : {})},
-    verification:{optionalEmptyFields:[...(!admin.ids.length ? [F.officeAdmin] : []),...(linkage && !linkage.managers.length ? [F.manager] : [])]},
+    verification:{
+      optionalEmptyFields:[...(!admin.ids.length ? [F.officeAdmin] : []),...(linkage && !linkage.managers.length ? [F.manager] : [])],
+      ...(formalTrip ? {enumLabels:{[F.isProject]:projectLabels}} : {})
+    },
     resolvedInputs:{...input,trip_location:location,purpose,content,budget_hkd:budget,department_id:dep.id,itinerary:schedule.rows.map(({date,item,remark})=>({date,item,remark})),...(linkage ? {project_name:linkage.name,project_department:linkage.department.id} : {})}
   };
 }
-return {key,title,formUuid,attachmentField,policy,requirements,prepare};
+
+// Older formal trips froze the code without its display label. Enrich only
+// the readback view, preserving the confirmed snapshot and any explicit map.
+function readbackSnapshot(snapshot) {
+  const {target, formData, verification = {}} = snapshot;
+  if (target?.appType !== appType || target.formUuid !== formUuid || target.processCode !== config.target.processCode
+      || !C.object(formData) || !Object.hasOwn(formData,F.isProject) || !['HIDDEN','NORMAL'].includes(formData[F.isProject])
+      || !C.object(verification)) return snapshot;
+  const {enumLabels = {}} = verification;
+  if (!C.object(enumLabels) || Object.hasOwn(enumLabels,F.isProject)) return snapshot;
+  return {...snapshot,verification:{...verification,enumLabels:{...enumLabels,[F.isProject]:projectLabels}}};
+}
+return {key,title,formUuid,attachmentField,policy,requirements,prepare,...(formalTrip ? {readbackSnapshot} : {})};
 }
 
 module.exports = {createBusinessTripWorkflow};

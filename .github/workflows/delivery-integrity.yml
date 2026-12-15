@@ -31,6 +31,7 @@ jobs:
               'README.en.md',
               'README.md',
               'SKILL.md',
+              'assets/finance-account-picker.js',
               'assets/finance-detail-editor.html',
               'assets/finance-trip-detail-editor.html',
               'assets/finance-expense-detail-editor.html',

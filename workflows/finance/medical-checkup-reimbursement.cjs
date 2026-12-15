@@ -16,7 +16,7 @@ const requirements={required:['amount','attachments'],optional:['payment_company
   attachments:{required:true,maximumCount:config.attachments.maximumCount,maximumMiB:config.attachments.maximumMiB},
   notes:['仅为当前登录员工办理人民币体检报销；先说明CNY固定，超过1500元由代码自动封顶，并保留原申请金额及调整结果。',
     '直接prepare后在对话核对完整申请，不生成HTML或MD页面，不增加费用子表、科目、汇率或首轮明细确认。支付公司沿原合同公司默认及有银行账号的目录，保留原可空规则，不套员工支付公司映射。',
-    '口述修改用同草稿prepare，由代码重算原金额及实际报销结果，不调用editor、read-edit或apply-edit，不采纳手改封顶结果或币种。24小时内复用来源，新缺项才补取，用户可主动刷新。',
+    '口述修改用同草稿prepare，由代码重算原金额及实际报销结果，不调用editor、read-edit或apply-edit，不采纳手改封顶结果或币种。草稿资料有效期内复用来源，新缺项才补取，用户可主动刷新。',
     '正式员工及每年一次由原表提交校验，不额外查询年度报销或增加资格判断。',
     '收款五项默认本人花名册，明确换卡才按原规则检索或自行提供，账号保持完整字符串；preview后在对话展示公司币种、原金额与封顶结果、收款五项和附件名，等待一次新的完整申请确认再提交。']};
 

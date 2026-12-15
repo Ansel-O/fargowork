@@ -26,6 +26,14 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px 
 @media(max-width:920px){.amounts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}.totals{gap:10px 20px;flex-wrap:wrap}.total strong{font-size:17px}.total.final{margin-left:0}}
 @media(max-width:600px){main{padding:16px 12px 108px}h1{font-size:20px}.context{font-size:12px;gap:4px 16px}.context span:nth-child(2){flex-basis:100%}.trip{padding:11px 12px}.trip-head{gap:4px 9px}.trip-dates{flex-basis:100%}.trip-meta{gap:6px 16px}.association-value{max-width:230px}.region-value{max-width:260px}.region-control select{max-width:220px}.amounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.total strong{font-size:16px}.row-note{font-size:11px}.footer{padding:10px 12px}.footer p{font-size:11px}.shortcut{display:none}.save{padding:8px 16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.save{min-width:128px;min-height:42px;display:inline-grid;place-items:center;font-size:14px;border-radius:6px}
+.save span{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.save svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.save span:last-child,.save[data-saved="true"] span:first-child{display:none}
+.save[data-saved="true"] span:last-child{display:inline-flex}
+.save[data-saved="true"]{color:#11694f;background:#e7f5ef;border-color:#9ecfb9;opacity:1}
+.footer-actions .shortcut{display:inline-block;white-space:nowrap;font-size:12px}
+@media(max-width:650px){.footer-actions{flex-direction:column-reverse;gap:3px}.footer-actions .shortcut{font-size:11px}.save{min-width:112px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -33,14 +41,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px 
   <header>
     <div class="page-heading"><h1>出差费用报销明细</h1><span class="brand">FargoWork</span></div>
     <div id="context" class="context"></div>
-    <p id="instruction" class="instruction">只需修改明细，总额自动重算。保存后告诉 Agent「改好了」。</p>
+    <p id="instruction" class="instruction">只需修改明细，总额自动重算。修改后点「保存修改」，回到对话继续。</p>
   </header>
   <div id="totals" class="totals" aria-live="polite"></div>
   <p id="attention" class="attention" role="status" hidden></p>
   <div class="section-heading"><h2>行程与费用<span id="row-count" class="count"></span></h2></div>
   <section id="rows" aria-label="出差费用明细"></section>
 </main>
-<footer class="footer"><div class="footer-inner"><p id="status" role="status" aria-live="polite">行程、关联或明细条数有变化，可直接告诉 Agent。</p><div class="footer-actions"><span class="shortcut">Ctrl / ⌘ + S</span><button class="save" id="save" type="button">保存修改</button></div></div></footer>
+<footer class="footer"><div class="footer-inner"><p id="status" role="status" aria-live="polite">行程、关联或明细条数有变化，可直接告诉 Agent。</p><div class="footer-actions"><span class="shortcut">Ctrl+S / ⌘S</span>
+<button class="save" id="save" type="button" aria-keyshortcuts="Control+S Meta+S">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h12l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M7 3v6h9V3 M7 21v-8h10v8"/></svg>保存修改</span>
+  <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>已保存</span>
+</button></div></div></footer>
 <!--FARGOWORK_EDITOR_DATA-->
 <script>
 'use strict';
@@ -60,7 +72,10 @@ function currency(){return mainValue('reimbursement_currency')??documentData.cal
 function number(value){return value===null||value===undefined||value===''||!Number.isFinite(Number(value))?'待补齐':Number(value).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function amount(value,unit){return number(value)==='待补齐'?'待补齐':(unit?unit+' ':'')+number(value);}
 function button(text,fn,className){const node=el('button',text,className);node.type='button';node.addEventListener('click',fn);return node;}
-function dirty(){unsaved=true;editSequence++;recalculate();$('status').textContent='有修改尚未保存。';}
+function dirty(){
+  unsaved=true;editSequence++;$('save').dataset.saved='false';$('save').disabled=saving;
+  recalculate();$('status').textContent='有修改尚未保存。';
+}
 function control(row,key,label){
   let field=row.fields.find(candidate=>candidate.key===key);if(!field)return null;
   if(key==='account'&&documentData.catalogPairs?.length){const category=mainValue('project_expense_category');
@@ -93,7 +108,7 @@ function renderContext(){
   const entries=[['报销人',claimant],['支付公司',mainLabel('payment_company')],['收款币种',currency()]];
   if(mainValue('is_project')===true){
     entries.push(['项目',mainLabel('project_name')],['项目费用类别',mainLabel('project_expense_category')]);
-    $('instruction').textContent='金额可直接修改，科目可按候选调整。总额自动重算，保存后告诉 Agent「改好了」。';
+    $('instruction').textContent='金额可直接修改，科目可按候选调整。总额自动重算。修改后点「保存修改」，回到对话继续。';
   }
   for(const [label,value]of entries){if(!value)continue;const item=el('span');item.append(el('em',label),document.createTextNode(String(value)));$('context').append(item);}
 }
@@ -198,7 +213,7 @@ function recalculate(){
   });
 }
 async function saveEdit(){
-  if(saving)return;
+  if(saving||$('save').dataset.saved==='true')return;
   if(!documentData.localSave){$('status').textContent='此页面尚未连接保存。请告诉 Agent 打开可保存的明细。';return;}
   const invalid=state.materials.find(material=>material.status==='excluded'&&(!material.note.trim()||material.rowIds.length)||material.status==='included'&&documentData.hasRows&&!material.rowIds.length);
   if(invalid){$('status').textContent='请告诉 Agent 核对“'+invalid.name+'”的材料归属，再保存。';return;}
@@ -212,11 +227,14 @@ async function saveEdit(){
     const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({edit:payload,version:saveVersion}),signal:controller.signal});
     const result=await response.json();
     if(response.status===409){$('status').textContent='草稿已在别处更新，本页未覆盖。请保留当前修改，告诉 Agent 合并。';return;}
+    if(response.status===410){$('status').textContent=result.message||'本次修改未保存。请保留本页，回到对话重新打开原单明细。';return;}
+    if(response.status===423){$('status').textContent='草稿正在更新，本次修改未保存。请稍后再点“保存修改”。';return;}
     if(!response.ok||!result.ok||result.saved!==true||typeof result.version!=='string')throw new Error(result.message||'SAVE_FAILED');
     saveVersion=result.version;unsaved=sequence!==editSequence;
-    $('status').textContent=unsaved?'已保存刚才的修改；仍有新修改未保存。':'已保存。请告诉 Agent「改好了」。';
-  }catch(error){$('status').textContent='尚未确认保存成功，修改仍保留。请告诉 Agent 检查草稿。';}
-  finally{clearTimeout(timer);saving=false;$('save').disabled=false;}
+    $('save').dataset.saved=String(!unsaved);
+    $('status').textContent=unsaved?'上次修改已保存，最新修改仍需保存。':'已保存。回到对话，直接说下一步即可。';
+  }catch(error){$('status').textContent='尚未确认保存成功。请保留本页，回到对话重新打开原单明细，核对本次修改。';}
+  finally{clearTimeout(timer);saving=false;$('save').disabled=$('save').dataset.saved==='true';}
 }
 $('save').addEventListener('click',saveEdit);
 document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();saveEdit();}});

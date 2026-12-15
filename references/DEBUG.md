@@ -8,7 +8,9 @@
 
 正常入口优先读取安装器保存的 `currentFile`：默认 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`，或 `FARGOWORK_OPENYIDA_HOME/current.json`。读取其中 `command` 的 Node 与脚本绝对路径，并加载 `skillEntry` 及本流程 Skill；记录不存在时先用宿主保存的安装回执。只在记录不可用或路径失效时定向恢复安装，不扫描全部历史包或反复搜索运行时。此文件仅是安装位置，不代表登录状态。
 
-安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 都不证明远端认证有效；后续明确认证失败按[统一恢复规则](../SKILL.md#登录与认证恢复)重新授权，重试原失败只读查询一次。不要因本地 ready 跳过重登，也不要因目录失败要求新对话。
+安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 只能确认本地可用。办理时沿用现有读取，不预报到期时间，不增加探测或定期登录。根据实际返回区分下表情形，不因目录失败要求换对话。
+
+同一员工反复被要求授权时，先核实是否一直使用同一台机器、系统账号和项目，机器人是否重建了运行环境。若官方报告了保存范围，`status` 的 `persistenceScope` 只会是 `user`（当前系统用户）、`project`（当前项目）、`process`（本次进程）、`sandbox`（当前沙箱）或 `attempt`（本次任务）。未提供时不要猜测。保存范围无法推断平台授权期限，48 小时仅指草稿内公司资料复用。升级时保留用户指定的数据目录，排查时不读取或搬运授权文件。
 
 只有新版入口无法加载／执行，或按本次回执纠正一次仍运行旧版，才提示新开对话并提供已核实的入口、流程、草稿、材料及待办。未保存如实标明；已提交或结果未知先查 `result`，不重放上传或提交。HTML是否已生成与是否已呈现给用户分别核实，后者应有本次修订的页面呈现或可点击入口。
 
@@ -18,13 +20,18 @@
 | --- | --- |
 | `NODE_22_REQUIRED`、`OPENYIDA_CLI_REQUIRED`、`SETUP_REQUIRED` | 按[入口 Skill](../SKILL.md)安装 Node.js 和官方 OpenYida，再从完整包根运行安装器。遵循公司 IT 规范，不提权或修改系统策略。 |
 | `OPENYIDA_VERSION_UNSUPPORTED` | 版本低于最低基线 `2026.10.16` 或格式无法识别时，记录当前版本并更新官方最新版：`npm install -g openyida@latest`。`2026.10.16`、`2026.10.19` 仅是历史兼容验证记录，不是安装白名单，不因未列入记录而降级。 |
-| `OPENYIDA_PROFILE_REQUIRED` | 用官方 `openyida auth profiles --json` 查看已有账号配置，由本人选择并执行 `openyida auth profile switch <auth_profile>`。不猜选账号、不复制凭据。 |
-| `OPENYIDA_LOGIN_REQUIRED`、明确认证失效／HTTP 401 | 按[认证恢复](../SKILL.md#登录与认证恢复)，通过当前入口 `login` 调用同一官方 CLI，由本人重新授权一次；核对原公司和本人后仅重试失败的只读查询一次，再沿同草稿继续。本地 ready 不跳过重登，写入及 unknown 不重放。 |
+| `OPENYIDA_PROFILE_REQUIRED`、`OPENYIDA_PROFILE_NOT_FOUND` | 前者需选定账号，后者找不到先前选择。用官方 `openyida auth profiles --json` 核对可用账号，由本人选择后执行 `openyida auth profile switch <auth_profile>`。不猜选或自动换账号。 |
+| `OPENYIDA_AUTH_STORE_DENIED`、`OPENYIDA_AUTH_NOT_SAVED` | 前者无法读取官方授权，后者授权未能留存。保留进度，请 IT 核对当前执行环境的存储访问。支持时由维护者在同一环境运行 `openyida doctor --auth --json`。不反复扫码，不删除授权记录。 |
+| `OPENYIDA_HOST_AUTH_REQUIRED` | 当前环境需要由宿主提供或恢复授权。保留进度，让宿主按官方指引恢复原身份，不在普通登录入口反复要求本人扫码。 |
+| `OPENYIDA_REFRESH_FAILED`、`OPENYIDA_NETWORK_FAILED` | 分别表示暂时无法刷新授权、网络请求失败。即便刷新失败附有原始 401，也不能据此判断登录到期。恢复后只重试失败的只读查询，不自动重放上传或提交。 |
+| `OPENYIDA_PERMISSION_DENIED` | 官方明确拒绝访问。请 IT 核对原账号的访问权限，不反复授权或切换账号试探。 |
+| `AUTH_STATUS_UNAVAILABLE` | 无法确认当前登录状态。保留进度，核对官方 CLI 版本和运行环境，不直接断言授权已过期。 |
+| `login_required`、`OPENYIDA_LOGIN_REQUIRED` | 按[认证恢复](../SKILL.md#登录与认证恢复)，通过当前入口 `login` 调用同一官方 CLI，由本人授权一次。后续读取明确要求本人重新授权时，本地 ready 也不能跳过。核对原公司和本人后仅重试失败的只读查询一次，再沿同草稿继续。写入及 unknown 不重放。 |
 | `LOGIN_NOT_COMPLETED` | 官方授权尚未完成，等待本人完成；不循环扫码、代授权或换账号试探。 |
 | `OPENYIDA_ENVIRONMENT_UNSUPPORTED`、`COMPANY_MISMATCH`、`IDENTITY_CHANGED` | 停止当前操作，核对官方选定的公司和账号。本包接受官方根域名或本公司的已知租户域名，不允许任意配置目标地址。切换账号后不能沿用原账号草稿。 |
 | `OPENYIDA_COMMAND_FAILED`、`OPENYIDA_PROVIDER_UNAVAILABLE`、权限或格式错误 | 先区分权限问题和实际接口不兼容；前者联系 IT，新版兼容问题附阶段、实际版本和错误码联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。不打印完整响应、翻凭据文件、换身份试探或扩大权限。 |
 | `PROCESS_PREVIEW_REQUIRED`、确认摘要不符 | 读取并展示当前草稿预览，停止操作，等本人下一条明确确认。旧授权、旧草稿和脚本读过预览都不代表本人已同意。 |
-| `PROCESS_DRAFT_EXPIRED`、`DRAFT_REFRESH_REQUIRED` | 原草稿运行 `refresh <draftId>`，保留输入、材料和已知上传回执；成功刷新重新起算24小时，展示并确认实际差异。仅跨午夜不失效。 |
+| `PROCESS_DRAFT_EXPIRED`、`DRAFT_REFRESH_REQUIRED` | 原草稿运行 `refresh <draftId>`，保留输入、材料和已知上传回执；成功刷新重新起算48小时，展示并确认实际差异。仅跨午夜不失效。 |
 | `DRAFT_SOURCE_REFRESH_REQUIRED`、`DRAFT_SOURCE_SNAPSHOT_CHANGED`、`DRAFT_SOURCE_SNAPSHOT_INVALID` | 提交所需来源未完整保存或本地快照异常，保留输入和材料，用 `refresh <draftId>` 恢复并核对差异；不在提交阶段自动联网重建整套资料。 |
 | `DRAFT_VERSION_CHANGED`、`DRAFT_REVISION_INCOMPLETE`、`BUSINESS_FACTS_CHANGED_REPREPARE` | 按返回的恢复入口继续同一草稿、展示预览；旧版草稿可用 `refresh` 迁移。已提交或结果未知先查询原结果，不能另建申请重提。 |
 | `WORKFLOW_CLIENT_UPDATE_REQUIRED` | 读取返回的实际运行版本、最低客户端版本、规则版本及阻断原因，不能凭聊天猜旧版或把规则patch升级说成不兼容。按需要更新完整包，最低版本不随最新版机械上调。 |

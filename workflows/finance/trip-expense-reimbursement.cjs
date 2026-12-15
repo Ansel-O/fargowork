@@ -34,8 +34,8 @@ const requirements={required:['items','is_project'],optional:['claimant_query','
     '每行关联本报销人已完成且同意的正式出差单；只有报销人为jefferson.sun时可不填，主动关联仍核验。',
     '项目业务总架构、业务线和子业务线整单只选一次，使用 project_business_structure/project_business_line/project_business_subline；按各行项目部门共同合法范围选择，唯一直接采用，多候选集中确认。',
     '先用 review 默认生成HTML明细，无法打开时用同草稿MD兜底；每条独立一块，只核对行程、关联、费用及差旅津贴，不展示汇率或项目业务三层。',
-    '口述修改回写同草稿，或页面保存后告知改好了并用 read-edit 回读；保留材料归属、行身份及员工津贴修改含0/清空，用已有公司汇率代码重算，不采纳手改汇率或派生结果，不要求导出上传。',
-    '先确认行程明细，再补主表/附件；24小时内普通编辑不全量重查。完整申请在对话中核对，再等新的提交确认，保存回读不等于确认。']};
+    '允许口述修改，或在 HTML 或原 MD 保存后直接继续对话。继续本单时先用 read-edit 回读已保存的修改，再处理本轮回复。保留材料归属、行身份及员工津贴修改含0/清空，用已有公司汇率代码重算，不采纳手改汇率或派生结果，不要求导出上传。',
+    '先确认行程明细，再补主表/附件；草稿资料有效期内普通编辑不全量重查。完整申请在对话中核对，再等新的提交确认，保存回读不等于确认。']};
 const allowed=[...requirements.required,...requirements.optional];
 const itemAllowed=[...requirements.items.required,...requirements.items.optional];
 const source=name=>sources[config.sources[name]];

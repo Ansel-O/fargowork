@@ -2,6 +2,7 @@
   "key": "expense_reimbursement",
   "title": "费用报销申请表",
   "mode": "formal",
+  "receiptSerialField": "serialNumberField_m41cj93z",
   "target": {
     "formUuid": "FORM-6EB2E57A94CF4445BB28508DC45262E3MDDX",
     "processCode": "TPROC--20B66Y81JP3RT8XF9EMHBD7CS3BK2VV2JDL4M1"

@@ -1,5 +1,17 @@
 # 更新记录
 
+## 3.4.9 — 草稿接续与流程回执 / Resume drafts and verify receipts · 2026-12-15
+
+- 新建或成功刷新的草稿可复用公司资料 48 小时。编辑不续期，旧草稿沿用原截止时间。需要最新汇率等资料时，可提前要求刷新。
+- 费用报销和对外付款保留自动推荐，可按编号、中英文搜索当前类别下的会计科目。明细保存后，回到对话直接说下一步。助手先核对已保存的修改，仍会在提交前请你确认完整申请。
+- 成功提交后，能从原申请核实流程流水号时直接显示。已提交的申请无需重提。
+- 区分授权失效、授权存储、运行环境和网络等问题。升级时请沿用原数据目录，个人偏好和草稿随原目录保留。
+
+- New and refreshed drafts reuse company data for 48 hours. Editing keeps the existing deadline. Earlier drafts retain their original expiry. You can request fresh data at any time.
+- Expense and payment forms keep suggested accounts. Search within the selected category by code, Chinese or English. Save your changes and continue the conversation. You still confirm the complete application before submission.
+- After submission, the assistant shows the workflow serial number when it can verify the number on the original application.
+- Sign-in guidance distinguishes expired authorization, storage, runtime and connection issues. Keep the same data directory when upgrading to retain your preferences and drafts.
+
 ## 3.4.8 — 自然语言确认 / Natural confirmation · 2026-12-07
 
 - 展示完整申请后，用简短问题确认提交；接受当前语境中“确认”“提交”等明确答复及对应语种，不要求复述固定口令。14个正式流程与运行时提示同步，正常办理只提示当前需要确认的事项。

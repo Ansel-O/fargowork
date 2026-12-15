@@ -223,8 +223,8 @@ function createRuntime(key, {
         matches = Array.isArray(rows) ? rows.filter(r => r.formUuid === w.formUuid
           && ['process', 'process-form', 'workflow'].includes(r.formType)
           && typeof r.formName === 'string' && r.formName.trim()) : [];
-      } catch {
-        require('./official-cli.cjs').targetFailure();
+      } catch (error) {
+        require('./official-cli.cjs').targetFailure(error?.code);
       }
       if (matches.length !== 1) require('./official-cli.cjs').targetFailure();
       const args = ['data', 'create', 'process', APP, w.formUuid,

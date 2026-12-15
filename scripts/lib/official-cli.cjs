@@ -80,20 +80,60 @@ function parseJson(text) {
   try { return JSON.parse(String(text || '').trim()); } catch { return null; }
 }
 const LOGIN_FAILURE_CODES = new Set(['TOKEN_AUTH_REQUIRED', 'not_logged_in', 'invalid_access_token',
-  'expired_access_token', 'access_token_expired', 'missing_access_token']);
+  'expired_access_token', 'access_token_expired', 'missing_access_token', 'auth_required', 'token_expired']);
 const LOGIN_FAILURE_TEXT = 'not_logged_in: token auth is unavailable. Run openyida login first.';
-function loginFailure(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value) || value.success === true || value.ok === true
-    || value.errorCode === 'TOKEN_REFRESH_FAILED' || value.code === 'TOKEN_REFRESH_FAILED') return false;
-  return [value, value.details].some(item => item && typeof item === 'object' && !Array.isArray(item)
-    && item.success !== true && item.ok !== true && item.errorCode !== 'TOKEN_REFRESH_FAILED'
-    && item.code !== 'TOKEN_REFRESH_FAILED' && (LOGIN_FAILURE_CODES.has(item.errorCode || item.code || item.status)
-      || item.__needLogin === true || [item.__httpStatus, item.httpStatus].some(status => status === 401 || status === '401')
-      || [item.errorMsg, item.message].some(message => typeof message === 'string' && /^not_logged_in:/.test(message))));
+function hostAuth(identity) {
+  return ['env', 'task_grant'].includes(identity?.auth_source) || identity?.auth_store === 'sandbox_cache';
 }
-function targetFailure() {
+function networkFailure(message) {
+  const text = message.trim().replace(/^(?:❌\s*)?(?:执行失败|Execution failed):\s*/i, '');
+  return /^(?:❌\s*)?(?:请求超时|Request timed out)$/i.test(text)
+    || /^(?:getaddrinfo (?:ENOTFOUND|EAI_AGAIN)|connect (?:ETIMEDOUT|ECONNREFUSED)|read ECONNRESET)\b/.test(text);
+}
+// Examine only the official error envelope, never a returned form or its contents.
+// A failed refresh may carry the original 401. Preserve the more specific cause.
+function recoveryCode(value, identity) {
+  const failed = item => item && typeof item === 'object' && !Array.isArray(item)
+    && item.success !== true && item.ok !== true;
+  if (!failed(value)) return null;
+  const items = [value, value.details].filter(failed);
+  const codes = new Set(items.flatMap(item => [item.code, item.errorCode, item.status, item.failure_reason, item.reason]));
+  const has = (...names) => names.some(name => codes.has(name));
+  const http = status => items.some(item => [item.__httpStatus, item.httpStatus, item.statusCode]
+    .some(n => n === status || n === String(status)));
+  const messages = items.flatMap(item => [item.errorMsg, item.message]).filter(s => typeof s === 'string');
+  if (has('AUTH_STORE_ACCESS_DENIED', 'auth_store_access_denied')) return 'OPENYIDA_AUTH_STORE_DENIED';
+  if (has('AUTH_PERSISTENCE_FAILED', 'auth_persistence_failed')) return 'OPENYIDA_AUTH_NOT_SAVED';
+  if (has('AUTH_PROFILE_NOT_FOUND', 'profile_not_found')) return 'OPENYIDA_PROFILE_NOT_FOUND';
+  if (has('AUTH_PROFILE_REQUIRED', 'profile_required')) return 'OPENYIDA_PROFILE_REQUIRED';
+  if (has('AUTH_IDENTITY_CHANGED', 'oauth_target_identity_mismatch', 'profile_changed_during_refresh',
+    'profile_identity_changed_during_refresh', 'sandbox_identity_changed')) return 'IDENTITY_CHANGED';
+  if (has('ENV_TOKEN_AUTH_REQUIRED', 'env_token_missing', 'managed_task_grant_cannot_refresh')
+    || items.some(item => item.missing_token_action)
+    || messages.some(s => /^not_logged_in: env token bootstrap/.test(s))) return 'OPENYIDA_HOST_AUTH_REQUIRED';
+  if (has('TOKEN_REFRESH_FAILED', 'token_refresh_failed') || messages.some(s => /^token_refresh_failed:/.test(s)))
+    return 'OPENYIDA_REFRESH_FAILED';
+  if (http(403) || has('FORBIDDEN', 'PERMISSION_DENIED', 'permission_required', 'YIDA_PLATFORM_ACCESS_REQUIRED',
+    'YIDA_APP_CREATE_PERMISSION_REQUIRED', 'YIDA_PERMISSION_REQUIRED')) return 'OPENYIDA_PERMISSION_DENIED';
+  if (has('ETIMEDOUT', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'request_timeout', 'NETWORK_ERROR')
+    || messages.some(networkFailure)) return 'OPENYIDA_NETWORK_FAILED';
+  if (http(401) || items.some(item => item.__needLogin === true) || messages.some(s => /^not_logged_in:/.test(s))
+    || [...codes].some(code => LOGIN_FAILURE_CODES.has(code))) {
+    return hostAuth(identity) || items.some(hostAuth) ? 'OPENYIDA_HOST_AUTH_REQUIRED' : 'OPENYIDA_LOGIN_REQUIRED';
+  }
+  return null;
+}
+const READ_FAILURES = new Set(['IDENTITY_CHANGED','COMPANY_MISMATCH','AUTH_STATUS_UNAVAILABLE',
+  'OPENYIDA_LOGIN_REQUIRED','OPENYIDA_PROFILE_REQUIRED','OPENYIDA_PROFILE_NOT_FOUND','OPENYIDA_ENVIRONMENT_UNSUPPORTED',
+  'OPENYIDA_AUTH_STORE_DENIED','OPENYIDA_AUTH_NOT_SAVED','OPENYIDA_HOST_AUTH_REQUIRED',
+  'OPENYIDA_REFRESH_FAILED','OPENYIDA_PERMISSION_DENIED','OPENYIDA_NETWORK_FAILED']);
+function isReadFailure(code) {
+  return READ_FAILURES.has(code);
+}
+function targetFailure(preflightCode) {
   const error = Object.assign(new Error('OPENYIDA_TARGET_UNVERIFIED'), {
     code: 'OPENYIDA_TARGET_UNVERIFIED', sideEffectState: 'none', retrySafe: true});
+  if (isReadFailure(preflightCode)) error.preflightCode = preflightCode;
   throw error;
 }
 function run(args, {mutation = false, login = false, identity, input} = {}) {
@@ -126,8 +166,24 @@ function run(args, {mutation = false, login = false, identity, input} = {}) {
     // Read failures carry only a stable recovery code, never raw CLI diagnostics.
     if (completed && args[0] === 'auth' && args[1] === 'status') return value;
     const error = parseJson(result.stderr);
-    if (!mutation && !login && (loginFailure(value) || !completed && (loginFailure(error)
-      || error === null && String(result.stderr || '').includes(LOGIN_FAILURE_TEXT)))) check(false, 'OPENYIDA_LOGIN_REQUIRED');
+    if (!mutation) {
+      let code = recoveryCode(value, identity);
+      if (!completed) {
+        // A person may still be authorizing when our child-process timer ends.
+        const loginTimeout = login && result.error?.code === 'ETIMEDOUT';
+        const diagnostic = recoveryCode(error || (!loginTimeout && result.error), identity);
+        if (!code || code === 'OPENYIDA_LOGIN_REQUIRED') code = diagnostic || code;
+        // Older releases can print a localized prefix before the English diagnostic.
+        if ((!code || code === 'OPENYIDA_LOGIN_REQUIRED') && !error) {
+          const text = String(result.stderr || '');
+          if (text.includes('not_logged_in: env token bootstrap')) code = 'OPENYIDA_HOST_AUTH_REQUIRED';
+          else if (text.includes('token_refresh_failed:')) code = 'OPENYIDA_REFRESH_FAILED';
+          else if (networkFailure(text)) code = 'OPENYIDA_NETWORK_FAILED';
+          else if (text.includes(LOGIN_FAILURE_TEXT)) code = hostAuth(identity) ? 'OPENYIDA_HOST_AUTH_REQUIRED' : 'OPENYIDA_LOGIN_REQUIRED';
+        }
+      }
+      if (code) check(false, login && code === 'OPENYIDA_LOGIN_REQUIRED' ? 'LOGIN_NOT_COMPLETED' : code);
+    }
     if (completed) return value;
     // These official errors occur before createProcess calls sendPostOnce.
     if (mutation && ['DATA_TARGET_IDENTITY_UNVERIFIED', 'DATA_TARGET_IDENTITY_MISMATCH',
@@ -159,4 +215,4 @@ function gapProvider() {
   check(typeof provider.getAccessToken === 'function', 'OPENYIDA_PROVIDER_UNAVAILABLE');
   return provider;
 }
-module.exports = {VERIFIED_VERSIONS, MINIMUM_VERSION, official, run, gapProvider, targetFailure};
+module.exports = {VERIFIED_VERSIONS, MINIMUM_VERSION, official, run, gapProvider, targetFailure, recoveryCode, hostAuth, isReadFailure};
