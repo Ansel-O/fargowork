@@ -1,5 +1,10 @@
 # 更新记录
 
+## 3.5.0 — Windows、macOS 和 Linux · 2026-12-25
+
+- 三个平台共用完整安装包。更新 CLI 查找与附件路径处理，支持中文和空格路径。沿用 Windows 数据目录，升级保留配置、个人偏好、草稿和防重记录。流程和业务规则保持不变。
+- Use one package on Windows, macOS and Linux. CLI discovery and attachment handling support local paths with spaces and Chinese characters. Windows upgrades keep settings, preferences, drafts and duplicate-submission records in place. Workflows and business rules are unchanged.
+
 ## 3.4.10 — 减少不必要的登录提醒 / Fewer sign-in prompts · 2026-12-15
 
 - 助手不会仅因访问凭据到期就提醒你扫码。办理时，OpenYida 会在正常查询中按需刷新凭据。查询成功就继续，确实需要你重新授权时才提示登录。

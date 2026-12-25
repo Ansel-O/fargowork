@@ -36,9 +36,9 @@ FargoWork 3.0.0 起读取公司维护的[流程目录](https://xdlonl.aliwork.co
 
 ## 升级沿用原目录
 
-从上次可信安装回执中的 `currentFile` 或已知的原 `current.json` 路径确认其所在目录。默认目录为 `%LOCALAPPDATA%/FargoWorkOpenYida`。使用过自定义目录时，切换客户端也要让安装及后续命令沿用相同的 `FARGOWORK_OPENYIDA_HOME` 绝对路径。不要把版本包所在的 `packageRoot` 当作数据目录。
+从上次可信安装回执中的 `currentFile` 或已知的原 `current.json` 路径确认其所在目录。各系统的默认路径见[数据目录和升级](../SKILL.md#数据目录和升级)。使用过自定义目录时，切换客户端也要让安装及后续命令沿用相同的 `FARGOWORK_OPENYIDA_HOME` 绝对路径。不要把版本包所在的 `packageRoot` 当作数据目录。
 
-在新版发布包目录运行 `node scripts/setup.cjs --expect-data-root "<原数据目录绝对路径>"`。该参数只校验当前目录设置，不会搜索、切换或迁移数据。遇到 `INSTALL_DATA_ROOT_MISMATCH` 先核对原目录和客户端环境，不删除保护参数重装。升级保留原配置、个人偏好与草稿，更新后按本次回执完成入口核对。换客户端后能否复用钉钉授权，仍取决于官方登录环境。
+在新版发布包目录运行 `node scripts/setup.cjs --expect-data-root "<原数据目录绝对路径>"`。该参数只校验当前目录设置，不会搜索、切换或迁移数据。遇到 `INSTALL_DATA_ROOT_MISMATCH` 先核对原目录和客户端环境，不删除保护参数重装。升级保留原配置、个人偏好、草稿和防重记录，更新后按本次回执完成入口核对。换客户端后能否复用钉钉授权，仍取决于官方登录环境。
 
 ## 读取与维护边界
 

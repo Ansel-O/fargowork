@@ -3,7 +3,7 @@
 // A detail review is a content checkpoint inside the existing local draft. It
 // records what must be shown, not proof that a human has actually consented.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {check,digest,canonical}=require('../scripts/lib/common.cjs');
+const {check,digest,canonical,pathKey}=require('../scripts/lib/common.cjs');
 const defaultContract={columns:[['category','费用类别',true],['account','会计科目',true],['description','内容详情',true],
   ['amount','原币金额',true],['originalCurrency','原币种',true],['rate','汇率',true],
   ['reimbursedAmount','报销金额',true],['remarks','备注',false]],
@@ -102,7 +102,7 @@ function normalizeMaterialUploads(value,roleDefinitions) {
       &&new Set(item.materialIds).size===item.materialIds.length
       &&item.materialIds.every(id=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(id)),
     'DETAIL_MATERIAL_UPLOADS_INVALID');
-    const resolved=path.resolve(item.path),key=process.platform==='win32'?resolved.toLowerCase():resolved;
+    const resolved=path.resolve(item.path),key=pathKey(resolved);
     check(!paths.has(key),'DETAIL_MATERIAL_UPLOADS_INVALID');paths.add(key);
     return {path:resolved,materialIds:[...item.materialIds]};
   });
@@ -121,7 +121,6 @@ function assertMaterialUploadScope(review,prepared,jobs,uploads=[]) {
   check(byField.size===definitions.length,'WORKFLOW_DETAIL_REVIEW_CONTRACT_INVALID');
   const materials=review.materials,byId=new Map(materials.map(material=>[material.id,material]));
   const bindings=normalizeMaterialUploads(uploads,definitions);
-  const pathKey=value=>process.platform==='win32'?path.resolve(value).toLowerCase():path.resolve(value);
   const byPath=new Map(bindings.map(binding=>[pathKey(binding.path),binding]));
   const summary=[],snapshot=[];
   for(const job of jobs) {

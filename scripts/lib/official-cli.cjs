@@ -4,7 +4,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {check, dataRoot, read} = require('./common.cjs');
-const VERIFIED_VERSIONS = Object.freeze(['2026.10.16', '2026.10.19']);
+const VERIFIED_VERSIONS = Object.freeze(['2026.10.16', '2026.10.19', '2026.12.25']);
 const MINIMUM_VERSION = VERIFIED_VERSIONS[0];
 function usableVersion(version) {
   if (typeof version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z][0-9A-Za-z.-]*)?(?:\+[0-9A-Za-z][0-9A-Za-z.-]*)?$/.test(version)) return false;
@@ -15,19 +15,26 @@ function usableVersion(version) {
   return true;
 }
 let cached;
-function commandPaths(name) {
-  const result = spawnSync(process.platform === 'win32' ? 'where.exe' : 'which', [name], {
-    encoding: 'utf8', windowsHide: true, timeout: 15000, maxBuffer: 65536});
-  if (result.status !== 0) return [];
-  return String(result.stdout || '').split(/\r?\n/).map(v => v.trim())
-    .filter(v => path.isAbsolute(v) && fs.existsSync(v));
+// Resolve npm links/shims without which, shell parsing or Windows code pages.
+function* commandPaths(name) {
+  const windows = process.platform === 'win32';
+  for (const part of (process.env.PATH || '').split(path.delimiter)) {
+    const dir = windows ? part.replace(/^"(.*)"$/, '$1') : part;
+    if (!path.isAbsolute(dir)) continue;
+    const file = path.join(dir, windows ? name + '.cmd' : name);
+    try {
+      if (!fs.statSync(file, {throwIfNoEntry: false})?.isFile()) continue;
+      if (!windows) fs.accessSync(file, fs.constants.X_OK);
+      yield fs.realpathSync(file);
+    } catch { /* Ignore inaccessible PATH entries and stale links. */ }
+  }
 }
 function npmGlobalRoot() {
-  const candidates = [path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js')];
-  for (const file of commandPaths(process.platform === 'win32' ? 'npm.cmd' : 'npm')) {
-    const real = fs.realpathSync(file);
-    candidates.push(path.join(path.dirname(real), 'node_modules', 'npm', 'bin', 'npm-cli.js'));
+  const npmEntry = dir => path.join(dir, process.platform === 'win32' ? '.' : '../lib', 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  const candidates = [npmEntry(path.dirname(process.execPath))];
+  for (const real of commandPaths('npm')) {
     if (path.basename(real) === 'npm-cli.js') candidates.push(real);
+    else candidates.push(npmEntry(path.dirname(real)));
   }
   for (const file of [...new Set(candidates)]) {
     if (!fs.existsSync(file)) continue;
@@ -48,29 +55,24 @@ function validatePackage(root) {
   return {packageRoot: real, entry, version: pkg.version};
 }
 
-function findPackage(roots) {
-  for (const root of [...new Set(roots)]) {
-    if (!fs.existsSync(path.join(root, 'package.json'))) continue;
-    try { return validatePackage(root); }
-    catch (error) {
-      if (error.code === 'OPENYIDA_VERSION_UNSUPPORTED') throw error;
-      check(false, 'OPENYIDA_PROVIDER_UNAVAILABLE');
-    }
+function findPackage(root) {
+  if (!fs.existsSync(path.join(root, 'package.json'))) return;
+  try { return validatePackage(root); }
+  catch (error) {
+    if (error.code === 'OPENYIDA_VERSION_UNSUPPORTED') throw error;
+    check(false, 'OPENYIDA_PROVIDER_UNAVAILABLE');
   }
 }
 function official() {
   if (cached) return cached;
-  const roots = [];
-  for (const file of commandPaths(process.platform === 'win32' ? 'openyida.cmd' : 'openyida')) {
-    const real = fs.realpathSync(file);
-    if (path.basename(real) === 'yida.js' && path.basename(path.dirname(real)) === 'bin') roots.push(path.dirname(path.dirname(real)));
-    roots.push(path.join(path.dirname(real), 'node_modules', 'openyida'));
+  for (const real of commandPaths('openyida')) {
+    const dir = path.dirname(real);
+    cached = findPackage(path.basename(real) === 'yida.js' && path.basename(dir) === 'bin'
+      ? path.dirname(dir) : path.join(dir, 'node_modules', 'openyida'));
+    if (cached) return cached;
   }
-  cached = findPackage(roots);
-  if (!cached) {
-    const globalRoot = npmGlobalRoot();
-    if (globalRoot) cached = findPackage([path.join(globalRoot, 'openyida')]);
-  }
+  const globalRoot = npmGlobalRoot();
+  if (globalRoot) cached = findPackage(path.join(globalRoot, 'openyida'));
   check(cached, 'OPENYIDA_CLI_REQUIRED');
   return cached;
 }

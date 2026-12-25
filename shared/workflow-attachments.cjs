@@ -3,7 +3,7 @@
 // Pure mapping between a controlled workflow's attachment inputs, native form
 // fields and visible preview. No network, file reads, identity or target lookup.
 const path = require('node:path');
-const {check} = require('../scripts/lib/common.cjs');
+const {check, pathKey} = require('../scripts/lib/common.cjs');
 const clone = value => JSON.parse(JSON.stringify(value));
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
   && Object.getPrototypeOf(value) === Object.prototype;
@@ -82,7 +82,7 @@ function attachmentJobs(input, files, prepared, isFieldAllowed) {
   }
   const seen = new Set();
   for (const job of jobs) {
-    const key = JSON.stringify([attachmentGroupKey(job), path.resolve(job.filePath).toLowerCase()]);
+    const key = JSON.stringify([attachmentGroupKey(job), pathKey(job.filePath)]);
     check(!seen.has(key), 'ATTACHMENT_DUPLICATE');
     seen.add(key);
   }

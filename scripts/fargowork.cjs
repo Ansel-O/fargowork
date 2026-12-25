@@ -7,6 +7,7 @@ const fs = require('node:fs'),
 const {
   check,
   dataRoot,
+  pathKey,
   digest,
   write,
   read,
@@ -168,13 +169,21 @@ function attachmentRules(schema, field) {
 }
 function checkFiles(files, rules) {
   check(Array.isArray(files) && files.every(p => typeof p === 'string' && path.isAbsolute(p)), 'ATTACHMENT_INPUT_INVALID');
-  check(new Set(files.map(p => path.resolve(p).toLowerCase())).size === files.length, 'ATTACHMENT_DUPLICATE');
+  check(new Set(files.map(pathKey)).size === files.length, 'ATTACHMENT_DUPLICATE');
   check(rules || files.length === 0, 'WORKFLOW_ATTACHMENT_NOT_SUPPORTED');
   if (!rules) return;
   check(files.length <= rules.maxCount, 'ATTACHMENT_COUNT_EXCEEDED');
+  const seen = new Set();
   for (const f of files) {
-    check(fs.existsSync(f), 'ATTACHMENT_FILE_NOT_FOUND');
-    check(fs.statSync(f).size <= rules.maxBytes, 'ATTACHMENT_FILE_TOO_LARGE');
+    const stat = fs.statSync(f, {bigint: true, throwIfNoEntry: false});
+    check(stat?.isFile(), 'ATTACHMENT_FILE_NOT_FOUND');
+    // Catch hard links and case/Unicode aliases on volumes that fold names.
+    if (stat.ino) {
+      const id = stat.dev + ':' + stat.ino;
+      check(!seen.has(id), 'ATTACHMENT_DUPLICATE');
+      seen.add(id);
+    }
+    check(stat.size <= rules.maxBytes, 'ATTACHMENT_FILE_TOO_LARGE');
     if (rules.accept.length) check(rules.accept.includes(path.extname(f).toLowerCase()) || rules.accept.includes('*') || rules.accept.includes('*/*'), 'ATTACHMENT_TYPE_NOT_ALLOWED_BY_FORM');
   }
 }

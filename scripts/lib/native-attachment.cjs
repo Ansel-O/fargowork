@@ -119,12 +119,23 @@ function mimeFor(filePath) {
 }
 function localFile(filePath) {
   check(text(filePath, 4096) && path.isAbsolute(filePath) && !/^[\\/]{2}/.test(filePath), 'ATTACHMENT_LOCAL_ABSOLUTE_PATH_REQUIRED');
-  check(!/[<>|?*]/.test(filePath) && !filePath.slice(path.parse(filePath).root.length).includes(':'), 'ATTACHMENT_PATH_INVALID');
-  const resolved = path.resolve(filePath);
+  // POSIX permits characters such as ':' in local directories. Keep the
+  // shared filename restrictions and reject Windows alternate data streams.
+  const checked = process.platform === 'win32' ? filePath.slice(path.parse(filePath).root.length) : path.basename(filePath);
+  check(!/[<>|?*:]/.test(checked), 'ATTACHMENT_PATH_INVALID');
+  let resolved = path.resolve(filePath);
   let current = resolved;
   try {
     while (current !== path.dirname(current)) {
-      check(!fs.lstatSync(current).isSymbolicLink(), 'ATTACHMENT_SYMLINK_NOT_ALLOWED');
+      if (fs.lstatSync(current).isSymbolicLink()) {
+        // macOS uses these two system links for temporary files. Check the
+        // target and its ancestors too, without following user-created links.
+        check(process.platform === 'darwin' && (current === '/var' || current === '/tmp')
+          && path.resolve('/', fs.readlinkSync(current)) === '/private' + current, 'ATTACHMENT_SYMLINK_NOT_ALLOWED');
+        resolved = '/private' + resolved;
+        current = '/private' + current;
+        continue;
+      }
       current = path.dirname(current);
     }
   } catch (error) { throw failure(error.safeCode || 'ATTACHMENT_FILE_UNREADABLE'); }

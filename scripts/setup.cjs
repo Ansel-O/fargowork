@@ -109,7 +109,6 @@ function installFailure(error) {
 
 async function setup(args) {
   check(Number(process.versions.node.split('.')[0]) >= 22, 'NODE_22_REQUIRED');
-  check(process.platform === 'win32', 'WINDOWS_REQUIRED');
   const {expectedRoot, login} = installOptions(args);
   const source = path.resolve(__dirname, '..'),
     manifest = read(path.join(source, 'manifest.json'));
@@ -137,7 +136,8 @@ async function setup(args) {
       recursive: true,
       mode: 0o700
     });
-    if (path.resolve(source) !== path.resolve(dest)) {
+    // The same installed package can have two spellings (e.g. /var and /private/var).
+    if (fs.realpathSync(source) !== fs.realpathSync(dest)) {
       for (const f of manifest.files) {
         const out = path.join(dest, f.path);
         fs.mkdirSync(path.dirname(out), {

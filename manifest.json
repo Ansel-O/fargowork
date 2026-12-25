@@ -1,6 +1,6 @@
 {
   "name": "fargowork-openyida-skills",
-  "version": "3.4.10",
+  "version": "3.5.0",
   "files": [
     {
       "path": ".gitignore",
@@ -14,18 +14,18 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 11795,
-      "sha256": "fd9c66d9783282ed53e4ac70458746772cf20fdc2a141a2cfc9fab28bc5aaee3"
+      "bytes": 12335,
+      "sha256": "d4deff575435506feaa5f0a264ba287e8fc34d70130a977e37fa972633b9ac14"
     },
     {
       "path": "README.md",
-      "bytes": 9342,
-      "sha256": "c2609fbbd5b3ea84ecb1f04fcb9a1f9bb7181269f548c7bdf812a88073d437df"
+      "bytes": 9853,
+      "sha256": "f59ace4852522a48f51242a777c2cccaacefb3d8a20c65a67f7f767a9da7ecca"
     },
     {
       "path": "SKILL.md",
-      "bytes": 26571,
-      "sha256": "c24f1736ae11db95fcff320836ae9480ae7c69d180a0d777b8b74ae24b72a8f2"
+      "bytes": 27990,
+      "sha256": "cbebde34b2b0efb6227421a67ca3fc3f6134aeba148690cee14106aefe65c6a7"
     },
     {
       "path": "assets/finance-account-picker.js",
@@ -249,13 +249,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 297,
-      "sha256": "8e2ddea0569be455fdae931ca74dc774a33f844229e0874a79b47c239fbe2ef5"
+      "bytes": 295,
+      "sha256": "83d64c519e11c59590219719255f3c56bd61186ea9d6ac2a8fee25206525d2c9"
     },
     {
       "path": "package.json",
-      "bytes": 242,
-      "sha256": "0e04ae0f39d9fa1e9698f318cb988f78f01ad51069b2b7b9d239ba8a6e19cfdb"
+      "bytes": 241,
+      "sha256": "b01c936f5e69714f1cbe11182fa4e0407a142eaa8ac9f19929b5d75b5c151fbd"
     },
     {
       "path": "references/ADAPTING.md",
@@ -264,8 +264,8 @@
     },
     {
       "path": "references/ATTACHMENTS.md",
-      "bytes": 4528,
-      "sha256": "23ec9a0d575c050227c844f1dc9dc2e32d3c98a24902c73ba05c54aa30a4415b"
+      "bytes": 4911,
+      "sha256": "9585aac836953314822353d8ff052aab8e93e02fc33828c8ba4e706e43caf5a8"
     },
     {
       "path": "references/CHECKS.md",
@@ -274,38 +274,38 @@
     },
     {
       "path": "references/CONNECTORS.md",
-      "bytes": 15743,
-      "sha256": "f219af814fc239dfb55c998e333b1a22970e346dbf600b0aadd7a1b427d2c7de"
+      "bytes": 15740,
+      "sha256": "55ac6e078dfced1746be70842cbd929e5c266467f6a8104bd25d63e44f2f070e"
     },
     {
       "path": "references/DEBUG.md",
-      "bytes": 10171,
-      "sha256": "e0d218d2476c3ef5a40fd98128b04af4a6a297b06b8bdecee793fab30fcf2df7"
+      "bytes": 11027,
+      "sha256": "03f60b35bd29d3858346dd07e6da786e7c4d22f99bc13ee45960ab188d1bc45c"
     },
     {
       "path": "references/FINANCE-DETAIL-EDITOR.md",
-      "bytes": 12952,
-      "sha256": "852edeb6bfed102447aab9d85bf7e00d840e5ead8ab05552f0418991da404d44"
+      "bytes": 12992,
+      "sha256": "5e3a2c3c7da7a18d9cf09c47c117fa716d057cd7921fd07ff00589b06c33af03"
     },
     {
       "path": "references/FINANCE-DETAILS.md",
-      "bytes": 30294,
-      "sha256": "86e9b05aaa144d7695c410a4fca8aa13c071218d212eaa891d28af559eb8c17f"
+      "bytes": 30354,
+      "sha256": "a80af73215b9600bada70ce4100d288dc9d9541d434e4d5037c87a8648312680"
     },
     {
       "path": "references/PERSONAL.md",
-      "bytes": 10690,
-      "sha256": "da8bf5196fdbb8064486b77e307988cab4af3a4cd503dd26fb80200a9f7f8caf"
+      "bytes": 10706,
+      "sha256": "84c51223f7d6b9e36b9c067780ba15dbcfd4bac066c797a7a6ec61616c8814e6"
     },
     {
       "path": "references/WORKFLOW-DIRECTORY.md",
-      "bytes": 6279,
-      "sha256": "75e9f506c5d0c788f5945f832927dfcfffe8b4cd332b29edb414449614c4b7bd"
+      "bytes": 6329,
+      "sha256": "389d341606600fcd921d3e61598af2e9ae7f941a13477878a54c80028e47c956"
     },
     {
       "path": "scripts/fargowork.cjs",
-      "bytes": 74061,
-      "sha256": "5ea982e1080f1879ce3b5a4008fdfa2c27cbd8896bb9403284604b17a2cbdeda"
+      "bytes": 74350,
+      "sha256": "535fd028bb5867b313a1aa592563ec87cd9000ca475421f98d60f368a75af8d0"
     },
     {
       "path": "scripts/finance-editor-server.cjs",
@@ -324,8 +324,8 @@
     },
     {
       "path": "scripts/lib/common.cjs",
-      "bytes": 2364,
-      "sha256": "7afb25e00298f5deb78bdb0369a5c4c40293829c4d8d632fafb60ef1be023201"
+      "bytes": 2576,
+      "sha256": "396d7bc485491721a6b0ed330cc8bcb9d9ec22d4faa67ea80c5122eb010f1889"
     },
     {
       "path": "scripts/lib/draft-snapshot.cjs",
@@ -334,13 +334,13 @@
     },
     {
       "path": "scripts/lib/native-attachment.cjs",
-      "bytes": 19396,
-      "sha256": "f406479661552765aca583448b5af920404c16c73d0ec08795b88f65cdac8da6"
+      "bytes": 20037,
+      "sha256": "44401f72e3a766e035e61918a8004a08fa58cf97afff956f565b9eed2e938a25"
     },
     {
       "path": "scripts/lib/official-cli.cjs",
-      "bytes": 12925,
-      "sha256": "38644ccabfb79050df6099222dccba82bfd271a522d602e1b8ab8c2ac8eb3722"
+      "bytes": 12986,
+      "sha256": "8e2ce23781b9d581bef3b5c582ac4e0764cfede78a5997ccbee8854c4606cde8"
     },
     {
       "path": "scripts/lib/personal.cjs",
@@ -384,8 +384,8 @@
     },
     {
       "path": "scripts/setup.cjs",
-      "bytes": 10951,
-      "sha256": "f57b23da2913d2fd51fe47f676464210bde3ef5e2dc26afe120363c10858593c"
+      "bytes": 10985,
+      "sha256": "4b92d2c4010b9e597e94624abc288c3fdd5295d6f93fc65e79bb74056541615f"
     },
     {
       "path": "shared/account-recommendation.cjs",
@@ -409,8 +409,8 @@
     },
     {
       "path": "shared/detail-review.cjs",
-      "bytes": 14818,
-      "sha256": "a12ad2763b13c7aca79ab7a507a4d46a576c0647537dd79b666d4ab2e91f6edf"
+      "bytes": 14680,
+      "sha256": "06eb58799426c9ad88568b918734467552459ff55e6b49b7ca599ac22d5034b8"
     },
     {
       "path": "shared/employee-roster.cjs",
@@ -504,8 +504,8 @@
     },
     {
       "path": "shared/workflow-attachments.cjs",
-      "bytes": 12095,
-      "sha256": "f4c190d918c31e07c7c84b4c050320b1b151561abe096892335ba25d3ad25f1e"
+      "bytes": 12085,
+      "sha256": "e4f77521f6cdf7061d4a05454b9f290ae147f477bd2fa008cf1287d722fbf7c8"
     },
     {
       "path": "shared/workflow-subject.cjs",

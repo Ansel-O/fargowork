@@ -6,7 +6,11 @@
 
 只有用户主动提供实例用于排查且官方能力可用时，才核验该实例；所属表单按官方回读的 `formUuid`／`modelUuid` 确认，不凭 ID 前缀或对话猜成报销单等其他记录。员工账号无法读取时，只说明“暂时未能核实”。普通办理不为此额外查询实例。
 
-正常入口优先读取安装器保存的 `currentFile`：默认 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`，或 `FARGOWORK_OPENYIDA_HOME/current.json`。读取其中 `command` 的 Node 与脚本绝对路径，并加载 `skillEntry` 及本流程 Skill；记录不存在时先用宿主保存的安装回执。只在记录不可用或路径失效时定向恢复安装，不扫描全部历史包或反复搜索运行时。此文件仅是安装位置，不代表登录状态。
+正常入口优先读取安装器返回的 `currentFile`，即[数据目录](../SKILL.md#数据目录和升级)下的 `current.json`。读取其中 `command` 的 Node 与脚本绝对路径，并加载 `skillEntry` 及本流程 Skill；记录不存在时先用宿主保存的安装回执。只在记录不可用或路径失效时定向恢复安装，不扫描全部历史包或反复搜索运行时。此文件仅是安装位置，不代表登录状态。
+
+三端在实际运行命令的宿主中核对 `node --version`、`npm root --global`、`openyida --version`。桌面 Agent 不一定继承终端的 PATH。确保同一用户能访问 npm 的命令目录和包，Windows 通常使用 `openyida.cmd`，macOS 和 Linux 通常使用指向官方入口的可执行符号链接。FargoWork 直接用 Node 调用官方脚本，不执行 Shell 别名。普通 CLI 的平台范围见[官方说明](https://github.com/openyida/openyida#connect-a-local-agent)。
+
+无桌面或回调受限时见[设备授权](../SKILL.md#登录与认证恢复)。仅检查安装时可用 `node scripts/setup.cjs --no-login`，仍需已装官方 CLI，成功会更新本机入口，未核实登录。HTML 明细要求浏览器能访问同一环境的 `127.0.0.1` 且宿主允许本地 Node 子进程。远程、容器或沙箱不满足条件时沿用原 MD 或口述，不对外开放端口。
 
 安装／升级按[入口步骤](../SKILL.md#首次安装)在原对话重读新版 Skill，并用本次 `activationCheck.command` 核对实际版本与本地身份一次。`doctor` 的 `identity: ready`、`status` 和官方 check-only 只能确认本地可用。根据实际返回区分下表情形，不因目录失败要求换对话。
 
@@ -16,12 +20,12 @@
 
 只有新版入口无法加载／执行，或按本次回执纠正一次仍运行旧版，才提示新开对话并提供已核实的入口、流程、草稿、材料及待办。未保存如实标明；已提交或结果未知先查 `result`，不重放上传或提交。HTML是否已生成与是否已呈现给用户分别核实，后者应有本次修订的页面呈现或可点击入口。
 
-3.4财务页面应打开工具返回的 `detailEditor.url`（本机127.0.0.1地址），不要打开旧的file://HTML。页面到期或本机程序已退出时，在同一草稿执行 `editor <draftId>` 重新取得入口。宿主无法访问该地址或工具返回 `fallbackReason` 时，使用同草稿 `detailEditor.path` 的MD或口述修改，不反复安装依赖、不搜索下载目录。保存成功后 `read-edit` 回读；修订冲突说明草稿已有其他修改，应核对新旧内容，不覆盖。银行卡变更没有页面属于正常设计。
+财务页面应打开工具返回的 `detailEditor.url`（本机127.0.0.1地址），不要打开旧的file://HTML。页面到期或本机程序已退出时，在同一草稿执行 `editor <draftId>` 重新取得入口。宿主无法访问该地址或工具返回 `fallbackReason` 时，使用同草稿 `detailEditor.path` 的MD或口述修改，不反复安装依赖、不搜索下载目录。保存成功后 `read-edit` 回读；修订冲突说明草稿已有其他修改，应核对新旧内容，不覆盖。银行卡变更没有页面属于正常设计。
 
 | 情况 | 处理 |
 | --- | --- |
 | `NODE_22_REQUIRED`、`OPENYIDA_CLI_REQUIRED`、`SETUP_REQUIRED` | 按[入口 Skill](../SKILL.md)安装 Node.js 和官方 OpenYida，再从完整包根运行安装器。遵循公司 IT 规范，不提权或修改系统策略。 |
-| `OPENYIDA_VERSION_UNSUPPORTED` | 版本低于最低基线 `2026.10.16` 或格式无法识别时，记录当前版本并更新官方最新版：`npm install -g openyida@latest`。`2026.10.16`、`2026.10.19` 仅是历史兼容验证记录，不是安装白名单，不因未列入记录而降级。 |
+| `OPENYIDA_VERSION_UNSUPPORTED` | 版本低于最低基线 `2026.10.16` 或格式无法识别时，记录当前版本并更新官方最新版：`npm install -g openyida@latest`。有离线验证记录的版本见[连接器说明](CONNECTORS.md)，不因未列入记录而降级。 |
 | `OPENYIDA_PROFILE_REQUIRED`、`OPENYIDA_PROFILE_NOT_FOUND` | 前者需选定账号，后者找不到先前选择。用官方 `openyida auth profiles --json` 核对可用账号，由本人选择后执行 `openyida auth profile switch <auth_profile>`。不猜选或自动换账号。 |
 | `OPENYIDA_AUTH_STORE_DENIED`、`OPENYIDA_AUTH_NOT_SAVED` | 前者无法读取官方授权，后者授权未能留存。保留进度，请 IT 核对当前执行环境的存储访问。支持时由维护者在同一环境运行 `openyida doctor --auth --json`。不反复扫码，不删除授权记录。 |
 | `OPENYIDA_HOST_AUTH_REQUIRED` | 当前环境需要由宿主提供或恢复授权。保留进度，让宿主按官方指引恢复原身份，不在普通登录入口反复要求本人扫码。 |
@@ -47,4 +51,4 @@
 
 `status: submitted` 表示已经取得明确的成功回执。`verificationStatus` 单独说明回读：`verified` 已核对、`partial` 部分字段未能判断、`unavailable` 暂时无法核对、`mismatch` 存在实际差异。后三者不撤销提交成功，也不允许重提。`attachmentVerification` 单独表示附件引用的核对结果，不代表当前下载及各端预览都已验收。
 
-状态保存在当前用户的 `%LOCALAPPDATA%/FargoWorkOpenYida`。其中草稿包含个人业务信息，不属于可公开诊断日志；不要整目录上传或清空来重试。登录凭据仍由官方 OpenYida 管理，本包不另存凭据。旧版工作目录关联不再使用，不要复制或修改它来恢复身份。
+状态保存在当前用户的 FargoWork 数据目录。其中草稿包含个人业务信息，不属于可公开诊断日志；不要整目录上传或清空来重试。登录凭据仍由官方 OpenYida 管理，本包不另存凭据。旧版工作目录关联不再使用，不要复制或修改它来恢复身份。

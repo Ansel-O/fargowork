@@ -73,7 +73,7 @@ const result = personal.view();
 
 ## 存储与异常
 
-默认位置为 `dataRoot()/personal/<公司哈希>/<公司账号哈希>.json`，与 `dataRoot()/packages/<版本>/` 分开；默认Windows数据根是 `%LOCALAPPDATA%/FargoWorkOpenYida`，沿现有 `FARGOWORK_OPENYIDA_HOME` 数据根设置。路径及文件不使用账号原文；记录只有schema版本、归属哈希、允许的偏好／旧卡提示和更新时间。schema版本与Skill包版本独立。
+默认位置为 `dataRoot()/personal/<公司哈希>/<公司账号哈希>.json`，与 `dataRoot()/packages/<版本>/` 分开；各系统默认路径见[数据目录和升级](../SKILL.md#数据目录和升级)，沿用现有 `FARGOWORK_OPENYIDA_HOME` 设置。路径及文件不使用账号原文；记录只有schema版本、归属哈希、允许的偏好／旧卡提示和更新时间。schema版本与Skill包版本独立。
 
 升级或重装时沿用原账号和原数据目录。安装回执的 `dataRoot` 是实际目录，旧回执可取 `currentFile` 的父目录。已知原目录时，在新版包根运行以下命令核对路径。
 

@@ -2,15 +2,19 @@
 
 **一句话安装：** 把这句话交给支持 Skill 和本机命令的 Agent：
 
-> 请从 https://github.com/Ansel-O/fargowork 安装或更新 FargoWork，按仓库说明准备官方 OpenYida CLI。更新时沿用原数据目录，保留我的配置、偏好和草稿。需要登录时提示我。
+> 请从 https://github.com/Ansel-O/fargowork 安装或更新 FargoWork，按仓库说明准备官方 OpenYida CLI。更新时沿用原数据目录，保留我的配置、偏好、草稿和防重记录。需要登录时提示我。
 
 **非 Fargo 员工：请参考项目结构适配自己的流程，不要直接照搬公司配置。**
 
 [English](README.en.md)
 
-需要 Windows、Node.js 22+、npm 和[官方 OpenYida CLI](https://github.com/openyida/openyida)。缺少 CLI 时安装最新版：`npm install -g openyida@latest`；已有不低于最低基线 `2026.10.16` 的安装先复用。历史兼容验证覆盖 `2026.10.16`、`2026.10.19`，不是限定安装版本。首次手动安装时，在完整发布包根目录运行 `node scripts/setup.cjs`，按提示登录，并让 AI 客户端读取返回的 `skillEntry`。新版如有接口不兼容，请附实际版本联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。详见[安装说明](SKILL.md#首次安装)和[问题排查](references/DEBUG.md)。
+**3.5.0 支持 Windows、macOS 和 Linux。** 三个平台使用同一个[完整安装包](https://github.com/Ansel-O/fargowork/releases/latest)，需要能执行本机命令的 Agent、Node.js 22+、npm 和[官方 OpenYida CLI](https://github.com/openyida/openyida)。无需安装 OpenYida Local Agent。
 
-**登录。** 命令行调用 OA 时，钉钉仍需核实操作人。已有授权会优先复用，首次没有授权或授权明确失效时，按提示重新登录即可。授权能用多久取决于平台和当前客户端的运行环境。网络不通或缺少权限时，不用反复扫码。
+**首次安装**　解压后进入含 `SKILL.md` 和 `scripts` 的 FargoWork 目录。缺少 CLI 时运行 `npm install -g openyida@latest`，已有 `2026.10.16` 或更高版本时先复用。运行 `node scripts/setup.cjs`，按提示完成本人授权，让 Agent 加载返回的 `skillEntry`。详见[安装说明](SKILL.md#首次安装)和[问题排查](references/DEBUG.md)。
+
+**数据目录**　Windows 沿用 `%LOCALAPPDATA%/FargoWorkOpenYida`，macOS 和 Linux 使用 `~/.local/share/FargoWorkOpenYida`。三端都可用 `FARGOWORK_OPENYIDA_HOME` 指定本人的绝对路径。配置、偏好、草稿和防重记录保留在本机，换设备不会自动同步。
+
+**登录。** 命令行调用 OA 时，钉钉仍需核实操作人。已有授权会优先复用，首次没有授权或授权明确失效时，按提示重新登录即可。授权能用多久取决于平台和当前客户端的运行环境。网络不通或缺少权限时，不用反复扫码。无图形界面或浏览器无法回调时，按[官方设备授权说明](SKILL.md#登录与认证恢复)在同一环境完成授权。
 
 **手动升级。** 从上次安装回执的 `currentFile` 找到 `current.json` 所在的原数据目录。若使用过自定义目录，换客户端后也要让安装及日常命令沿用原 `FARGOWORK_OPENYIDA_HOME`。在新版发布包根目录运行 `node scripts/setup.cjs --expect-data-root "<原数据目录绝对路径>"`。参数只校验目录，路径不符或目录不存在时先核对原设置，避免在新位置创建空配置。
 
@@ -67,7 +71,7 @@ FargoWork 是基于 [OpenYida](https://github.com/openyida/openyida) 的企业�
 
 **确定公司和币种、必要项目归属 → 整理材料并计算明细 → 修改并确认明细 → 补主表 → 确认完整申请 → 提交。**
 
-费用报销、出差报销、对外付款和餐费交通会自动打开各自的HTML明细。改完点“保存修改”或按 Ctrl+S，回到对话直接说下一步。Agent 会先读取已保存的修改，重算并展示受影响的行和合计。没改就不用保存。也可以口述修改，页面打不开时可编辑原 Markdown 并保存，无需导出。保存后仍要确认明细，最后在对话确认完整申请。
+费用报销、出差报销、对外付款和餐费交通会自动打开各自的HTML明细。改完点“保存修改”或按 Ctrl+S（macOS 用 ⌘S），回到对话直接说下一步。Agent 会先读取已保存的修改，重算并展示受影响的行和合计。没改就不用保存。也可以口述修改，浏览器无法访问运行命令的本机地址时可编辑原 Markdown 并保存，无需导出。保存后仍要确认明细，最后在对话确认完整申请。
 
 体检报销与银行卡变更直接对话，一次确认提交；体检仍只报人民币、上限1500元。餐费交通从打卡附件提取结束时间，开始默认18:00、听从用户明确说明，保留分钟精度和两类附件。
 

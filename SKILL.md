@@ -15,22 +15,28 @@ description: 官方 OpenYida CLI 的 FargoWork 附加技能包。办理固定公
 
 ## 首次安装
 
-使用从 [FargoWork 仓库](https://github.com/Ansel-O/fargowork) 取得的完整目录。不要混入其他版本文件或只复制单个 Skill。
+已有完整安装包时直接使用。需要下载时，从 [GitHub 最新正式发布](https://github.com/Ansel-O/fargowork/releases/latest) 下载完整的 FargoWork-OpenYida 安装包，按同版 `SHA256SUMS.txt` 核对后解压，进入含 `manifest.json`、`SKILL.md` 和 `scripts` 的目录。三种系统共用一份包。不要混入其他版本文件或只复制单个 Skill。
 
-1. 确认 Windows、Node.js 22+、npm。缺少运行环境按公司 IT 规范准备，不提权或修改系统策略。
-2. 使用[官方 OpenYida CLI](https://github.com/openyida/openyida)。缺少时安装最新版：`npm install -g openyida@latest`；最低兼容基线为 `2026.10.16`，已有满足基线的安装先复用，不重复安装或静默换版本。历史兼容验证覆盖 `2026.10.16`、`2026.10.19`，不是必须安装的版本或白名单，不因版本较新而查找旧版安装。若新版发生实际接口不兼容，记录当前版本与错误码并联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。
-3. 在完整包根运行 `node scripts/setup.cjs`。本人只在官方要求时授权。不手动读取、复制或修改认证文件，不配置 MCP。首次安装用一句话说明“以后会复用本次钉钉授权，宜搭需要再次确认身份时，我会提醒你。”如果安装回执明确提示仅当前环境可用，按实际范围说明，避免承诺跨环境复用。
+1. 确认运行命令的宿主是 Windows、macOS 或 Linux，支持本地文件读写及 Node.js 22+、npm。缺少运行环境按公司 IT 规范准备，不提权或修改系统策略。
+2. 使用[官方 OpenYida CLI](https://github.com/openyida/openyida)。缺少时安装最新版：`npm install -g openyida@latest`；最低兼容基线为 `2026.10.16`，已有满足基线的安装先复用，不重复安装或静默换版本。`2026.10.16`、`2026.10.19` 和 `2026.12.25` 有离线接口验证记录。仅需普通 CLI，无需 Local Agent。若新版发生实际接口不兼容，记录当前版本与错误码并联系 [作者](mailto:ansel.wang@fargowealth.com.hk)，不要自动降级。
+3. 在完整包根运行 `node scripts/setup.cjs`。无桌面或回调不可用时先按[设备授权说明](#登录与认证恢复)处理。本人只在官方要求时授权。不手动读取、复制或修改认证文件，不配置 MCP。首次安装用一句话说明“以后会复用本次钉钉授权，宜搭需要再次确认身份时，我会提醒你。”如果安装回执明确提示仅当前环境可用，按实际范围说明，避免承诺跨环境复用。
 4. 默认在当前对话重读本次 `skillEntry` 及正在办理流程的新版 Skill，改用本次 `command`。执行一次 `activationCheck.command`，确认 `version` 等于 `activationCheck.expectedVersion`，且本地 `identity` 为 `ready` 后继续；这只核对新版入口与本地身份，不代表远端认证已通过。身份或读取失败按下方[认证恢复](#登录与认证恢复)处理，日常不重复 `doctor`。保留完整目录，按宿主能力导入。
 
-安装器将当前入口写入 `%LOCALAPPDATA%/FargoWorkOpenYida/current.json`；设置了 `FARGOWORK_OPENYIDA_HOME` 时使用该目录下的 `current.json`。安装返回的 `currentFile` 给出实际位置，记录含版本、`packageRoot`、`skillEntry`、`skills` 和 `command`（Node 与脚本的绝对路径），升级成功后更新。
+### 数据目录和升级
 
-升级或修复前，优先从原安装回执的 `currentFile` 或已知安装记录核对原数据目录。保留原用户、宿主、`FARGOWORK_OPENYIDA_HOME` 及个人信息存储设置。确认仍指向原目录后，在本版安装命令追加 `--expect-data-root <原目录绝对路径>`。目录不符或已知原记录不可读时，先恢复路径或访问权限。不要在另一个空目录创建替代配置，不复制登录文件，不重置个人偏好、草稿及防重记录。程序入口失效只修复安装，不能据此判断授权过期。
+安装器在当前系统用户的数据目录写入 `current.json`。Windows 沿用 `%LOCALAPPDATA%/FargoWorkOpenYida`。macOS、Linux 及未设置 LOCALAPPDATA 的 Windows 使用用户主目录下的 `.local/share/FargoWorkOpenYida`。若已指定 `FARGOWORK_OPENYIDA_HOME`，三端均优先使用该绝对路径。macOS 和 Linux 的环境变量需使用展开后的路径，不传字面量 `~`。数据不会跨设备自动同步。
+
+安装返回的 `currentFile` 给出实际位置，记录含版本、`packageRoot`、`skillEntry`、`skills` 和 `command`（Node 与脚本的绝对路径），升级成功后更新。
+
+升级或修复前，优先从原安装回执的 `currentFile` 或已知安装记录核对原数据目录。保留原用户、宿主、`FARGOWORK_OPENYIDA_HOME` 及个人信息存储设置。确认仍指向原目录后，在新版包根运行 `node scripts/setup.cjs --expect-data-root "<原目录绝对路径>"`。参数只核对路径，不迁移数据。按数组逐项传递命令、参数和路径，保留空格、中文及大小写。目录不符或已知原记录不可读时，先恢复路径或访问权限。不要在另一个空目录创建替代配置，不复制登录文件，不重置个人偏好、草稿及防重记录。程序入口失效只修复安装，不能据此判断授权过期。
 
 新会话先读取这个固定记录，核对 Node、脚本及 Skill 路径存在后，加载入口和对应流程 Skill，直接使用 `command`。不要按 PATH 中另一个 `node` 启动或扫描历史版本目录猜最新版。记录缺失时先复用宿主保留的安装回执；两者都不可用、目标路径失效或明确升级时，才定向恢复安装。记录没有登录身份，身份仍由官方 OpenYida 核实。下文 `node scripts/fargowork.cjs` 均表示该完整 `command`，后接对应参数。
 
 宿主无法加载／执行新版，或按本次回执纠正一次后仍运行旧版时，明确提示新开对话并给出接续文字：实际 `currentFile`、已核实流程、已有 `draftId`、材料位置和待办。未保存的内容如实标明，不要求重填整单。新对话沿原草稿和确认规则继续；已提交或结果未知先 `result`，不重放 `submit`。认证或目录失败本身不要求换对话。
 
 ## 登录与认证恢复
+
+默认授权需要系统浏览器和到 CLI 所在环境的本机回调。无桌面或无法回调时，若同一官方 CLI 的 `openyida login --help` 支持 `--device`，请本人在同一系统用户、同一项目和目标组织下，通过交互终端运行 `openyida login --device`，遵循[官方指引](https://github.com/openyida/openyida#quick-start)。不转发授权链接、验证码或凭据。无桌面时先完成设备授权，再运行安装器。恢复时核对原公司和本人，按下文第 2、3 步续办，不重复授权。宿主管理的身份仍由宿主恢复。
 
 复用官方 OpenYida 的本人登录态。本包 `status`、`doctor` 的 `identity` 以及官方 `auth status`／`login --check-only` 只反映本地状态，`ready` 不保证远端仍接受凭据。
 

@@ -11,13 +11,19 @@ function check(ok, code) {
   }
 }
 function dataRoot({create = true} = {}) {
-  const base = process.env.FARGOWORK_OPENYIDA_HOME || path.join(process.env.LOCALAPPDATA || path.join(require('node:os').homedir(), '.local', 'share'), 'FargoWorkOpenYida');
+  const local = process.platform === 'win32' && process.env.LOCALAPPDATA;
+  const base = process.env.FARGOWORK_OPENYIDA_HOME || path.join(
+    local || path.join(require('node:os').homedir(), '.local', 'share'), 'FargoWorkOpenYida');
   check(path.isAbsolute(base), 'STATE_DIRECTORY_INVALID');
   if (create) fs.mkdirSync(base, {
     recursive: true,
     mode: 0o700
   });
   return path.resolve(base);
+}
+function pathKey(file) {
+  const resolved = path.resolve(file);
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
 }
 function canonical(x) {
   if (x === null || typeof x === 'string' || typeof x === 'boolean' || typeof x === 'number' && Number.isFinite(x)) return JSON.stringify(x);
@@ -71,6 +77,7 @@ function safeCode(e) {
 module.exports = {
   check,
   dataRoot,
+  pathKey,
   canonical,
   digest,
   write,

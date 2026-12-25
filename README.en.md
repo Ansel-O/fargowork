@@ -2,15 +2,19 @@
 
 **Install with one prompt:** Give this instruction to an agent that supports Skills and local commands:
 
-> Install or update FargoWork from https://github.com/Ansel-O/fargowork. Follow the repository instructions to set up the official OpenYida CLI. On upgrade, reuse my existing data directory and keep my settings, preferences and drafts. Prompt me if sign-in is needed.
+> Install or update FargoWork from https://github.com/Ansel-O/fargowork. Follow the repository instructions to set up the official OpenYida CLI. On upgrade, reuse my existing data directory and keep my settings, preferences, drafts and duplicate-submission records. Prompt me if sign-in is needed.
 
 **Not a Fargo employee? Use the project structure as a reference and adapt it to your own workflows. Do not copy the company configuration unchanged.**
 
 [简体中文](README.md)
 
-Requires Windows, Node.js 22+, npm and the [official OpenYida CLI](https://github.com/openyida/openyida). If the CLI is missing, install the latest release with `npm install -g openyida@latest`; otherwise reuse an installed CLI at or above the minimum baseline `2026.10.16`. Historical compatibility checks covered `2026.10.16` and `2026.10.19`; these are not required installation versions. For a first manual installation, run `node scripts/setup.cjs` from the complete release package, follow the sign-in prompts, and have your AI client load the returned `skillEntry`. If a newer CLI introduces an incompatible interface, report its actual version to the [author](mailto:ansel.wang@fargowealth.com.hk) instead of downgrading automatically. See the [installation instructions](SKILL.md#首次安装) and [troubleshooting guide](references/DEBUG.md) (in Chinese).
+**3.5.0 supports Windows, macOS and Linux.** Use the same [release package](https://github.com/Ansel-O/fargowork/releases/latest) on all three systems. You need an agent that can run local commands, Node.js 22+, npm and the [official OpenYida CLI](https://github.com/openyida/openyida). FargoWork does not use the separate OpenYida Local Agent.
 
-**Sign-in.** DingTalk verifies who is accessing OA, even through the CLI. FargoWork reuses your existing authorization. Sign in if you have no session or if the platform confirms your authorization is no longer valid. How long it lasts depends on the platform and the environment your client uses. Repeated sign-ins won’t resolve a network or permissions issue.
+**First installation**　Extract the package and open the FargoWork directory containing `SKILL.md` and `scripts`. If the CLI is missing, run `npm install -g openyida@latest`. Reuse an installed version of `2026.10.16` or later. Run `node scripts/setup.cjs`, follow the sign-in prompts and load the returned `skillEntry` in your agent. See [installation](SKILL.md#首次安装) and [troubleshooting](references/DEBUG.md) in Chinese.
+
+**Local data**　Windows keeps `%LOCALAPPDATA%/FargoWorkOpenYida`. macOS and Linux use `~/.local/share/FargoWorkOpenYida`. On all three systems, `FARGOWORK_OPENYIDA_HOME` can specify a private absolute path. Settings, preferences, drafts and duplicate-submission records stay on that computer. They do not sync between devices.
+
+**Sign-in.** DingTalk verifies who is accessing OA, even through the CLI. FargoWork reuses your existing authorization. Sign in if you have no session or if the platform confirms your authorization is no longer valid. How long it lasts depends on the platform and the environment your client uses. Repeated sign-ins won’t resolve a network or permissions issue. On headless hosts or when the browser callback is unavailable, use [official device authorization](https://github.com/openyida/openyida#quick-start) in the same environment if supported by your CLI.
 
 **Manual upgrades.** Use `currentFile` from your previous installation receipt to locate the original directory containing `current.json`. If you set a custom `FARGOWORK_OPENYIDA_HOME`, keep that value for setup and subsequent commands, including when switching clients. From the new release directory, run `node scripts/setup.cjs --expect-data-root "<absolute path to original data directory>"`. This option only checks the directory. If the path differs or the directory is missing, check the original settings before proceeding.
 
@@ -67,7 +71,7 @@ Financial applications follow this sequence:
 
 **Establish company, currency and any project allocation → Organize materials and calculate details → Edit and confirm details → Complete the main form → Confirm the full application → Submit.**
 
-Expense and travel claims, external payments, and meal and transport allowances open their own HTML details. After editing, click Save changes or press Ctrl+S. Return to chat and say what you want to do next. The agent first reads your saved changes and shows the affected rows and recalculated totals. Skip saving if nothing changed. You can also describe changes in chat or edit and save the original Markdown if the page is unavailable. No export is needed. Confirm the details, then confirm the full application in chat before submission.
+Expense and travel claims, external payments, and meal and transport allowances open their own HTML details. After editing, click Save changes or press Ctrl+S (⌘S on macOS). Return to chat and say what you want to do next. The agent first reads your saved changes and shows the affected rows and recalculated totals. Skip saving if nothing changed. You can also describe changes in chat or edit and save the original Markdown if the browser cannot reach the local editor on the machine running the command. No export is needed. Confirm the details, then confirm the full application in chat before submission.
 
 Medical checkups and bank account changes use chat directly, with one final confirmation. Medical claims remain CNY only, capped at CNY 1,500. Meal and transport claims take end times from attendance attachments; start times default to 18:00 unless the user specifies otherwise. Minute precision and separate attachment groups remain unchanged.
 
